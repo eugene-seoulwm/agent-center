@@ -247,7 +247,7 @@ svg{flex-shrink:0}
 .tl .y{font-size:20px;font-weight:800;color:var(--brand)}
 .tl i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--brand);margin:8px auto 12px;position:relative;z-index:1}
 .tl span{font-size:13.5px;color:var(--ink2);line-height:1.5;display:block}
-.bmap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.bmap{display:block;max-width:820px;margin:0 auto}
 .bmap-l,.bmap-r{background:linear-gradient(180deg,#F7F8FA,#EEF0F3);border-radius:18px;padding:14px;border:1px solid var(--line)}
 .bmap-r{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .seoul-h{background:linear-gradient(180deg,#D9DCE1,#C9CDD3);text-align:center;font-weight:800;font-size:17px;padding:12px}
@@ -471,13 +471,9 @@ svg{flex-shrink:0}
 
   <div class="card mt" id="branchCard">
     <h2>전국 영업점 <span class="tag red">8곳</span></h2>
-    <p class="muted" style="font-size:14.5px;margin:-6px 0 16px">지도의 빨간 지역 박스나 서울 지도의 지점을 누르면 아래에 주소와 연락처가 나옵니다.</p>
+    <p class="muted" style="font-size:14.5px;margin:-6px 0 16px">지도의 빨간 지역 박스를 누르면 아래에 주소와 연락처가 나옵니다.</p>
     <div class="bmap">
       <div class="bmap-l"><svg id="krMap" viewBox="-112 8 590 500" role="img" aria-label="유진투자증권 전국 영업점 지도"></svg></div>
-      <div class="bmap-r">
-        <div class="seoul-h">서울지역 <b>(3개)</b></div>
-        <svg id="seoulMap" viewBox="0 0 430 380" role="img" aria-label="서울지역 영업점 지도"></svg>
-      </div>
     </div>
     <div class="chips" id="regionChips" style="margin-top:22px"></div>
     <div class="blist" id="branchList"></div>
@@ -978,13 +974,6 @@ function renderCompany(){
     <g class="rbox" data-pin="${i}" tabindex="0" role="button" aria-label="${p.k} ${p.c}개"><rect class="bx" x="${p.bx}" y="${p.by}" width="${W}" height="${H}" rx="6"/><rect class="bt" x="${p.bx+3}" y="${p.by+3}" width="${W-6}" height="25" rx="4"/><text class="nm" x="${p.bx+W/2}" y="${p.by+21}" text-anchor="middle">${p.k}</text><text class="ct" x="${p.bx+W/2}" y="${p.by+49}" text-anchor="middle">${p.c}개</text></g>`}).join('');
   document.getElementById('krMap').innerHTML=h;
   document.querySelectorAll('#krMap .rbox').forEach(g=>{const f=()=>{const p=PINS[+g.dataset.pin];selBranch(p.r,p.n||null,true)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
-  // 서울 확대도
-  const sx=(lo,la)=>[((lo-126.74)*900+8).toFixed(1),((37.72-la)*1140+20).toFixed(1)];
-  const sps=a=>a.map(p=>sx(...p).join(',')).join(' ');
-  document.getElementById('seoulMap').innerHTML=`<polygon points="${sps(SEOUL)}" fill="#7E848D" transform="translate(7,9)"/><polygon points="${sps(SEOUL)}" fill="#C3C8CF" stroke="#fff" stroke-width="2"/>
-   <polyline points="${sps(HAN)}" fill="none" stroke="#9FD0F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-   ${SPINS.map(b=>{const [x,y]=sx(b.lon,b.lat).map(Number);return `<g class="spin" data-n="${b.n}" tabindex="0" role="button" aria-label="${b.n}"><circle class="halo" cx="${x}" cy="${y}" r="17"/><circle class="pinc" cx="${x}" cy="${y}" r="8" fill="#C8102E"/><text x="${x+b.tx}" y="${y+b.ty}" text-anchor="${b.a}">${b.n}</text></g>`}).join('')}`;
-  document.querySelectorAll('#seoulMap .spin').forEach(g=>{const f=()=>selBranch('서울',g.dataset.n,true);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   renderBranches();
 }
 function selBranch(r,n,scroll){brSel={r,n};renderBranches();if(scroll&&n){const el=document.querySelector(`.br[data-n="${n}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
@@ -994,7 +983,6 @@ function renderBranches(){
   const onRg=new Set();
   document.querySelectorAll('#krMap [data-pin]').forEach(g=>{const p=PINS[+g.dataset.pin];const on=brSel.r!=='전체'&&p.r===brSel.r&&(!brSel.n||!p.n||p.n===brSel.n);g.classList.toggle('on',on);if(on)onRg.add(p.rg)});
   document.querySelectorAll('#krMap .rg[data-rg]').forEach(g=>g.classList.toggle('on',onRg.has(g.dataset.rg)));
-  document.querySelectorAll('#seoulMap .spin').forEach(g=>g.classList.toggle('on',brSel.r==='서울'&&(!brSel.n||brSel.n===g.dataset.n)));
   const list=BR.filter(b=>brSel.r==='전체'||b.r===brSel.r);
   document.getElementById('branchList').innerHTML=list.map(b=>`<div class="br ${brSel.n===b.n?'hl':''}" data-n="${b.n}">
     <div class="nm">${icon('pin',18).replace('<svg','<svg style="color:var(--brand)"')}${b.n}${b.hq?'<span class="tag red" style="font-size:11.5px">본점 건물</span>':''}<span class="tag" style="font-size:11.5px;margin-left:auto">${b.r}</span></div>

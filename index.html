@@ -247,19 +247,29 @@ svg{flex-shrink:0}
 .tl .y{font-size:20px;font-weight:800;color:var(--brand)}
 .tl i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--brand);margin:8px auto 12px;position:relative;z-index:1}
 .tl span{font-size:13.5px;color:var(--ink2);line-height:1.5;display:block}
-.bmap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
-.bmap-l{background:linear-gradient(180deg,#F4F7FB,#EEF2F7);border-radius:18px;padding:12px}
-#krMap{width:100%;display:block;max-height:560px}
-#krMap .land{fill:#fff;stroke:#D5DAE2;stroke-width:1.5}
-#krMap .pin{cursor:pointer}
-#krMap .pin .halo{fill:var(--brand);opacity:0;transition:.2s}
-#krMap .pin .dot{fill:var(--brand);stroke:#fff;stroke-width:3}
-#krMap .pin rect{fill:#fff;stroke:#E2C4C9}
-#krMap .pin text{font-size:13px;font-weight:800;fill:var(--ink);font-family:inherit}
-#krMap .pin.on .halo{opacity:.2}
-#krMap .pin.on rect{fill:var(--brand);stroke:var(--brand)}
-#krMap .pin.on text{fill:#fff}
-.blist{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:470px;overflow-y:auto;padding:2px}
+.bmap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.bmap-l,.bmap-r{background:linear-gradient(180deg,#F7F8FA,#EEF0F3);border-radius:18px;padding:14px;border:1px solid var(--line)}
+.bmap-r{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.seoul-h{background:linear-gradient(180deg,#D9DCE1,#C9CDD3);text-align:center;font-weight:800;font-size:17px;padding:12px}
+#krMap,#seoulMap{width:100%;display:block}
+#seoulMap{margin:auto 0}
+.rg{stroke:#fff;stroke-width:1.6;transition:fill .2s}
+.rg.on{fill:#F3C9CF!important}
+.mapsh{filter:drop-shadow(5px 7px 0 rgba(40,45,55,.22))}
+.ld{fill:none;stroke:#A3192E;stroke-width:1.8}
+.pinc{stroke:#fff;stroke-width:2.5}
+.rbox,.spin{cursor:pointer}
+.rbox .bx{fill:#B4122B;stroke:#7A0B1C;stroke-width:1}
+.rbox .bt{fill:#fff}
+.rbox .nm{font-size:15px;font-weight:800;fill:#222;font-family:inherit}
+.rbox .ct{font-size:16px;font-weight:800;fill:#fff;font-family:inherit}
+.rbox:hover .bx,.rbox.on .bx{stroke:#3a0510;stroke-width:3}
+.rbox.on{filter:drop-shadow(0 4px 8px rgba(180,18,43,.45))}
+.halo{fill:#B4122B;opacity:0;transition:.2s}
+.on .halo,.spin.on .halo{opacity:.22}
+.spin text{font-size:15px;font-weight:800;fill:#222;font-family:inherit;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.spin.on text{fill:#B4122B}
+.blist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .br{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:.15s;cursor:pointer}
 .br:hover{border-color:var(--brand-m)}
 .br.hl{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
@@ -270,7 +280,7 @@ svg{flex-shrink:0}
 @media (max-width:1100px){.co-hero{grid-template-columns:1fr}.policy{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.tl:before{display:none}}
 @media (max-width:860px){
   .co-hero-l{padding:30px 24px}.co-hero h2{font-size:27px}.co-num{padding:22px 20px}.co-num b{font-size:30px}
-  .bmap{grid-template-columns:1fr}.bmap-l{max-width:420px;margin:0 auto;width:100%}.blist{max-height:none}
+  .bmap{grid-template-columns:1fr}.blist{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr;row-gap:0;padding-left:8px}.tl>div{text-align:left;display:grid;grid-template-columns:58px 22px 1fr;align-items:start;padding:0 0 16px}
   .tl i{margin:5px 0 0}.tl>div:not(:last-child):after{content:"";position:absolute;left:66px;top:22px;bottom:-4px;width:3px;background:var(--brand-m)}
   .motto{font-size:17px}
@@ -461,14 +471,16 @@ svg{flex-shrink:0}
 
   <div class="card mt" id="branchCard">
     <h2>전국 영업점 <span class="tag red">8곳</span></h2>
-    <p class="muted" style="font-size:14.5px;margin:-6px 0 16px">지도에서 지점을 누르면 주소와 연락처가 나옵니다.</p>
+    <p class="muted" style="font-size:14.5px;margin:-6px 0 16px">지도의 빨간 지역 박스나 서울 지도의 지점을 누르면 아래에 주소와 연락처가 나옵니다.</p>
     <div class="bmap">
-      <div class="bmap-l"><svg id="krMap" viewBox="-6 0 404 510" role="img" aria-label="유진투자증권 전국 영업점 지도"></svg></div>
+      <div class="bmap-l"><svg id="krMap" viewBox="-112 8 590 500" role="img" aria-label="유진투자증권 전국 영업점 지도"></svg></div>
       <div class="bmap-r">
-        <div class="chips" id="regionChips"></div>
-        <div class="blist" id="branchList"></div>
+        <div class="seoul-h">서울지역 <b>(3개)</b></div>
+        <svg id="seoulMap" viewBox="0 0 430 380" role="img" aria-label="서울지역 영업점 지도"></svg>
       </div>
     </div>
+    <div class="chips" id="regionChips" style="margin-top:22px"></div>
+    <div class="blist" id="branchList"></div>
   </div>
   <p class="foot">자료 출처: 「유진투자증권 투자권유대행인 제도 안내」 자료, 유진투자증권 홈페이지(비전·연혁·지점안내, 2026.12.12 확인). 수치는 표기된 기준일 현재이며 이후 변동될 수 있습니다.</p>
 </section>
@@ -828,14 +840,26 @@ const BR=[
  {n:'광주WM센터',r:'광주',a:'광주광역시 서구 죽봉대로 52(농성동) 한국교직원공제회 광주회관 2층',t:'062-232-7000'},
 ];
 const PINS=[
- {l:'서울 3곳',r:'서울',lon:126.98,lat:37.56,side:'r'},
- {l:'대전',n:'대전WM센터',r:'대전',lon:127.38,lat:36.35,side:'r'},
- {l:'대구',n:'대구지점',r:'대구·경북',lon:128.62,lat:35.86,side:'l'},
- {l:'포항',n:'포항WM센터',r:'대구·경북',lon:129.36,lat:36.03,side:'r'},
- {l:'광주',n:'광주WM센터',r:'광주',lon:126.89,lat:35.15,side:'r'},
- {l:'부산',n:'부산WM센터',r:'부산',lon:129.16,lat:35.17,side:'r'},
+ {k:'서울지역',c:3,r:'서울',rg:'경기',lon:126.98,lat:37.56,bx:372,by:40,L:[[345,68]]},
+ {k:'대구지역',c:1,r:'대구·경북',n:'대구지점',rg:'경북',lon:128.6,lat:35.86,bx:372,by:150,L:[[345,178]]},
+ {k:'경북지역',c:1,r:'대구·경북',n:'포항WM센터',rg:'경북',lon:129.36,lat:36.03,bx:372,by:236,L:[[347,264]],gray:1},
+ {k:'부산지역',c:1,r:'부산',n:'부산WM센터',rg:'경남',lon:129.07,lat:35.18,bx:372,by:342,L:[[345,370]]},
+ {k:'대전지역',c:1,r:'대전',n:'대전WM센터',rg:'충남',lon:127.38,lat:36.35,bx:-108,by:272,L:[[18,300]],left:1},
+ {k:'광주지역',c:1,r:'광주',n:'광주WM센터',rg:'전남',lon:126.85,lat:35.16,bx:150,by:418,L:[[200,398]],below:1},
 ];
-const KR=[[126.1,37.75],[126.7,37.95],[127.2,38.3],[128.0,38.3],[128.35,38.6],[128.6,38.3],[128.9,37.9],[129.2,37.4],[129.4,36.9],[129.45,36.3],[129.57,36.05],[129.42,35.9],[129.45,35.5],[129.25,35.25],[129.05,35.07],[128.6,34.98],[128.2,34.85],[127.8,34.72],[127.4,34.58],[126.9,34.4],[126.5,34.33],[126.28,34.62],[126.42,35.0],[126.4,35.5],[126.62,35.92],[126.5,36.3],[126.28,36.75],[126.6,37.0],[126.72,37.4],[126.55,37.62]];
+const RG={
+ 경기:{f:'#E3E6EA',p:[[126.15,37.72],[126.68,37.95],[127.1,38.25],[127.35,37.95],[127.55,37.65],[127.75,37.35],[127.75,37.2],[127.25,36.95],[127.05,36.98],[126.85,36.95],[126.7,37.25],[126.6,37.45]]},
+ 강원:{f:'#B7BCC4',p:[[127.1,38.25],[128.35,38.62],[128.6,38.15],[128.9,37.75],[129.25,37.35],[129.37,37.05],[128.85,37.15],[128.4,37.05],[128.05,37.15],[127.75,37.2],[127.75,37.35],[127.55,37.65],[127.35,37.95]]},
+ 충북:{f:'#D2D6DC',p:[[127.75,37.2],[128.05,37.15],[128.4,37.05],[128.25,36.85],[128.05,36.55],[127.95,36.25],[127.9,36.05],[127.6,36.05],[127.55,36.45],[127.35,36.5],[127.4,36.75],[127.25,36.95]]},
+ 충남:{f:'#A7ADB6',p:[[126.85,36.95],[127.05,36.98],[127.25,36.95],[127.4,36.75],[127.35,36.5],[127.55,36.45],[127.6,36.05],[127.05,36.1],[126.68,36.0],[126.5,36.3],[126.15,36.65],[126.4,36.95]]},
+ 전북:{f:'#DADDE2',p:[[126.68,36.0],[127.05,36.1],[127.6,36.05],[127.9,36.05],[127.8,35.8],[127.65,35.55],[127.6,35.3],[127.15,35.35],[126.8,35.45],[126.42,35.4],[126.55,35.7]]},
+ 전남:{f:'#AEB3BB',p:[[126.42,35.4],[126.8,35.45],[127.15,35.35],[127.6,35.3],[127.7,35.1],[127.75,34.95],[127.45,34.62],[127.05,34.55],[126.65,34.35],[126.35,34.4],[126.3,34.75],[126.35,35.1]]},
+ 경북:{f:'#CBCFD5',p:[[128.4,37.05],[128.85,37.15],[129.37,37.05],[129.42,36.55],[129.38,36.2],[129.57,36.05],[129.45,35.7],[128.95,35.55],[128.55,35.6],[128.2,35.7],[127.8,35.8],[127.9,36.05],[127.95,36.25],[128.05,36.55],[128.25,36.85]]},
+ 경남:{f:'#BDC2C9',p:[[127.8,35.8],[128.2,35.7],[128.55,35.6],[128.95,35.55],[129.45,35.7],[129.42,35.35],[129.15,35.1],[128.75,35.0],[128.4,34.85],[128.05,34.88],[127.75,34.95],[127.7,35.1],[127.6,35.3],[127.65,35.55]]},
+};
+const SEOUL=[[126.8,37.58],[126.83,37.62],[126.9,37.63],[126.95,37.69],[127.02,37.7],[127.07,37.69],[127.1,37.64],[127.12,37.6],[127.18,37.58],[127.18,37.54],[127.14,37.5],[127.1,37.47],[127.05,37.44],[126.99,37.43],[126.93,37.45],[126.88,37.47],[126.82,37.48],[126.8,37.51],[126.76,37.54]];
+const HAN=[[127.18,37.555],[127.11,37.535],[127.05,37.525],[127.0,37.515],[126.96,37.515],[126.92,37.535],[126.87,37.555],[126.83,37.575],[126.78,37.6]];
+const SPINS=[{n:'서울WM센터',lon:126.98,lat:37.567,tx:14,ty:6,a:'start'},{n:'여의도WM센터',lon:126.925,lat:37.522,tx:-6,ty:28,a:'middle'},{n:'챔피언스라운지',lon:127.04,lat:37.508,tx:-4,ty:30,a:'start'}];
 const HIST=[['1954','회사 설립'],['1987','유가증권시장 상장'],['2007','유진그룹 편입 · 유진투자증권으로 사명 변경'],['2014','차세대 시스템 오픈'],['2015','여의도 유진그룹빌딩으로 본점 이전'],['2016','중소기업 특화 금융투자회사 선정'],['2017','미국주식 거래서비스 오픈'],['2024','STO 플랫폼 구축 · NYSE BQT 서비스 도입']];
 const EXAM27=[
  ['증권투자권유대행인','25회','2027-04-18','2027-03-08','2027-03-12','2027-04-29'],
@@ -941,19 +965,36 @@ function renderCompany(){
   const yrs=new Date().getFullYear()-1954;
   document.getElementById('coYears').textContent=yrs;document.getElementById('coYears2').innerHTML=yrs+'<small>년</small>';
   document.getElementById('timeline').innerHTML=HIST.map(([y,t])=>`<div><div class="y">${y}</div><i></i><span>${t}</span></div>`).join('');
-  const land='M'+KR.map(p=>prj(...p).join(',')).join(' L')+' Z';
+  const pts=a=>a.map(p=>prj(...p).join(',')).join(' ');
   const [jx,jy]=prj(126.55,33.38);
-  document.getElementById('krMap').innerHTML=`<path class="land" d="${land}"/><ellipse class="land" cx="${jx}" cy="${jy}" rx="34" ry="15"/>`+
-    PINS.map((p,i)=>{const [x,y]=prj(p.lon,p.lat);const w=p.l.length*14+16;const rx=p.side==='l'?(+x-14-w):(+x+14);
-      return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${p.l}"><circle class="halo" cx="${x}" cy="${y}" r="20"/><rect x="${rx}" y="${+y-14}" width="${w}" height="28" rx="14"/><text x="${rx+w/2}" y="${+y+5}" text-anchor="middle">${p.l}</text><circle class="dot" cx="${x}" cy="${y}" r="8"/></g>`}).join('');
-  document.querySelectorAll('#krMap .pin').forEach(g=>{const f=()=>{const p=PINS[+g.dataset.i];selBranch(p.r,p.n||null,true)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  let h=`<g class="mapsh">${Object.entries(RG).map(([k,v])=>`<polygon class="rg" data-rg="${k}" points="${pts(v.p)}" fill="${v.f}"/>`).join('')}<ellipse class="rg" cx="${jx}" cy="${jy}" rx="36" ry="15" fill="#AEB3BB"/></g>`;
+  const sp=SEOUL.map(([lo,la])=>[126.98+(lo-126.98)*.55,37.56+(la-37.56)*.55]);
+  h+=`<polygon points="${pts(sp)}" fill="#fff" fill-opacity=".55" stroke="#B4122B" stroke-width="2"/>`;
+  h+=`<g font-size="13" font-weight="700" fill="#444"><circle cx="-96" cy="30" r="6" fill="#C8102E" class="pinc"/><text x="-84" y="35">특별시·광역시</text><circle cx="-96" cy="52" r="6" fill="#8A9099" class="pinc"/><text x="-84" y="57">시·군</text></g>`;
+  h+=PINS.map((p,i)=>{const [x,y]=prj(p.lon,p.lat).map(Number);const W=104,H=58;
+    const ax=p.left?p.bx+W:p.below?p.bx+W/2:p.bx, ay=p.below?p.by:p.by+H/2;
+    const line=[[x,y],...p.L,[ax,ay]].map(q=>q.join(',')).join(' ');
+    return `<g data-pin="${i}"><polyline class="ld" points="${line}"/><circle class="halo" cx="${x}" cy="${y}" r="17"/><circle class="pinc" cx="${x}" cy="${y}" r="7.5" fill="${p.gray?'#8A9099':'#C8102E'}"/></g>
+    <g class="rbox" data-pin="${i}" tabindex="0" role="button" aria-label="${p.k} ${p.c}개"><rect class="bx" x="${p.bx}" y="${p.by}" width="${W}" height="${H}" rx="6"/><rect class="bt" x="${p.bx+3}" y="${p.by+3}" width="${W-6}" height="25" rx="4"/><text class="nm" x="${p.bx+W/2}" y="${p.by+21}" text-anchor="middle">${p.k}</text><text class="ct" x="${p.bx+W/2}" y="${p.by+49}" text-anchor="middle">${p.c}개</text></g>`}).join('');
+  document.getElementById('krMap').innerHTML=h;
+  document.querySelectorAll('#krMap .rbox').forEach(g=>{const f=()=>{const p=PINS[+g.dataset.pin];selBranch(p.r,p.n||null,true)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  // 서울 확대도
+  const sx=(lo,la)=>[((lo-126.74)*900+8).toFixed(1),((37.72-la)*1140+20).toFixed(1)];
+  const sps=a=>a.map(p=>sx(...p).join(',')).join(' ');
+  document.getElementById('seoulMap').innerHTML=`<polygon points="${sps(SEOUL)}" fill="#7E848D" transform="translate(7,9)"/><polygon points="${sps(SEOUL)}" fill="#C3C8CF" stroke="#fff" stroke-width="2"/>
+   <polyline points="${sps(HAN)}" fill="none" stroke="#9FD0F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+   ${SPINS.map(b=>{const [x,y]=sx(b.lon,b.lat).map(Number);return `<g class="spin" data-n="${b.n}" tabindex="0" role="button" aria-label="${b.n}"><circle class="halo" cx="${x}" cy="${y}" r="17"/><circle class="pinc" cx="${x}" cy="${y}" r="8" fill="#C8102E"/><text x="${x+b.tx}" y="${y+b.ty}" text-anchor="${b.a}">${b.n}</text></g>`}).join('')}`;
+  document.querySelectorAll('#seoulMap .spin').forEach(g=>{const f=()=>selBranch('서울',g.dataset.n,true);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   renderBranches();
 }
 function selBranch(r,n,scroll){brSel={r,n};renderBranches();if(scroll&&n){const el=document.querySelector(`.br[data-n="${n}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 function renderBranches(){
   const regs=['전체','서울','대구·경북','부산','대전','광주'];
   document.getElementById('regionChips').innerHTML=regs.map(r=>`<button class="chip" style="${brSel.r===r?'background:var(--brand);color:#fff;border-color:var(--brand)':''}" onclick="selBranch('${r}',null)">${r}${r==='전체'?' 8':''}</button>`).join('');
-  document.querySelectorAll('#krMap .pin').forEach(g=>{const p=PINS[+g.dataset.i];g.classList.toggle('on',brSel.r!=='전체'&&p.r===brSel.r&&(!brSel.n||!p.n||p.n===brSel.n))});
+  const onRg=new Set();
+  document.querySelectorAll('#krMap [data-pin]').forEach(g=>{const p=PINS[+g.dataset.pin];const on=brSel.r!=='전체'&&p.r===brSel.r&&(!brSel.n||!p.n||p.n===brSel.n);g.classList.toggle('on',on);if(on)onRg.add(p.rg)});
+  document.querySelectorAll('#krMap .rg[data-rg]').forEach(g=>g.classList.toggle('on',onRg.has(g.dataset.rg)));
+  document.querySelectorAll('#seoulMap .spin').forEach(g=>g.classList.toggle('on',brSel.r==='서울'&&(!brSel.n||brSel.n===g.dataset.n)));
   const list=BR.filter(b=>brSel.r==='전체'||b.r===brSel.r);
   document.getElementById('branchList').innerHTML=list.map(b=>`<div class="br ${brSel.n===b.n?'hl':''}" data-n="${b.n}">
     <div class="nm">${icon('pin',18).replace('<svg','<svg style="color:var(--brand)"')}${b.n}${b.hq?'<span class="tag red" style="font-size:11.5px">본점 건물</span>':''}<span class="tag" style="font-size:11.5px;margin-left:auto">${b.r}</span></div>

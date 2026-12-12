@@ -236,11 +236,12 @@ svg{flex-shrink:0}
 .fin span{display:block;color:var(--ink3);font-size:14px;font-weight:600}
 .fin b{font-size:24px;font-weight:800}
 .motto{font-size:19px;font-weight:700;line-height:1.6;border-left:4px solid var(--brand);padding:4px 0 4px 18px;margin-bottom:22px}
-.policy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.policy>div{background:var(--bg);border-radius:16px;padding:22px}
-.policy .pic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
-.policy b{display:block;font-size:18px;margin:12px 0 4px}
-.policy span:last-child{font-size:14.5px;color:var(--ink2)}
+.policy{display:flex;flex-direction:column;gap:18px;max-width:760px}
+.pl{display:flex;align-items:center;gap:36px}
+.pl:nth-child(2){margin-left:22px}.pl:nth-child(3){margin-left:44px}.pl:nth-child(4){margin-left:66px}
+.pill{flex:0 0 220px;height:78px;border:1.5px solid #9B3A4A;border-radius:99px;display:grid;place-items:center;font-size:27px;font-weight:800;color:#B4122B;letter-spacing:.3px;background:#fff;box-shadow:0 4px 12px rgba(155,58,74,.08)}
+.pl b{display:block;font-size:20px;font-weight:800}
+.pl div span{font-size:16px;color:var(--ink2)}
 .tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
 .tl:before{content:"";position:absolute;left:4%;right:4%;top:44px;height:3px;background:var(--brand-m)}
 .tl>div{padding:0 6px;text-align:center;position:relative}
@@ -277,13 +278,14 @@ svg{flex-shrink:0}
 .br .addr{font-size:14.5px;color:var(--ink2);margin:4px 0 12px}
 .br .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .br .tel{font-size:18px;font-weight:800;color:var(--brand);margin-right:auto;font-variant-numeric:tabular-nums}
-@media (max-width:1100px){.co-hero{grid-template-columns:1fr}.policy{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.tl:before{display:none}}
+@media (max-width:1100px){.co-hero{grid-template-columns:1fr}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.tl:before{display:none}}
 @media (max-width:860px){
   .co-hero-l{padding:30px 24px}.co-hero h2{font-size:27px}.co-num{padding:22px 20px}.co-num b{font-size:30px}
   .bmap{grid-template-columns:1fr}.blist{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr;row-gap:0;padding-left:8px}.tl>div{text-align:left;display:grid;grid-template-columns:58px 22px 1fr;align-items:start;padding:0 0 16px}
   .tl i{margin:5px 0 0}.tl>div:not(:last-child):after{content:"";position:absolute;left:66px;top:22px;bottom:-4px;width:3px;background:var(--brand-m)}
   .motto{font-size:17px}
+  .pl{gap:16px}.pl:nth-child(n){margin-left:0}.pill{flex-basis:118px;height:52px;font-size:17px}.pl b{font-size:17px}.pl div span{font-size:14.5px}
 }
 /* toast & modal */
 .toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:#1d2027;color:#fff;padding:14px 22px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw;text-align:center}
@@ -457,10 +459,10 @@ svg{flex-shrink:0}
     <h2>경영이념 · 경영방침</h2>
     <p class="motto">창의적 인재와 함께 새로운 가치를 창조하고 인류사회에 봉사하는 기업</p>
     <div class="policy">
-      <div><span class="ic red pic"><i data-ic="heart"></i></span><b>고객감동</b><span>최고의 서비스로 고객감동 극대화</span></div>
-      <div><span class="ic red pic"><i data-ic="target"></i></span><b>수익창출</b><span>경쟁력 강화로 ROE 15% 달성</span></div>
-      <div><span class="ic red pic"><i data-ic="users"></i></span><b>사회공헌</b><span>따뜻한 사회를 만드는 기업</span></div>
-      <div><span class="ic red pic"><i data-ic="cap"></i></span><b>역량강화</b><span>우수인재 육성 및 확보</span></div>
+      <div class="pl"><span class="pill">Benefit</span><div><b>고객감동</b><span>최고의 서비스로 고객감동 극대화</span></div></div>
+      <div class="pl"><span class="pill">Earning</span><div><b>수익창출</b><span>경쟁력 강화로 ROE 15%달성</span></div></div>
+      <div class="pl"><span class="pill">Service</span><div><b>사회공헌</b><span>따뜻한 사회를 만드는 기업</span></div></div>
+      <div class="pl"><span class="pill">Talent</span><div><b>역량강화</b><span>우수인재 육성 및 확보</span></div></div>
     </div>
   </div>
 

@@ -217,6 +217,64 @@ svg{flex-shrink:0}
 .form input,.form select{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;font-family:inherit;outline:none;background:#fff}
 .form input:focus,.form select:focus{border-color:var(--brand)}
 
+
+/* company */
+.co-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:22px;overflow:hidden;background:#17191F;color:#fff;box-shadow:var(--sh)}
+.co-hero-l{padding:44px 42px;background:linear-gradient(135deg,#B4122B 0%,#7A0B1C 100%);position:relative;overflow:hidden}
+.co-hero-l:after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.since{font-size:14px;font-weight:700;opacity:.85}
+.co-hero h2{font-size:36px;line-height:1.25;font-weight:800;margin:12px 0 14px;letter-spacing:-.8px}
+.co-hero p{opacity:.92;font-size:16px;max-width:520px;position:relative;z-index:1}
+.co-tags{position:relative;z-index:1}
+.co-tags span{display:inline-block;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-size:13.5px;font-weight:600;margin:16px 6px 0 0}
+.co-hero-r{display:grid;grid-template-columns:1fr 1fr}
+.co-num{padding:30px 26px;border-left:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center}
+.co-num b{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.co-num b small{font-size:17px;margin-left:2px;opacity:.85}
+.co-num span{font-size:13.5px;opacity:.65;margin-top:6px}
+.fin{background:var(--bg);border-radius:14px;padding:18px}
+.fin span{display:block;color:var(--ink3);font-size:14px;font-weight:600}
+.fin b{font-size:24px;font-weight:800}
+.motto{font-size:19px;font-weight:700;line-height:1.6;border-left:4px solid var(--brand);padding:4px 0 4px 18px;margin-bottom:22px}
+.policy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.policy>div{background:var(--bg);border-radius:16px;padding:22px}
+.policy .pic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.policy b{display:block;font-size:18px;margin:12px 0 4px}
+.policy span:last-child{font-size:14.5px;color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.tl:before{content:"";position:absolute;left:4%;right:4%;top:44px;height:3px;background:var(--brand-m)}
+.tl>div{padding:0 6px;text-align:center;position:relative}
+.tl .y{font-size:20px;font-weight:800;color:var(--brand)}
+.tl i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--brand);margin:8px auto 12px;position:relative;z-index:1}
+.tl span{font-size:13.5px;color:var(--ink2);line-height:1.5;display:block}
+.bmap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.bmap-l{background:linear-gradient(180deg,#F4F7FB,#EEF2F7);border-radius:18px;padding:12px}
+#krMap{width:100%;display:block;max-height:560px}
+#krMap .land{fill:#fff;stroke:#D5DAE2;stroke-width:1.5}
+#krMap .pin{cursor:pointer}
+#krMap .pin .halo{fill:var(--brand);opacity:0;transition:.2s}
+#krMap .pin .dot{fill:var(--brand);stroke:#fff;stroke-width:3}
+#krMap .pin rect{fill:#fff;stroke:#E2C4C9}
+#krMap .pin text{font-size:13px;font-weight:800;fill:var(--ink);font-family:inherit}
+#krMap .pin.on .halo{opacity:.2}
+#krMap .pin.on rect{fill:var(--brand);stroke:var(--brand)}
+#krMap .pin.on text{fill:#fff}
+.blist{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:470px;overflow-y:auto;padding:2px}
+.br{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:.15s;cursor:pointer}
+.br:hover{border-color:var(--brand-m)}
+.br.hl{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.br .nm{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.br .addr{font-size:14.5px;color:var(--ink2);margin:4px 0 12px}
+.br .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.br .tel{font-size:18px;font-weight:800;color:var(--brand);margin-right:auto;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.co-hero{grid-template-columns:1fr}.policy{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.tl:before{display:none}}
+@media (max-width:860px){
+  .co-hero-l{padding:30px 24px}.co-hero h2{font-size:27px}.co-num{padding:22px 20px}.co-num b{font-size:30px}
+  .bmap{grid-template-columns:1fr}.bmap-l{max-width:420px;margin:0 auto;width:100%}.blist{max-height:none}
+  .tl{grid-template-columns:1fr;row-gap:0;padding-left:8px}.tl>div{text-align:left;display:grid;grid-template-columns:58px 22px 1fr;align-items:start;padding:0 0 16px}
+  .tl i{margin:5px 0 0}.tl>div:not(:last-child):after{content:"";position:absolute;left:66px;top:22px;bottom:-4px;width:3px;background:var(--brand-m)}
+  .motto{font-size:17px}
+}
 /* toast & modal */
 .toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:#1d2027;color:#fff;padding:14px 22px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -345,34 +403,74 @@ svg{flex-shrink:0}
       <button class="btn" onclick="window.print()"><i data-ic="print"></i>PDF 저장</button>
     </div>
   </div>
-  <div class="grid g2">
+
+  <div class="co-hero">
+    <div class="co-hero-l">
+      <div class="since">Since 1954 · 유진그룹</div>
+      <h2>최대의 이익을 드리는<br>BEST 금융회사</h2>
+      <p>1954년 설립 이후 <b id="coYears">72</b>년 동안 이어 온 증권사입니다. 2007년 유진그룹 계열사로 편입되었고, 여의도 유진그룹빌딩에 본점을 두고 있습니다.</p>
+      <div class="co-tags"><span>유진그룹 계열</span><span>1987년 유가증권시장 상장</span><span>중소기업 특화 금융투자회사 선정(2016)</span></div>
+    </div>
+    <div class="co-hero-r">
+      <div class="co-num"><b id="coYears2">72<small>년</small></b><span>창립 이후 역사</span></div>
+      <div class="co-num"><b>A0</b><span>신용등급 · NICE신용평가 2026.03</span></div>
+      <div class="co-num"><b>10.4<small>조원</small></b><span>자산 · 2025.12.31</span></div>
+      <div class="co-num"><b>8<small>곳</small></b><span>전국 영업점</span></div>
+    </div>
+  </div>
+
+  <div class="grid g2 mt">
     <div class="card">
       <h2>회사 개요</h2>
       <div class="kv">
         <div>대표이사</div><div>유창수 · 고경모 (각자 대표이사)</div>
         <div>설립일</div><div>1954.05.12 <span class="muted">(1987.08.08 상장)</span></div>
+        <div>본점</div><div>서울 영등포구 국제금융로 24 유진그룹빌딩</div>
         <div>임직원 수</div><div>총 741명 <span class="muted">(2025.12.31 기준)</span></div>
         <div>신용등급</div><div><b>A0</b> <span class="muted">(NICE신용평가 2026.03 기준)</span></div>
-        <div>국내 영업망</div><div>8개 점포 <span class="muted">(2025.12.31 기준)</span></div>
         <div>자회사</div><div>유진자산운용 (100%) · 유진투자선물 (100%)</div>
       </div>
     </div>
     <div class="card">
       <h2>주요 재무지표 <span class="tag">2025.12.31 기준</span></h2>
       <div class="grid g2" style="gap:12px">
-        <div style="background:var(--bg);border-radius:14px;padding:18px"><div class="muted" style="font-size:14px;font-weight:600">자산</div><div style="font-size:24px;font-weight:800">10조 3,690억원</div></div>
-        <div style="background:var(--bg);border-radius:14px;padding:18px"><div class="muted" style="font-size:14px;font-weight:600">자본</div><div style="font-size:24px;font-weight:800">1조 513억원</div></div>
+        <div class="fin"><span>자산</span><b>10조 3,690억원</b></div>
+        <div class="fin"><span>자본</span><b>1조 513억원</b></div>
       </div>
-      <div style="margin-top:22px;font-size:14px;font-weight:700;color:var(--ink3)">최근 3개년 영업이익 (억원)</div>
+      <div style="margin-top:22px;font-size:14px;font-weight:700;color:var(--ink3)">최근 3개년 영업이익 (억원) · FY23 대비 FY25 약 4.2배</div>
       <div id="opChart" style="display:flex;align-items:flex-end;gap:28px;height:170px;padding:10px 10px 0;border-bottom:2px solid var(--line)"></div>
       <div style="display:flex;gap:28px;padding:8px 10px 0" id="opLabels"></div>
     </div>
   </div>
+
   <div class="card mt">
-    <h2>전국 영업점 <span class="tag red">8개</span></h2>
-    <div class="grid g4" id="branches" style="gap:12px"></div>
+    <h2>경영이념 · 경영방침</h2>
+    <p class="motto">창의적 인재와 함께 새로운 가치를 창조하고 인류사회에 봉사하는 기업</p>
+    <div class="policy">
+      <div><span class="ic red pic"><i data-ic="heart"></i></span><b>고객감동</b><span>최고의 서비스로 고객감동 극대화</span></div>
+      <div><span class="ic red pic"><i data-ic="target"></i></span><b>수익창출</b><span>경쟁력 강화로 수익 창출</span></div>
+      <div><span class="ic red pic"><i data-ic="users"></i></span><b>사회공헌</b><span>따뜻한 사회를 만드는 기업</span></div>
+      <div><span class="ic red pic"><i data-ic="cap"></i></span><b>역량강화</b><span>우수인재 육성 및 확보</span></div>
+    </div>
   </div>
-  <p class="foot">자료 출처: 「유진투자증권 투자권유대행인 제도 안내」 자료. 수치는 표기된 기준일 현재이며 이후 변동될 수 있습니다.</p>
+
+  <div class="card mt">
+    <h2>주요 연혁</h2>
+    <div class="tl" id="timeline"></div>
+  </div>
+
+  <div class="card mt" id="branchCard">
+    <h2>전국 영업점 <span class="tag red">8곳</span></h2>
+    <p class="muted" style="font-size:14.5px;margin:-6px 0 16px">지도에서 지점을 누르면 주소와 연락처가 나옵니다.</p>
+    <div class="bmap">
+      <div class="bmap-l"><svg id="krMap" viewBox="-6 0 404 510" role="img" aria-label="유진투자증권 전국 영업점 지도"></svg></div>
+      <div class="bmap-r">
+        <div class="chips" id="regionChips"></div>
+        <div class="blist" id="branchList"></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">자료 출처: 「유진투자증권 투자권유대행인 제도 안내」 자료, 유진투자증권 홈페이지(비전·연혁·지점안내, 2026.12.12 확인). 수치는 표기된 기준일 현재이며 이후 변동될 수 있습니다.</p>
 </section>
 
 <!-- ============ SYSTEM ============ -->
@@ -719,7 +817,26 @@ const PAY=[
  ['집합투자증권','파생펀드 제외',70],['채권 · 신탁 · ELB','',70],
  ['랩어카운트','기타 랩',60],['랩어카운트','소액채권랩',40],['본인 계좌','',40],
 ];
-const BRANCHES=[['서울WM센터','서울'],['여의도WM센터','서울'],['챔피언스라운지 금융센터','서울'],['대구지역 영업점','대구'],['경북지역 영업점','경북'],['대전지역 영업점','대전'],['광주지역 영업점','광주'],['부산지역 영업점','부산']];
+const BR=[
+ {n:'여의도WM센터',r:'서울',a:'서울특별시 영등포구 국제금융로 24, 유진그룹빌딩 2층',t:'02-368-6600',hq:1},
+ {n:'서울WM센터',r:'서울',a:'서울특별시 중구 청계천로 8 프리미어플레이스 7층',t:'02-755-6900'},
+ {n:'챔피언스라운지',r:'서울',a:'서울특별시 강남구 학동로 156 성덕빌딩 1~4층',t:'02-554-6500'},
+ {n:'대구지점',r:'대구·경북',a:'대구광역시 수성구 동대구로 341, 3층 (범어동, 메타타워V)',t:'053-753-7744'},
+ {n:'포항WM센터',r:'대구·경북',a:'경상북도 포항시 남구 효성로93번길 4, DK빌딩 2층',t:'054-275-3344'},
+ {n:'부산WM센터',r:'부산',a:'부산광역시 해운대구 좌동순환로 6, L TOWER 2층',t:'051-811-1800'},
+ {n:'대전WM센터',r:'대전',a:'대전광역시 서구 둔산서로 47 대전중소기업회관 1층',t:'042-257-1600'},
+ {n:'광주WM센터',r:'광주',a:'광주광역시 서구 죽봉대로 52(농성동) 한국교직원공제회 광주회관 2층',t:'062-232-7000'},
+];
+const PINS=[
+ {l:'서울 3곳',r:'서울',lon:126.98,lat:37.56,side:'r'},
+ {l:'대전',n:'대전WM센터',r:'대전',lon:127.38,lat:36.35,side:'r'},
+ {l:'대구',n:'대구지점',r:'대구·경북',lon:128.62,lat:35.86,side:'l'},
+ {l:'포항',n:'포항WM센터',r:'대구·경북',lon:129.36,lat:36.03,side:'r'},
+ {l:'광주',n:'광주WM센터',r:'광주',lon:126.89,lat:35.15,side:'r'},
+ {l:'부산',n:'부산WM센터',r:'부산',lon:129.16,lat:35.17,side:'r'},
+];
+const KR=[[126.1,37.75],[126.7,37.95],[127.2,38.3],[128.0,38.3],[128.35,38.6],[128.6,38.3],[128.9,37.9],[129.2,37.4],[129.4,36.9],[129.45,36.3],[129.57,36.05],[129.42,35.9],[129.45,35.5],[129.25,35.25],[129.05,35.07],[128.6,34.98],[128.2,34.85],[127.8,34.72],[127.4,34.58],[126.9,34.4],[126.5,34.33],[126.28,34.62],[126.42,35.0],[126.4,35.5],[126.62,35.92],[126.5,36.3],[126.28,36.75],[126.6,37.0],[126.72,37.4],[126.55,37.62]];
+const HIST=[['1954','회사 설립'],['1987','유가증권시장 상장'],['2007','유진그룹 편입 · 유진투자증권으로 사명 변경'],['2014','차세대 시스템 오픈'],['2015','여의도 유진그룹빌딩으로 본점 이전'],['2016','중소기업 특화 금융투자회사 선정'],['2017','미국주식 거래서비스 오픈'],['2024','STO 플랫폼 구축 · NYSE BQT 서비스 도입']];
 const EXAM27=[
  ['증권투자권유대행인','25회','2027-04-18','2027-03-08','2027-03-12','2027-04-29'],
  ['펀드투자권유대행인','25회','2027-05-30','2027-04-19','2027-04-23','2027-06-10'],
@@ -753,8 +870,11 @@ const SHARE={
 · 신용등급 A0 (NICE신용평가, 2026.03 기준)
 · 자산 10조 3,690억원 / 자본 1조 513억원 (2025.12.31 기준)
 · 영업이익 FY25 571억원 · FY24 453억원 · FY23 135억원
-· 전국 8개 영업점 (서울 3, 대구·경북·대전·광주·부산 각 1)
-· 자회사: 유진자산운용(100%), 유진투자선물(100%)`},
+· 자회사: 유진자산운용(100%), 유진투자선물(100%) · 2007년 유진그룹 편입
+· 비전: 최대의 이익을 드리는 BEST 금융회사
+
+[전국 영업점 8곳]
+${BR.map(b=>`· ${b.n} ${b.t}\n  ${b.a}`).join('\n')}`},
  system:{title:'투자권유대행인 제도 안내',text:`[유진투자증권 투자권유대행인 제도 안내]
 투자권유대행인은 금융투자협회 전문자격시험 합격 후 정규교육을 이수하고, 유진투자증권과 위탁계약을 맺어 금융투자상품을 투자권유하는 전문인력입니다.
 
@@ -814,6 +934,37 @@ async function copyText(t,msg='복사했습니다'){
   if(msg)toast(msg);
 }
 let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+/* ===================== 회사 소개 · 영업점 지도 ===================== */
+const prj=(lon,lat)=>[((lon-125.7)*85+12).toFixed(1),((38.75-lat)*88+12).toFixed(1)];
+let brSel={r:'전체',n:null};
+function renderCompany(){
+  const yrs=new Date().getFullYear()-1954;
+  document.getElementById('coYears').textContent=yrs;document.getElementById('coYears2').innerHTML=yrs+'<small>년</small>';
+  document.getElementById('timeline').innerHTML=HIST.map(([y,t])=>`<div><div class="y">${y}</div><i></i><span>${t}</span></div>`).join('');
+  const land='M'+KR.map(p=>prj(...p).join(',')).join(' L')+' Z';
+  const [jx,jy]=prj(126.55,33.38);
+  document.getElementById('krMap').innerHTML=`<path class="land" d="${land}"/><ellipse class="land" cx="${jx}" cy="${jy}" rx="34" ry="15"/>`+
+    PINS.map((p,i)=>{const [x,y]=prj(p.lon,p.lat);const w=p.l.length*14+16;const rx=p.side==='l'?(+x-14-w):(+x+14);
+      return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${p.l}"><circle class="halo" cx="${x}" cy="${y}" r="20"/><rect x="${rx}" y="${+y-14}" width="${w}" height="28" rx="14"/><text x="${rx+w/2}" y="${+y+5}" text-anchor="middle">${p.l}</text><circle class="dot" cx="${x}" cy="${y}" r="8"/></g>`}).join('');
+  document.querySelectorAll('#krMap .pin').forEach(g=>{const f=()=>{const p=PINS[+g.dataset.i];selBranch(p.r,p.n||null,true)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  renderBranches();
+}
+function selBranch(r,n,scroll){brSel={r,n};renderBranches();if(scroll&&n){const el=document.querySelector(`.br[data-n="${n}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function renderBranches(){
+  const regs=['전체','서울','대구·경북','부산','대전','광주'];
+  document.getElementById('regionChips').innerHTML=regs.map(r=>`<button class="chip" style="${brSel.r===r?'background:var(--brand);color:#fff;border-color:var(--brand)':''}" onclick="selBranch('${r}',null)">${r}${r==='전체'?' 8':''}</button>`).join('');
+  document.querySelectorAll('#krMap .pin').forEach(g=>{const p=PINS[+g.dataset.i];g.classList.toggle('on',brSel.r!=='전체'&&p.r===brSel.r&&(!brSel.n||!p.n||p.n===brSel.n))});
+  const list=BR.filter(b=>brSel.r==='전체'||b.r===brSel.r);
+  document.getElementById('branchList').innerHTML=list.map(b=>`<div class="br ${brSel.n===b.n?'hl':''}" data-n="${b.n}">
+    <div class="nm">${icon('pin',18).replace('<svg','<svg style="color:var(--brand)"')}${b.n}${b.hq?'<span class="tag red" style="font-size:11.5px">본점 건물</span>':''}<span class="tag" style="font-size:11.5px;margin-left:auto">${b.r}</span></div>
+    <div class="addr">${b.a}</div>
+    <div class="row"><a class="tel" href="tel:${b.t}">${b.t}</a>
+      <a class="btn sm" href="tel:${b.t}">${icon('phone',15)}전화</a>
+      <a class="btn sm" href="https://map.naver.com/p/search/${encodeURIComponent(b.a.split(',')[0])}" target="_blank" rel="noopener">${icon('pin',15)}지도</a>
+      <button class="btn sm" onclick="event.stopPropagation();copyText('${b.n} ${b.a} (${b.t})','주소를 복사했습니다')">${icon('copy',15)}복사</button></div></div>`).join('');
+  document.querySelectorAll('.br').forEach(el=>el.onclick=e=>{if(e.target.closest('a,button'))return;const b=BR.find(x=>x.n===el.dataset.n);selBranch(b.r,b.n)});
+}
+
 /* ===================== 서식 첨부 보내기 ===================== */
 const BLOBS={};const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 async function prefetchDocs(){if(!/^https?:/.test(location.protocol))return;for(const d of DOCS){if(BLOBS[d.f])continue;try{const r=await fetch('files/'+d.f);if(r.ok)BLOBS[d.f]=await r.blob()}catch(e){}}}
@@ -874,7 +1025,7 @@ function renderStatic(){
   const op=[['FY23',135],['FY24',453],['FY25',571]];
   document.getElementById('opChart').innerHTML=op.map(([y,v],i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b style="font-size:17px;margin-bottom:6px;color:${i==2?'var(--brand)':'var(--ink2)'}">${v}</b><div style="width:56px;height:${v/571*120}px;border-radius:10px 10px 0 0;background:${i==2?'var(--brand)':'#E3A6AF'}"></div></div>`).join('');
   document.getElementById('opLabels').innerHTML=op.map(([y])=>`<div style="flex:1;text-align:center;font-size:14px;font-weight:600;color:var(--ink3)">${y}</div>`).join('');
-  document.getElementById('branches').innerHTML=BRANCHES.map(([n,r])=>`<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:var(--bg)"><span class="ic red" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center">${icon('pin',18)}</span><div><b style="font-size:15px">${n}</b><div class="muted" style="font-size:13px">${r}</div></div></div>`).join('');
+  renderCompany();
   // 보수율
   document.getElementById('payBars').innerHTML=PAY.map(([a,b,p])=>`<div class="bar-row"><div class="lb">${a}${b?`<small>${b}</small>`:''}</div><div class="bar"><i class="${p>=70?'':p>=60?'mid':'low'}" style="width:${p}%"></i></div><div class="pct">${p}%</div></div>`).join('');
   // 서식
@@ -976,9 +1127,7 @@ const KB=[
 · 신용등급 A0 (NICE신용평가, 2026.03 기준)
 · 자산 10조 3,690억원 · 자본 1조 513억원 · 영업이익 571억원 (2025.12.31 기준)
 · 자회사: 유진자산운용, 유진투자선물 (각 100%)`,s:'제도 안내 p.1',go:'company'},
- {k:['영업점','지점','센터','어디','위치'],a:`전국 8개 영업점이 있습니다 (2025.12.31 기준).
-· 서울 3곳: 서울WM센터, 여의도WM센터, 챔피언스라운지 금융센터
-· 대구, 경북, 대전, 광주, 부산 각 1곳`,s:'제도 안내 p.2',go:'company'},
+ {k:['영업점','지점','센터','어디','위치','주소'],a:`전국 8개 영업점입니다.\n\n${BR.map(b=>`· ${b.n} (${b.t})\n  ${b.a}`).join('\n')}`,s:'유진투자증권 홈페이지 지점안내 (2026.12.12 확인)',go:'company'},
  {k:['문의','담당자','연락','전화','메일'],a:null,s:'',go:null},
 ];
 function examAnswer(){

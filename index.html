@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px}
-body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{overflow-x:hidden;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 svg{flex-shrink:0}
@@ -443,7 +443,7 @@ svg{flex-shrink:0}
   <div class="card" style="background:linear-gradient(135deg,#fff 0%,#FFF6F7 100%);border:1px solid var(--brand-m)">
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
       <div class="ic red" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center"><i data-ic="send" data-s="30"></i></div>
-      <div style="flex:1;min-width:300px"><div style="font-size:21px;font-weight:800;white-space:nowrap">등록 패키지 한 번에 보내기</div><div class="muted">아래에서 보낼 서식을 체크하세요. <b>휴대폰</b>에서는 체크한 서식 파일이 카톡·메일에 바로 첨부되고, <b>PC</b>에서는 서식별 받기 링크가 들어간 안내문이 만들어집니다.</div><div style="margin-top:8px"><span class="tag red" id="selCount">6종 선택됨</span></div></div>
+      <div style="flex:1;min-width:min(300px,100%)"><div style="font-size:21px;font-weight:800">등록 패키지 한 번에 보내기</div><div class="muted">아래에서 보낼 서식을 체크하세요. <b>휴대폰</b>에서는 체크한 서식 파일이 카톡·메일에 바로 첨부되고, <b>PC</b>에서는 서식별 받기 링크가 들어간 안내문이 만들어집니다.</div><div style="margin-top:8px"><span class="tag red" id="selCount">6종 선택됨</span></div></div>
       <div class="actions">
         <button class="btn kakao lg" onclick="sendPkg('kakao')"><i data-ic="kakao"></i>카톡으로 보내기</button>
         <button class="btn lg" onclick="sendPkg('mail')"><i data-ic="mail"></i>메일로 보내기</button>

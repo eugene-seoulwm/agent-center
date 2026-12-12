@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>투자권유대행인 센터 | 유진투자증권</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="유진투자증권 투자권유대행인 안내 센터 - 회사 소개, 제도·자격, 지원제도, 신규 등록 서식, 교육비 지원, 시험 일정, 상담 챗봇">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --brand:#B4122B; --brand-d:#8E0E22; --brand-l:#FCEEF0; --brand-m:#F6D3D8;
+  --ink:#16181D; --ink2:#454A55; --ink3:#7A808C; --line:#E7E9EE; --bg:#F5F6F8; --card:#fff;
+  --navy:#1F2A44; --teal:#0F8B8D; --teal-l:#E3F4F4; --amber:#B7791F; --amber-l:#FDF3E1; --green:#1E8E5A; --green-l:#E4F5EC;
+  --r:16px; --sh:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+svg{flex-shrink:0}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{width:264px;background:#fff;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:30;transition:transform .25s}
+.brand{padding:26px 24px 22px;border-bottom:1px solid var(--line)}
+.brand .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800}
+.brand small{display:block;color:var(--ink3);font-size:13px;font-weight:500;margin-top:6px;padding-left:44px}
+.nav{padding:14px 12px;overflow-y:auto;flex:1}
+.nav .grp{font-size:12px;font-weight:700;color:var(--ink3);padding:16px 12px 6px;letter-spacing:.4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:10px;font-size:15.5px;font-weight:600;color:var(--ink2);text-align:left}
+.nav button:hover{background:var(--bg)}
+.nav button.on{background:var(--brand-l);color:var(--brand)}
+.nav button .badge{margin-left:auto;background:var(--brand);color:#fff;font-size:11px;padding:1px 7px;border-radius:99px}
+.side-foot{padding:16px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.side-foot b{display:block;color:var(--ink);font-size:14px}
+.main{margin-left:264px;flex:1;min-width:0}
+.topbar{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 80px}
+
+/* sections */
+.sec{display:none;animation:fade .25s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h1{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.3}
+.sec-head p{color:var(--ink3);font-size:16px;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#cfd3db;transform:translateY(-1px)}
+.btn.kakao{background:#FEE500;border-color:#FEE500;color:#191600}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-d)}
+.btn.sm{height:36px;padding:0 13px;font-size:14px;border-radius:10px}
+.btn.lg{height:54px;padding:0 24px;font-size:16.5px;border-radius:14px}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:28px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card h2 .tag{font-size:12.5px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.mt{margin-top:20px}.mt2{margin-top:32px}
+.muted{color:var(--ink3)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--ink2)}
+.tag.red{background:var(--brand-l);color:var(--brand)}.tag.teal{background:var(--teal-l);color:var(--teal)}.tag.amber{background:var(--amber-l);color:var(--amber)}.tag.green{background:var(--green-l);color:var(--green)}
+.note{font-size:14px;color:var(--ink3);margin-top:14px;line-height:1.7}
+.callout{display:flex;gap:12px;padding:16px 18px;border-radius:12px;background:var(--amber-l);color:#6b4a12;font-size:15px;line-height:1.65}
+.callout.red{background:var(--brand-l);color:var(--brand-d)}
+.callout.teal{background:var(--teal-l);color:#0b5f61}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#B4122B 0%,#7C0B1C 100%);color:#fff;border-radius:22px;padding:44px 44px 40px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero:before{content:"";position:absolute;right:120px;bottom:-140px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .eyebrow{font-size:14px;font-weight:700;opacity:.85;letter-spacing:.3px}
+.hero h1{font-size:36px;font-weight:800;letter-spacing:-.8px;line-height:1.3;margin:10px 0 12px}
+.hero p{font-size:17px;opacity:.9;max-width:600px}
+.hero .actions{margin-top:26px;position:relative;z-index:1}
+.hero .btn{border:0}
+.hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.22)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-30px;padding:0 24px;position:relative;z-index:2}
+.stat{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:20px 22px}
+.stat .k{font-size:14px;color:var(--ink3);font-weight:600}
+.stat .v{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:2px}
+.stat .v small{font-size:15px;font-weight:700;color:var(--ink2);margin-left:2px}
+.stat .s{font-size:12.5px;color:var(--ink3)}
+
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.qa{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:24px;text-align:left;transition:.18s;border:2px solid transparent;display:flex;flex-direction:column;gap:14px}
+.qa:hover{border-color:var(--brand-m);transform:translateY(-3px)}
+.qa .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.qa b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block}
+.qa span{font-size:14.5px;color:var(--ink3);line-height:1.55}
+.ic.red{background:var(--brand-l);color:var(--brand)}.ic.teal{background:var(--teal-l);color:var(--teal)}.ic.amber{background:var(--amber-l);color:var(--amber)}.ic.navy{background:#E8ECF5;color:var(--navy)}.ic.green{background:var(--green-l);color:var(--green)}
+
+.dday{display:flex;align-items:center;gap:20px}
+.dday .num{min-width:96px;height:96px;border-radius:20px;background:var(--brand);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1}
+.dday .num b{font-size:30px;display:block}
+.dday .num small{font-size:13px;opacity:.85}
+.list{list-style:none}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.list li:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:99px;background:var(--bg);font-size:14.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);transition:.15s}
+.chip:hover{background:var(--brand-l);color:var(--brand);border-color:var(--brand-m)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:#F8F9FB;color:var(--ink2);font-weight:700;font-size:14px;padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .hl td{background:#FFFBFB}
+.kv{display:grid;grid-template-columns:120px 1fr;row-gap:0}
+.kv div{padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.kv div:nth-child(odd){color:var(--ink3);font-weight:600}
+.kv div:nth-last-child(-n+2){border-bottom:0}
+
+/* bars */
+.bar-row{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bar-row:last-child{border-bottom:0}
+.bar-row .lb{font-size:15.5px;font-weight:600}
+.bar-row .lb small{display:block;font-size:13px;color:var(--ink3);font-weight:500}
+.bar{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D4344B,var(--brand))}
+.bar i.mid{background:linear-gradient(90deg,#E58C99,#CC4B5E)}
+.bar i.low{background:linear-gradient(90deg,#F1BDC4,#E08C99)}
+.bar-row .pct{font-size:20px;font-weight:800;text-align:right;color:var(--brand)}
+
+/* support cards */
+.sup{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:26px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--brand)}
+.sup .ic{width:48px;height:48px;border-radius:13px}
+.sup b{font-size:18px;font-weight:800}
+.sup p{font-size:15px;color:var(--ink2);line-height:1.65}
+.sup .big{font-size:26px;font-weight:800;color:var(--brand);letter-spacing:-.5px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.step{text-align:center;padding:0 6px;position:relative}
+.step .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--brand);color:var(--brand);font-weight:800;font-size:20px;display:grid;place-items:center;margin:0 auto 12px;position:relative;z-index:1}
+.step.done .dot{background:var(--brand);color:#fff}
+.step:not(:last-child):after{content:"";position:absolute;top:28px;left:calc(50% + 28px);right:calc(-50% + 28px);height:3px;background:var(--brand-m)}
+.step b{font-size:15.5px;font-weight:700;display:block;line-height:1.4}
+.step span{font-size:13px;color:var(--ink3);display:block;margin-top:4px}
+
+.qual{display:grid;grid-template-columns:180px 1fr 1fr 1fr;gap:12px;align-items:stretch}
+.qual .h{font-size:13.5px;font-weight:700;color:var(--ink3);padding:4px 6px}
+.qual .who{background:var(--navy);color:#fff;border-radius:14px;padding:20px;font-weight:800;font-size:18px;display:flex;align-items:center;line-height:1.35}
+.qual .cell{background:var(--bg);border-radius:14px;padding:18px;font-size:15px;line-height:1.6}
+.qual .cell b{font-weight:700}
+.pill{display:inline-block;background:var(--teal-l);color:var(--teal);font-weight:700;font-size:14px;padding:5px 12px;border-radius:8px;margin:3px 4px 3px 0}
+
+/* docs */
+.doc{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.15s}
+.doc:hover{border-color:var(--brand-m);background:#FFFCFC}
+.doc .ft{width:46px;height:52px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.ft.pdf{background:#D9473C}.ft.doc{background:#2B5797}
+.doc .t{flex:1;min-width:0}
+.doc .t b{display:block;font-size:16px;font-weight:700}
+.doc .t span{font-size:13.5px;color:var(--ink3)}
+.check{display:flex;align-items:flex-start;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px}
+.check:last-child{border-bottom:0}
+.check input{display:none}
+.check .box{width:24px;height:24px;border-radius:7px;border:2px solid #C9CDD5;flex-shrink:0;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.check input:checked+.box{background:var(--brand);border-color:var(--brand)}
+.check input:checked+.box:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked~.txt{color:var(--ink3);text-decoration:line-through}
+.check .txt small{display:block;color:var(--brand);font-size:13px;text-decoration:none;font-weight:600}
+.progress{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.sms{background:#F3F4F6;border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.75;position:relative;white-space:pre-line}
+
+/* chat */
+.chatbox{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:520px;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.bot-av{width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.chat-body{flex:1;overflow-y:auto;padding:24px;background:#FAFAFB;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:78%;padding:14px 18px;border-radius:18px;font-size:15.5px;line-height:1.7;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--brand);color:#fff;border-top-right-radius:6px;align-self:flex-end}
+.msg .src{display:block;margin-top:10px;font-size:12.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:8px}
+.typing{display:flex;gap:5px;padding:18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#C3C7CF;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+.chat-sug{padding:12px 20px 0;background:#fff}
+.chat-in{display:flex;gap:10px;padding:14px 20px 20px;background:#fff}
+.chat-in input{flex:1;height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 18px;font-size:16px;font-family:inherit;outline:none}
+.chat-in input:focus{border-color:var(--brand)}
+
+/* community */
+.comm{display:grid;grid-template-columns:230px 1fr;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden;height:calc(100vh - 210px);min-height:540px}
+.ch-list{border-right:1px solid var(--line);padding:16px 12px;background:#FBFBFC}
+.ch-list .grp{font-size:12px;font-weight:700;color:var(--ink3);padding:8px 10px}
+.ch-list button{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ink2);text-align:left}
+.ch-list button.on{background:var(--brand-l);color:var(--brand)}
+.ch-list button .cnt{margin-left:auto;font-size:12px;color:var(--ink3)}
+.ch-main{display:flex;flex-direction:column;min-width:0}
+.ch-head{padding:18px 24px;border-bottom:1px solid var(--line)}
+.ch-head b{font-size:18px}
+.ch-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.post{display:flex;gap:12px}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;flex-shrink:0}
+.post .meta{font-size:13px;color:var(--ink3)}
+.post .meta b{color:var(--ink);font-size:15px;margin-right:6px}
+.post .body{font-size:15.5px;margin-top:2px;white-space:pre-line}
+.post.staff .body{background:var(--brand-l);padding:10px 14px;border-radius:12px;margin-top:6px}
+
+/* library */
+.lib-row td:first-child b{display:block;font-size:15.5px}
+.lib-row td:first-child span{font-size:13px;color:var(--ink3)}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+.form label{font-size:13px;font-weight:700;color:var(--ink3);display:block;margin-bottom:6px}
+.form input,.form select{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;font-family:inherit;outline:none;background:#fff}
+.form input:focus,.form select:focus{border-color:var(--brand)}
+
+/* toast & modal */
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:#1d2027;color:#fff;padding:14px 22px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,18,25,.45);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:21px;font-weight:800;margin-bottom:6px}
+.modal textarea{width:100%;height:240px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:14.5px;line-height:1.7;resize:none;margin:14px 0;outline:none}
+.meform label{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:14px}
+.meform input{display:block;width:100%;height:48px;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;outline:none}
+.meform input:focus{border-color:var(--brand)}
+.foot{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);line-height:1.8}
+
+/* responsive */
+@media (max-width:1100px){.g4,.quick,.stats{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.qual{grid-template-columns:1fr}.qual .h{display:none}.form{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .side{transform:translateX(-100%)}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .main{margin-left:0}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:20;font-weight:800}
+  .wrap{padding:22px 16px 60px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero{padding:30px 24px}.hero h1{font-size:27px}
+  .stats{padding:0 10px}
+  .sec-head h1{font-size:24px}
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:24px}.step:nth-child(3):after{display:none}
+  .bar-row{grid-template-columns:120px 1fr 52px}
+  .comm{grid-template-columns:1fr}.ch-list{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.ch-list .grp{display:none}.ch-list button{width:auto;white-space:nowrap}
+  .msg{max-width:90%}
+}
+@media print{
+  .side,.topbar,.actions,.no-print{display:none!important}
+  .main{margin:0}.wrap{padding:0}
+  .sec{display:none!important}.sec.on{display:block!important}
+  .card,.stat,.sup,.qa{box-shadow:none;border:1px solid #ddd}
+  body{background:#fff}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="side" id="side">
+  <div class="brand">
+    <div class="logo"><span class="mark">E</span>투자권유대행인 센터</div>
+    <small class="me-orgfull">유진투자증권 서울WM센터</small>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-go="home" class="on"><i data-ic="home"></i>홈</button>
+    <div class="grp">회사 · 제도 안내</div>
+    <button data-go="company"><i data-ic="building"></i>회사 소개</button>
+    <button data-go="system"><i data-ic="badge"></i>투권인 제도 · 자격</button>
+    <button data-go="support"><i data-ic="gift"></i>지원제도 · 보수율</button>
+    <div class="grp">신규 등록</div>
+    <button data-go="register"><i data-ic="file"></i>등록 패키지 · 서류</button>
+    <button data-go="edu"><i data-ic="cap"></i>교육비 지원</button>
+    <button data-go="exam"><i data-ic="cal"></i>자격시험 일정</button>
+    <div class="grp">소통</div>
+    <button data-go="chat"><i data-ic="bot"></i>AI 상담 챗봇</button>
+    <button data-go="community"><i data-ic="chat"></i>투권인 커뮤니티<span class="badge" id="newBadge">N</span></button>
+
+  </nav>
+  <div class="side-foot"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="me-who">서울WM센터</b><button class="btn sm" style="height:30px;padding:0 10px;font-size:13px" onclick="openMe()">수정</button></div><span class="me-tel">02-755-6900</span></div>
+</aside>
+
+<main class="main">
+<div class="topbar"><button onclick="toggleSide()" aria-label="메뉴"><i data-ic="menu"></i></button>투자권유대행인 센터</div>
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="sec on" id="home">
+  <div class="hero">
+    <div class="eyebrow"><span class="me-orgfull">유진투자증권 서울WM센터</span> · Change &amp; Challenge</div>
+    <h1>투자권유대행인을 위한<br>자료 · 등록 · 소통 공간</h1>
+    <p>회사 소개와 제도 안내 자료를 바로 공유하고, 신규 등록 서류를 한 번에 보내고, 궁금한 점은 챗봇과 커뮤니티에서 해결하세요.</p>
+    <div class="actions">
+      <button class="btn lg" style="background:#fff;color:var(--brand)" onclick="go('register')"><i data-ic="send"></i>신규 등록 패키지 보내기</button>
+      <button class="btn lg ghost" onclick="go('chat')"><i data-ic="bot"></i>챗봇에게 물어보기</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">설립</div><div class="v">1954<small>년</small></div><div class="s">1987년 유가증권시장 상장</div></div>
+    <div class="stat"><div class="k">신용등급</div><div class="v">A0</div><div class="s">NICE신용평가 · 2026.03 기준</div></div>
+    <div class="stat"><div class="k">전국 영업점</div><div class="v">8<small>개</small></div><div class="s">2025.12.31 기준</div></div>
+    <div class="stat"><div class="k">성과보수 지급률</div><div class="v">최대 70<small>%</small></div><div class="s">상품별 상이</div></div>
+  </div>
+
+  <div class="callout teal" id="meBanner" style="margin-top:28px;align-items:center;display:none"><i data-ic="user"></i><div style="flex:1"><b>내 직급·이름을 입력해 주세요.</b> 카톡·메일로 보내는 문구에 보내는 사람과 문의처로 자동으로 들어갑니다.</div><button class="btn sm primary" onclick="openMe()">입력하기</button></div>
+  <h3 style="font-size:20px;font-weight:800;margin:40px 0 16px">바로가기</h3>
+  <div class="quick">
+    <button class="qa" onclick="go('company')"><div class="ic red"><i data-ic="building" data-s="26"></i></div><div><b>회사 소개 자료</b><span>재무지표 · 영업점 · 자회사<br>카톡·메일로 바로 공유</span></div></button>
+    <button class="qa" onclick="go('register')"><div class="ic teal"><i data-ic="file" data-s="26"></i></div><div><b>등록 서류 패키지</b><span>서식 6종 + 체크리스트<br>신규 투권인에게 한 번에</span></div></button>
+    <button class="qa" onclick="go('support')"><div class="ic amber"><i data-ic="gift" data-s="26"></i></div><div><b>지원제도 · 보수율</b><span>상품별 지급률<br>6가지 지원 제도</span></div></button>
+    <button class="qa" onclick="go('community')"><div class="ic navy"><i data-ic="chat" data-s="26"></i></div><div><b>투권인 커뮤니티</b><span>공지 확인 · 질문 남기기<br>동료 투권인과 소통</span></div></button>
+  </div>
+
+  <div class="grid g2 mt2">
+    <div class="card">
+      <h2><i data-ic="cal"></i>다가오는 자격시험</h2>
+      <div class="dday" id="ddayBox"></div>
+      <p class="note">※ 2027년 일정은 민간 수험사이트 게시 기준이며, 금융투자협회 공식 공고 후 확정됩니다.</p>
+    </div>
+    <div class="card">
+      <h2><i data-ic="bell"></i>공지사항</h2>
+      <ul class="list">
+        <li><span class="tag red">중요</span><div><b>교육비 지원 확대 (2026.03.03 시행)</b><div class="muted" style="font-size:14px">기타회원까지 등록교육비 전액 지원 · 총수익 50만원 이상 실적 시</div></div></li>
+        <li><span class="tag">서식</span><div><b>위탁계약서 · 교육확인서 개정본 사용</b><div class="muted" style="font-size:14px">2024.07 개정 양식으로만 제출 가능</div></div></li>
+        <li><span class="tag teal">안내</span><div><b>협회 개인정보 사전동의 필수</b><div class="muted" style="font-size:14px">투권인 본인이 금융투자협회 홈페이지에서 직접 진행</div></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card mt">
+    <h2><i data-ic="bot"></i>자주 묻는 질문</h2>
+    <div class="chips" id="homeChips"></div>
+  </div>
+</section>
+
+<!-- ============ COMPANY ============ -->
+<section class="sec" id="company">
+  <div class="sec-head">
+    <div><h1>유진투자증권 소개</h1><p>신규 투권인 후보에게 회사를 소개할 때 사용하세요.</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('company','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <button class="btn" onclick="share('company','mail')"><i data-ic="mail"></i>메일 보내기</button>
+      <button class="btn" onclick="window.print()"><i data-ic="print"></i>PDF 저장</button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>회사 개요</h2>
+      <div class="kv">
+        <div>대표이사</div><div>유창수 · 고경모 (각자 대표이사)</div>
+        <div>설립일</div><div>1954.05.12 <span class="muted">(1987.08.08 상장)</span></div>
+        <div>임직원 수</div><div>총 741명 <span class="muted">(2025.12.31 기준)</span></div>
+        <div>신용등급</div><div><b>A0</b> <span class="muted">(NICE신용평가 2026.03 기준)</span></div>
+        <div>국내 영업망</div><div>8개 점포 <span class="muted">(2025.12.31 기준)</span></div>
+        <div>자회사</div><div>유진자산운용 (100%) · 유진투자선물 (100%)</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>주요 재무지표 <span class="tag">2025.12.31 기준</span></h2>
+      <div class="grid g2" style="gap:12px">
+        <div style="background:var(--bg);border-radius:14px;padding:18px"><div class="muted" style="font-size:14px;font-weight:600">자산</div><div style="font-size:24px;font-weight:800">10조 3,690억원</div></div>
+        <div style="background:var(--bg);border-radius:14px;padding:18px"><div class="muted" style="font-size:14px;font-weight:600">자본</div><div style="font-size:24px;font-weight:800">1조 513억원</div></div>
+      </div>
+      <div style="margin-top:22px;font-size:14px;font-weight:700;color:var(--ink3)">최근 3개년 영업이익 (억원)</div>
+      <div id="opChart" style="display:flex;align-items:flex-end;gap:28px;height:170px;padding:10px 10px 0;border-bottom:2px solid var(--line)"></div>
+      <div style="display:flex;gap:28px;padding:8px 10px 0" id="opLabels"></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <h2>전국 영업점 <span class="tag red">8개</span></h2>
+    <div class="grid g4" id="branches" style="gap:12px"></div>
+  </div>
+  <p class="foot">자료 출처: 「유진투자증권 투자권유대행인 제도 안내」 자료. 수치는 표기된 기준일 현재이며 이후 변동될 수 있습니다.</p>
+</section>
+
+<!-- ============ SYSTEM ============ -->
+<section class="sec" id="system">
+  <div class="sec-head">
+    <div><h1>투자권유대행인 제도 · 자격요건</h1><p>투권인이 무엇이고, 어떤 자격으로 무엇을 권유할 수 있는지 안내합니다.</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('system','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <button class="btn" onclick="share('system','mail')"><i data-ic="mail"></i>메일 보내기</button>
+      <button class="btn" onclick="window.print()"><i data-ic="print"></i>PDF 저장</button>
+    </div>
+  </div>
+  <div class="card" style="border-left:5px solid var(--brand)">
+    <h2>투자권유대행인이란?</h2>
+    <p style="font-size:17px;line-height:1.8">한국금융투자협회가 정한 <b>전문자격시험에 합격</b>한 후 <b>정규교육 과정을 이수</b>한 자로서,<br>유진투자증권과 <b>위탁계약</b>을 맺고 투자자에게 금융투자상품을 투자권유할 수 있는 전문인력입니다.</p>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h2><span class="tag red">증권</span>증권투자권유대행인</h2><p style="font-size:15.5px">증권(집합투자증권 및 파생상품 등 제외)과 단기금융집합투자기구의 집합투자증권 매매를 권유하거나, 투자자문·투자일임·신탁 계약 체결을 권유합니다.</p></div>
+    <div class="card"><h2><span class="tag teal">펀드</span>펀드투자권유대행인</h2><p style="font-size:15.5px">집합투자증권(파생상품 등 제외) 매매를 권유하거나, 투자자문·투자일임·신탁 계약 체결을 권유합니다.</p></div>
+  </div>
+  <div class="card mt">
+    <h2>자격요건과 판매 · 권유 가능 상품</h2>
+    <div class="qual">
+      <div class="h"></div><div class="h">① 협회 전문자격시험 합격</div><div class="h">② 협회 정규교육 과정 이수</div><div class="h">③ 판매 · 권유 가능 상품</div>
+      <div class="who">증권<br>투자권유대행인</div>
+      <div class="cell"><b>증권투자권유대행인 시험</b><br>또는 <b>투자자산운용사 시험</b></div>
+      <div class="cell"><b>증권투자권유대행인 등록교육</b> <span class="tag red">필수</span><br>+ 자문/일임 등록교육 <span class="tag">선택</span><br>+ 신탁 등록교육 <span class="tag">선택</span></div>
+      <div class="cell"><span class="pill">주식 · 채권 · CP</span><span class="pill">랩어카운트</span><span class="pill">신탁</span><div class="muted" style="font-size:13px;margin-top:6px">랩은 자문/일임, 신탁은 신탁 교육 이수 시</div></div>
+      <div class="who" style="background:#0F6466">펀드<br>투자권유대행인</div>
+      <div class="cell"><b>펀드투자권유대행인 시험</b></div>
+      <div class="cell"><b>펀드투자권유대행인 등록교육</b> <span class="tag red">필수</span><br>+ 자문/일임 등록교육 <span class="tag">선택</span><br>+ 신탁 등록교육 <span class="tag">선택</span></div>
+      <div class="cell"><span class="pill">펀드</span><span class="pill">랩어카운트</span><span class="pill">신탁</span><div class="muted" style="font-size:13px;margin-top:6px">랩은 자문/일임, 신탁은 신탁 교육 이수 시</div></div>
+    </div>
+    <div class="callout red mt"><i data-ic="alert"></i><div><b>파생상품은 권유할 수 없습니다.</b> 선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등이 해당됩니다.</div></div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="sec" id="support">
+  <div class="sec-head">
+    <div><h1>지원제도 · 성과보수 지급률</h1><p>유진투자증권이 투권인에게 제공하는 지원 내용입니다.</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('support','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <button class="btn" onclick="share('support','mail')"><i data-ic="mail"></i>메일 보내기</button>
+      <button class="btn" onclick="window.print()"><i data-ic="print"></i>PDF 저장</button>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (아래 표 참고)</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="users"></i></div><b>Finder's Fee</b><div class="big">총수익의 3%</div><p>신규 투권인을 유치하면 그 투권인 실적에 따라 1년간 지급</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="shield"></i></div><b>보증보험료 지원</b><div class="big">16,900원</div><p>신규 투권인의 신원보증보험료 첫 회차 지원</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="cap"></i></div><b>자격시험 · 등록교육비</b><div class="big">실비 지원</div><p>자격증 취득·등록교육 비용 지원 (사번 부여 후 · 실적 조건) <a onclick="go('edu')" style="color:var(--brand);font-weight:700;cursor:pointer">자세히 →</a></p></div>
+    <div class="sup"><div class="ic red"><i data-ic="phone"></i></div><b>편리한 계좌개설</b><div class="big">비대면</div><p>영업점을 방문하지 않고 비대면으로 계좌개설 및 투권인 등록 가능</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="heart"></i></div><b>건강검진 지원</b><div class="big">연 1회</div><p>우수 실적 투권인 대상 종합 건강검진 지원</p></div>
+  </div>
+  <div class="card mt2">
+    <h2>상품별 성과보수 지급률</h2>
+    <div id="payBars"></div>
+    <div class="callout mt"><i data-ic="alert"></i><div>파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유할 수 없습니다. 보수 지급률은 보수지급률 확인서 기준이며, 개인별로 변경할 수 없습니다. 회사 정책에 따라 바뀔 수 있습니다.</div></div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="sec" id="register">
+  <div class="sec-head">
+    <div><h1>신규 등록 패키지</h1><p>신규 투권인에게 필요한 서식과 안내를 한 번에 보내세요.</p></div>
+  </div>
+  <div class="card" style="background:linear-gradient(135deg,#fff 0%,#FFF6F7 100%);border:1px solid var(--brand-m)">
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div class="ic red" style="width:64px;height:64px;border-radius:18px;display:grid;place-items:center"><i data-ic="send" data-s="30"></i></div>
+      <div style="flex:1;min-width:300px"><div style="font-size:21px;font-weight:800;white-space:nowrap">등록 패키지 한 번에 보내기</div><div class="muted">아래에서 보낼 서식을 체크하세요. <b>휴대폰</b>에서는 체크한 서식 파일이 카톡·메일에 바로 첨부되고, <b>PC</b>에서는 서식별 받기 링크가 들어간 안내문이 만들어집니다.</div><div style="margin-top:8px"><span class="tag red" id="selCount">6종 선택됨</span></div></div>
+      <div class="actions">
+        <button class="btn kakao lg" onclick="sendPkg('kakao')"><i data-ic="kakao"></i>카톡으로 보내기</button>
+        <button class="btn lg" onclick="sendPkg('mail')"><i data-ic="mail"></i>메일로 보내기</button>
+        <button class="btn primary lg" onclick="zipPkg()"><i data-ic="down"></i>선택 서식 ZIP 받기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>등록 절차</h2>
+    <div class="flow">
+      <div class="step"><div class="dot">1</div><b>자격취득 ·<br>협회 등록교육</b></div>
+      <div class="step"><div class="dot">2</div><b>영업점 방문<br><span style="display:inline;font-size:12.5px;color:var(--ink3);font-weight:500">(비대면 가능)</span></b></div>
+      <div class="step"><div class="dot">3</div><b>서류 작성 ·<br>제출</b></div>
+      <div class="step"><div class="dot">4</div><b>신용정보 조회 ·<br>이행보증보험 가입</b></div>
+      <div class="step"><div class="dot">5</div><b>협회 등록 ·<br>사번 부여</b></div>
+      <div class="step"><div class="dot">6</div><b>투자권유<br>활동 개시</b></div>
+    </div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card">
+      <h2 style="justify-content:space-between">보낼 서식 선택 <button class="btn sm" onclick="toggleAllDocs()" id="allBtn">전체 해제</button></h2>
+      <div style="display:flex;flex-direction:column;gap:10px" id="docList"></div>
+      <div class="callout red mt"><i data-ic="alert"></i><div><b>모든 서류는 투권인이 직접 자필로 빠짐없이 작성</b>해야 합니다. 빈칸이 있거나 대필 흔적이 있으면 등록할 수 없습니다.</div></div>
+    </div>
+    <div class="card">
+      <h2>제출서류 체크리스트</h2>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span>준비 현황</span><span id="ckCount">0 / 11</span></div>
+      <div class="progress"><i id="ckBar" style="width:0"></i></div>
+      <div id="checklist"></div>
+    </div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card">
+      <h2>작성 시 유의사항</h2>
+      <ul class="list">
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>위탁계약서 2부</b> — 장별 간인과 계인 필수, 도로명 주소로 기입</div></li>
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>위탁계약서 · 교육확인서</b> — 소속 지점장, 부지점장, 준법감시인 중 1인이 직접 교육한 후 작성</div></li>
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>보수지급률 확인서</b> — 지급률 변경 불가</div></li>
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>교육확인서 · 위탁계약서</b> — 반드시 개정본(2024.07)으로 제출</div></li>
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>통장 사본</b> — 당사 통장 (보수 지급용). 통장이 없으면 계좌개설확인서로 대체</div></li>
+        <li><i data-ic="check" style="color:var(--brand)"></i><div><b>주민등록등본</b> — 발급 후 6개월 이내</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>협회 개인정보 사전동의 안내 문자 <span class="tag teal">2024.08.06 시행</span></h2>
+      <p class="muted" style="font-size:14.5px;margin-bottom:12px">투권인 본인이 금융투자협회 홈페이지에서 직접 동의해야 협회 서류 심사가 진행됩니다. 아래 문구를 복사해 보내세요.</p>
+      <div class="sms" id="smsText">[유진투자증권] 투자권유대행인 등록을 위해 아래 링크를 통해 금융투자협회의 개인정보 수집·이용 및 제3자 제공 동의를 진행해 주시기 바랍니다.
+금융투자협회(www.kofia.or.kr) → '투자권유대행인 본인인증' 박스 클릭 후 인증 진행</div>
+      <div class="actions mt">
+        <button class="btn primary" onclick="copyText(document.getElementById('smsText').innerText,'문자 문구를 복사했습니다')"><i data-ic="copy"></i>문구 복사</button>
+        <button class="btn kakao" onclick="kakaoText(document.getElementById('smsText').innerText)"><i data-ic="kakao"></i>카톡으로 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>등록 후 안내 · 실적 조회</h2>
+    <div class="grid g2">
+      <div><p style="font-size:15.5px">사번이 부여되면 투권인 실적 조회 사이트에서 실적을 확인할 수 있습니다. <b>투권인 휴대폰 SMS 인증 후</b> 조회할 수 있습니다.</p>
+        <a class="btn mt" href="https://www.eugenefn.com/keep/keepLogin.do" target="_blank" rel="noopener"><i data-ic="link"></i>실적 조회 사이트 열기</a></div>
+      <div class="callout teal"><i data-ic="lock"></i><div>초기 접속 정보는 사번 부여 후 담당자가 <b>개별로 안내</b>합니다. 첫 접속 후 비밀번호를 꼭 변경해 주세요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDU ============ -->
+<section class="sec" id="edu">
+  <div class="sec-head">
+    <div><h1>교육비 지원</h1><p>2026.03.03 시행 기준 · 기타회원까지 등록교육비 전액 지원</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('edu','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <button class="btn" onclick="share('edu','mail')"><i data-ic="mail"></i>메일 보내기</button>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="sup"><div class="ic red"><i data-ic="cap"></i></div><b>지원 범위</b><p>금융투자교육원 회원기준에 따라 <b>정회원 · 준특별회원 · 기타회원 모두</b> 등록교육비 전액 지원 (실비 금액 내)</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="target"></i></div><b>지원 조건</b><p>당사 투권인으로 등록해 <b>사번이 나온 이후</b>, 총수익 <b>50만원 이상</b> 실적이 발생하면 지원</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="wallet"></i></div><b>지급 방법</b><p>영수증 등 증빙자료를 담당자 메일로 보내면 실비 기준으로 <b>투권인 급여계좌에 입금</b>. 공문은 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다.</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card">
+      <h2>2026년 금융투자교육원 등록교육 수강료 <span class="tag">단위: 원</span></h2>
+      <table class="tbl">
+        <thead><tr><th>구분</th><th class="num">정회원</th><th class="num">준특별회원</th><th class="num">기타</th></tr></thead>
+        <tbody>
+          <tr><td><b>증권</b></td><td class="num">61,000</td><td class="num">73,000</td><td class="num">121,000</td></tr>
+          <tr><td><b>펀드</b></td><td class="num">56,000</td><td class="num">56,000</td><td class="num">56,000</td></tr>
+          <tr><td><b>신탁</b></td><td class="num">49,000</td><td class="num">59,000</td><td class="num">97,000</td></tr>
+          <tr><td><b>랩</b></td><td class="num">37,000</td><td class="num">44,000</td><td class="num">73,000</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 2026년 금융투자교육원 등록교육비 기준이며, 이후 바뀔 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <h2>신청할 때 보낼 내용</h2>
+      <p class="muted" style="font-size:14.5px;margin-bottom:8px">아래 항목을 담당자(<b class="me-who">서울WM센터</b>)에게 사내메일로 보내 주세요.</p>
+      <ul class="list" id="eduList"></ul>
+      <div class="callout mt"><i data-ic="lock"></i><div>계좌번호 같은 개인정보는 이 사이트에 올리지 말고 <b>사내메일로만</b> 보내 주세요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section class="sec" id="exam">
+  <div class="sec-head">
+    <div><h1>자격시험 일정</h1><p>증권 · 펀드 투자권유대행인 시험 일정</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('exam','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <a class="btn" href="https://license.kofia.or.kr" target="_blank" rel="noopener"><i data-ic="link"></i>협회 자격시험센터</a>
+    </div>
+  </div>
+  <div class="callout"><i data-ic="alert"></i><div><b>2027년 일정은 예정입니다.</b> 민간 수험사이트(토마토패스, 2026.12 확인) 게시 기준이며, 금융투자협회 공식 공고가 나오면 확정 일정으로 바꿔 넣습니다.</div></div>
+  <div class="card mt">
+    <h2>2027년 <span class="tag amber">예정 · 협회 공고 확인 전</span></h2>
+    <table class="tbl" id="exam27"></table>
+  </div>
+  <div class="card mt">
+    <h2>2026년 <span class="tag">종료</span></h2>
+    <table class="tbl" id="exam26"></table>
+  </div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section class="sec" id="chat">
+  <div class="sec-head">
+    <div><h1>AI 상담 챗봇</h1><p>센터 자료를 근거로 답합니다. 자료에 없는 내용은 담당자에게 연결해 드립니다.</p></div>
+  </div>
+  <div class="chatbox">
+    <div class="chat-head"><div class="bot-av"><i data-ic="bot" data-s="24"></i></div><div><b style="font-size:17px">투권인 도우미</b><div class="muted" style="font-size:13.5px">등록 · 서류 · 보수율 · 교육비 · 시험일정</div></div><button class="btn sm" style="margin-left:auto" onclick="resetChat()">새 대화</button></div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-sug"><div class="chips" id="chatChips"></div></div>
+    <form class="chat-in" onsubmit="event.preventDefault();ask()">
+      <input id="chatIn" placeholder="궁금한 점을 입력하세요 (예: 교육비 지원 받으려면?)" autocomplete="off">
+      <button class="btn primary lg" type="submit"><i data-ic="send"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="sec" id="community">
+  <div class="sec-head">
+    <div><h1>투권인 커뮤니티</h1><p>공지를 확인하고, 질문을 남기고, 동료 투권인과 정보를 나누세요.</p></div>
+    <div class="actions"><button class="btn sm" onclick="setNick(true)"><i data-ic="user"></i><span id="nickLabel">닉네임 설정</span></button></div>
+  </div>
+  <div class="comm">
+    <div class="ch-list" id="chList"></div>
+    <div class="ch-main">
+      <div class="ch-head"><b id="chTitle"></b><div class="muted" style="font-size:13.5px" id="chDesc"></div></div>
+      <div class="ch-body" id="chBody"></div>
+      <form class="chat-in" onsubmit="event.preventDefault();post()" style="border-top:1px solid var(--line)">
+        <input id="postIn" placeholder="메시지를 입력하세요" autocomplete="off">
+        <button class="btn primary lg" type="submit"><i data-ic="send"></i></button>
+      </form>
+    </div>
+  </div>
+  <p class="note">견본 화면: 지금은 쓴 글이 각자의 휴대폰·PC에만 저장되어 다른 사람에게는 보이지 않습니다. 대화 서버를 연결하면 모두가 같은 대화를 보게 됩니다. 고객 실명이나 계좌정보는 올리지 마세요.</p>
+</section>
+
+
+
+<footer class="foot">
+  본 사이트는 투자권유대행인 업무 지원을 위한 유진투자증권 내부 안내용 페이지입니다 (문의: <span class="me-contact">서울WM센터 · 02-755-6900</span>). 보수율·지원 제도·교육비 등은 회사 정책 및 관련 기관 기준에 따라 변경될 수 있습니다.
+</footer>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modal"><div class="modal">
+  <h3 id="mTitle">카카오톡으로 보내기</h3>
+  <p class="muted" style="font-size:14.5px" id="mDesc">아래 내용이 복사되었습니다. 카카오톡 대화방에 붙여넣기(Ctrl+V) 하세요.</p>
+  <textarea id="mText" readonly></textarea>
+  <div class="actions" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn primary" onclick="copyText(document.getElementById('mText').value,'다시 복사했습니다')"><i data-ic="copy"></i>다시 복사</button></div>
+</div></div>
+
+<div class="modal-bg" id="meModal"><div class="modal">
+  <h3>내 정보 설정</h3>
+  <p class="muted" style="font-size:14.5px">입력한 정보는 카톡·메일로 보내는 문구의 <b>보내는 사람</b>과 <b>문의처</b>, 챗봇 답변에 자동으로 들어갑니다. 이 PC(브라우저)에만 저장됩니다.</p>
+  <form class="meform" onsubmit="event.preventDefault();saveMe()">
+    <label>소속<input id="meOrg" placeholder="예: 서울WM센터" required></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <label>직급<input id="meTitle" placeholder="예: 차장"></label>
+      <label>이름<input id="meName" placeholder="예: 홍길동"></label>
+    </div>
+    <label>전화번호<input id="meTel" placeholder="예: 02-755-6900" required></label>
+    <label>사내메일 <span class="muted" style="font-weight:500">(선택)</span><input id="meMail" placeholder="예: abc@eugenefn.com"></label>
+    <div class="callout teal" style="font-size:14px;margin-top:4px"><div>미리보기: <b id="mePreview"></b></div></div>
+    <div class="actions" style="justify-content:space-between;margin-top:18px">
+      <button type="button" class="btn" onclick="resetMe()">기본값으로</button>
+      <div class="actions"><button type="button" class="btn" onclick="closeMe()">취소</button><button class="btn primary" type="submit">저장</button></div>
+    </div>
+  </form>
+</div></div>
+<script>
+/* ===================== 설정 (운영 시 수정) ===================== */
+const CONFIG = {
+  SITE_URL: "",               // 운영 서버 주소 (예: https://xxx.eugenefn.com/agent). 비어 있으면 현재 주소 사용
+  KAKAO_JS_KEY: "",           // 카카오 개발자 JavaScript 키 (발급 후 입력하면 카카오 공유창 사용)
+  // 담당자 기본값 (각자 화면 왼쪽 아래 [수정]에서 소속·직급·이름·전화를 바꿀 수 있음)
+  DEFAULT_ME: {org:"서울WM센터", title:"", name:"", tel:"02-755-6900", mail:""},
+};
+const _mem={};const store={get(k){try{return localStorage.getItem(k)}catch(e){return k in _mem?_mem[k]:null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){_mem[k]=v}}};
+function ME(){let m={};try{m=JSON.parse(store.get('tg_me')||'{}')}catch(e){}return Object.assign({},CONFIG.DEFAULT_ME,m)}
+function WHO(){const m=ME();return [m.org,m.title,m.name].filter(Boolean).join(' ')}
+function fill(t){const m=ME();return t.replaceAll('{WHO}',WHO()).replaceAll('{ORG}',m.org).replaceAll('{TEL}',m.tel).replaceAll('{MAILLINE}',m.mail?`\n· 메일: ${m.mail}`:'').replaceAll('{CONTACT}',WHO()+' · '+m.tel+(m.mail?' · '+m.mail:''))}
+const siteUrl = () => CONFIG.SITE_URL || (/^https?:/.test(location.protocol)?location.href.split('#')[0]:'');
+
+/* ===================== 아이콘 ===================== */
+const P = {
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/>',
+badge:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3 8 4.5 9.5 8 12 8zm0 0s1.5-5 4-3.5S14.5 8 12 8z"/>',
+file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+cap:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9 17h6"/><circle cx="12" cy="3.5" r="1"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',
+kakao:'<path d="M12 4C6.5 4 2 7.4 2 11.6c0 2.7 1.8 5 4.6 6.4l-1 3.6 4.1-2.7c.8.1 1.5.2 2.3.2 5.5 0 10-3.4 10-7.5S17.5 4 12 4z" fill="currentColor" stroke="none"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+print:'<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.5 4 2.8 4 6"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+heart:'<path d="M12 20s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.3-8 11-8 11z"/>',
+down:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+check:'<path d="m5 12 5 5 9-10"/>',
+copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+hash:'<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>'
+};
+function icon(n,s=20){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`}
+function paintIcons(root=document){root.querySelectorAll('i[data-ic]').forEach(el=>{el.outerHTML=icon(el.dataset.ic,+(el.dataset.s||20))})}
+
+/* ===================== 데이터 ===================== */
+const DOCS=[
+ {f:'01_application.pdf',dn:'01_투자권유대행인_지원서.pdf',t:'투자권유대행인 지원서',d:'1부 · 자필 작성'},
+ {f:'02_pay-rate.pdf',dn:'02_보수지급률_확인서.pdf',t:'보수지급률 확인서',d:'1부 · 지급률 변경 불가'},
+ {f:'03_training-confirm.pdf',dn:'03_교육확인서_별지1호.pdf',t:'교육확인서 (별지1호)',d:'1부 · 개정본 · 지점장 등 교육 후 작성'},
+ {f:'04-1_privacy-summary.pdf',dn:'04-1_개인정보_요약동의서.pdf',t:'수집·이용·제공·조회 요약동의서',d:'필수 · 요약 또는 상세 중 택1'},
+ {f:'04-2_privacy-detail.pdf',dn:'04-2_개인정보_상세동의서.pdf',t:'수집·이용·제공·조회 상세동의서',d:'필수 · 요약 또는 상세 중 택1'},
+ {f:'05_contract.pdf',dn:'05_위탁계약서_2406.pdf',t:'투자권유대행인 위탁계약서',d:'2부 · 개정본 · 간인/계인 · 도로명 주소'},
+];
+const CHECK=[
+ ['투자권유대행인 지원서 1부',''],
+ ['보수지급률 확인서 1부','지급률 변경 불가'],
+ ['교육확인서(별지1호) 1부','개정본으로 제출'],
+ ['수집·이용·제공·조회 요약동의서 또는 상세동의서',''],
+ ['금융투자전문인력 자격시험 합격증 사본 1부',''],
+ ['금융투자교육원 등록교육 수료증 사본 1부','증권 또는 펀드 필수 · 자문/일임 · 신탁은 추가 시'],
+ ['위탁계약서 2부','개정본 · 장별 간인/계인 · 도로명 주소'],
+ ['신분증 사본 1부 (주민등록증·운전면허증·여권)',''],
+ ['주민등록등본 1부','6개월 이내 발급'],
+ ['당사 통장 사본 1부 (보수 지급용)','없으면 계좌개설확인서로 대체'],
+ ['금융투자협회 개인정보처리 및 제3자 제공 동의','투권인 본인이 협회 홈페이지에서 직접'],
+];
+const PAY=[
+ ['주식 (해외주식 포함)','온라인',70],['주식 (해외주식 포함)','오프라인',40],
+ ['집합투자증권','파생펀드 제외',70],['채권 · 신탁 · ELB','',70],
+ ['랩어카운트','기타 랩',60],['랩어카운트','소액채권랩',40],['본인 계좌','',40],
+];
+const BRANCHES=[['서울WM센터','서울'],['여의도WM센터','서울'],['챔피언스라운지 금융센터','서울'],['대구지역 영업점','대구'],['경북지역 영업점','경북'],['대전지역 영업점','대전'],['광주지역 영업점','광주'],['부산지역 영업점','부산']];
+const EXAM27=[
+ ['증권투자권유대행인','25회','2027-04-18','2027-03-08','2027-03-12','2027-04-29'],
+ ['펀드투자권유대행인','25회','2027-05-30','2027-04-19','2027-04-23','2027-06-10'],
+ ['증권투자권유대행인','26회','2027-10-17','2027-09-06','2027-09-10','2027-10-28'],
+ ['펀드투자권유대행인','26회','2027-11-28','2027-10-18','2027-10-22','2027-12-09'],
+];
+const EXAM26=[
+ ['증권투자권유대행인','23회','2026-04-19','2026-03-23','2026-03-27','2026-04-30'],
+ ['펀드투자권유대행인','23회','2026-05-31','2026-04-27','2026-04-30','2026-06-11'],
+ ['증권투자권유대행인','24회','2026-10-18','2026-09-14','2026-09-18','2026-10-29'],
+ ['펀드투자권유대행인','24회','2026-11-29','2026-11-02','2026-11-06','2026-12-10'],
+];
+
+/* ===================== 내비게이션 ===================== */
+function go(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.getElementById('side').classList.remove('open');
+  history.replaceState(null,'','#'+id); window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='community'){document.getElementById('newBadge').style.display='none';renderComm()}
+  if(id==='chat'&&!document.getElementById('chatBody').children.length)resetChat();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function toggleSide(){document.getElementById('side').classList.toggle('open')}
+
+/* ===================== 공유 (카톡/메일) ===================== */
+const won=n=>n.toLocaleString('ko-KR');
+const SHARE={
+ company:{title:'유진투자증권 회사 소개',text:`[유진투자증권 회사 소개]
+· 설립 1954.05.12 (1987.08.08 상장)
+· 신용등급 A0 (NICE신용평가, 2026.03 기준)
+· 자산 10조 3,690억원 / 자본 1조 513억원 (2025.12.31 기준)
+· 영업이익 FY25 571억원 · FY24 453억원 · FY23 135억원
+· 전국 8개 영업점 (서울 3, 대구·경북·대전·광주·부산 각 1)
+· 자회사: 유진자산운용(100%), 유진투자선물(100%)`},
+ system:{title:'투자권유대행인 제도 안내',text:`[유진투자증권 투자권유대행인 제도 안내]
+투자권유대행인은 금융투자협회 전문자격시험 합격 후 정규교육을 이수하고, 유진투자증권과 위탁계약을 맺어 금융투자상품을 투자권유하는 전문인력입니다.
+
+■ 증권 투권인: 증권투자권유대행인 시험(또는 투자자산운용사) 합격 + 증권 등록교육 → 주식·채권·CP
+■ 펀드 투권인: 펀드투자권유대행인 시험 합격 + 펀드 등록교육 → 펀드
+※ 자문/일임 교육 이수 시 랩어카운트, 신탁 교육 이수 시 신탁 추가
+※ 파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유 불가`},
+ support:{title:'투자권유대행인 지원제도',text:`[유진투자증권 투자권유대행인 지원제도]
+· 성과보수율: 상품별 최대 70% (주식 온라인 70%/오프라인 40%, 펀드·채권·신탁·ELB 70%, 기타 랩 60%, 소액채권랩 40%, 본인 계좌 40%)
+· Finder's Fee: 신규 투권인 유치 시 해당 투권인 실적에 따라 1년간 총수익의 3%
+· 신원보증보험료: 신규 투권인 첫 회차(16,900원) 지원
+· 자격시험·등록교육비 지원 (사번 부여 후, 총수익 50만원 이상 실적 시 실비)
+· 비대면 계좌개설 및 투권인 등록 가능
+· 우수 실적 투권인 종합 건강검진(연 1회)
+※ 파생상품은 권유 불가. 보수율은 회사 정책에 따라 바뀔 수 있습니다.`},
+ edu:{title:'투자권유대행인 교육비 지원 안내',text:`[투자권유대행인 등록교육비 지원 안내 · 2026.03.03 시행]
+· 금융투자교육원 회원기준에 따라 기타회원까지 등록교육비 전액 지원 (실비 금액 내)
+· 조건: 당사 투권인 등록(사번 부여) 후 총수익 50만원 이상 실적 발생
+· 신청: 사번 / 성명 / 소속 지점 / 지원받을 계좌 / 지원 금액 / 수료증·합격증 스캔본 / 시험·교육 영수증 스캔본을 담당자({WHO})에게 사내메일로 송부
+· 지급: 공문 월 1회 취합 발송 → 급여계좌 입금 (지급일이 늦어질 수 있음)
+
+2026 등록교육 수강료(정회원/준특별/기타): 증권 61,000/73,000/121,000 · 펀드 56,000 · 신탁 49,000/59,000/97,000 · 랩 37,000/44,000/73,000`},
+ exam:{title:'2027 투자권유대행인 시험 일정(예정)',text:`[2027 투자권유대행인 자격시험 일정 · 예정]
+※ 금융투자협회 공식 공고 전 일정으로 변경될 수 있습니다.
+· 증권 25회: 접수 3/8~3/12 → 시험 4/18(일) → 발표 4/29
+· 펀드 25회: 접수 4/19~4/23 → 시험 5/30(일) → 발표 6/10
+· 증권 26회: 접수 9/6~9/10 → 시험 10/17(일) → 발표 10/28
+· 펀드 26회: 접수 10/18~10/22 → 시험 11/28(일) → 발표 12/9
+접수: 금융투자협회 자격시험센터 license.kofia.or.kr`},
+};
+SHARE.register={title:'투자권유대행인 신규 등록 안내',get text(){return pkgText(DOCS,'link')}};
+
+function share(key,via){
+  const s=SHARE[key]; const text=fill(s.text+(key==='register'||!siteUrl()?'':`\n\n자세히 보기: ${siteUrl()}#${key}`)+(key==='register'?'':'\n\n문의: {CONTACT}'));
+  if(via==='mail'){
+    location.href=`mailto:?subject=${encodeURIComponent('[유진투자증권] '+s.title)}&body=${encodeURIComponent(text)}`;
+    toast('메일 앱을 엽니다. 받는 사람을 입력하고 보내세요'); return;
+  }
+  kakaoText(text,s.title);
+}
+async function kakaoText(text,title='유진투자증권 투권인 센터'){
+  if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){
+    Kakao.Share.sendDefault({objectType:'text',text:text.slice(0,200),link:{mobileWebUrl:siteUrl(),webUrl:siteUrl()}});return;
+  }
+  if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
+    try{await navigator.share({title,text});return}catch(e){if(e.name==='AbortError')return}
+  }
+  await copyText(text,null);
+  document.getElementById('mTitle').textContent='카카오톡으로 보내기';
+  document.getElementById('mText').value=text;
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+async function copyText(t,msg='복사했습니다'){
+  try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  if(msg)toast(msg);
+}
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+/* ===================== 서식 첨부 보내기 ===================== */
+const BLOBS={};const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function prefetchDocs(){if(!/^https?:/.test(location.protocol))return;for(const d of DOCS){if(BLOBS[d.f])continue;try{const r=await fetch('files/'+d.f);if(r.ok)BLOBS[d.f]=await r.blob()}catch(e){}}}
+function selDocs(){return [...document.querySelectorAll('.dsel:checked')].map(e=>DOCS[+e.dataset.i])}
+function updSel(){const n=selDocs().length;document.getElementById('selCount').textContent=n?`${n}종 선택됨`:'선택된 서식 없음';document.getElementById('allBtn').textContent=n===DOCS.length?'전체 해제':'전체 선택'}
+function toggleAllDocs(){const all=selDocs().length===DOCS.length;document.querySelectorAll('.dsel').forEach(e=>e.checked=!all);updSel()}
+const fileUrl=d=>siteUrl()?new URL('files/'+d.f,siteUrl()).href:'';
+function pkgText(sel,mode){
+  const head=`[유진투자증권 투자권유대행인 신규 등록 안내]
+안녕하세요, 유진투자증권 {WHO}입니다. 투자권유대행인 등록에 필요한 서식과 안내를 보내드립니다.
+
+■ 서식 ${sel.length}종`;
+  const files=mode==='attach'?'\n(파일로 첨부해 드립니다)\n'+sel.map(d=>'· '+d.t).join('\n')
+    :'\n'+sel.map(d=>`· ${d.t}${fileUrl(d)?'\n  '+fileUrl(d):''}`).join('\n')+(siteUrl()?'':'\n(사이트를 웹에 올리면 서식별 받기 링크가 들어갑니다)');
+  return fill(head+files+`
+
+■ 제출서류
+${CHECK.map((c,i)=>`${i+1}. ${c[0]}${c[1]?' ('+c[1]+')':''}`).join('\n')}
+
+■ 꼭 지켜 주세요
+· 모든 서류는 본인이 직접 자필로 빠짐없이 작성 (빈칸·대필 시 등록 불가)
+· 위탁계약서·교육확인서는 개정본으로, 지점장·부지점장·준법감시인 중 1인 교육 후 작성
+· 금융투자협회(www.kofia.or.kr) → '투자권유대행인 본인인증'에서 개인정보 제공 동의 진행
+${siteUrl()?'\n자세한 안내: '+siteUrl()+'#register\n':''}
+문의: {CONTACT}`);
+}
+async function sendPkg(via){
+  const sel=selDocs();if(!sel.length){toast('보낼 서식을 1개 이상 체크해 주세요');return}
+  const title='유진투자증권 투자권유대행인 등록 서식';
+  if(isMobile&&navigator.canShare){
+    const files=sel.filter(d=>BLOBS[d.f]).map(d=>new File([BLOBS[d.f]],d.dn,{type:'application/pdf'}));
+    if(files.length===sel.length&&navigator.canShare({files})){
+      const text=pkgText(sel,'attach');
+      copyText(text,null);
+      try{await navigator.share({files,title,text});toast('안내 문구도 복사해 두었어요. 대화창에 붙여넣기 하면 함께 보낼 수 있어요');}
+      catch(e){if(e.name!=='AbortError')toast('공유를 열지 못했습니다. 다시 눌러 주세요')}
+      return;
+    }
+    prefetchDocs();
+  }
+  const text=pkgText(sel,'link');
+  if(via==='mail'){location.href=`mailto:?subject=${encodeURIComponent('[유진투자증권] 투자권유대행인 등록 서식 안내')}&body=${encodeURIComponent(text)}`;toast('메일 앱을 엽니다. 서식 받기 링크가 본문에 들어 있어요');return}
+  kakaoText(text,title);
+}
+async function zipPkg(){
+  const sel=selDocs();if(!sel.length){toast('받을 서식을 1개 이상 체크해 주세요');return}
+  if(!window.JSZip||!/^https?:/.test(location.protocol)){sel.forEach((d,i)=>setTimeout(()=>{const a=document.createElement('a');a.href='files/'+d.f;a.download=d.dn;document.body.appendChild(a);a.click();a.remove()},i*450));toast('서식을 하나씩 내려받습니다');return}
+  toast('ZIP 파일을 만드는 중입니다…');
+  await prefetchDocs();const z=new JSZip();sel.forEach(d=>{if(BLOBS[d.f])z.file(d.dn,BLOBS[d.f])});
+  const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='유진투자증권_투권인_등록서식.zip';document.body.appendChild(a);a.click();a.remove();
+  toast(`서식 ${sel.length}종을 ZIP으로 받았습니다. 메일·카톡에 첨부해 보내세요`);
+}
+
+/* ===================== 화면 그리기 ===================== */
+function fmtD(s){const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')}(${'일월화수목금토'[d.getDay()]})`}
+function renderStatic(){
+  // 영업이익 차트
+  const op=[['FY23',135],['FY24',453],['FY25',571]];
+  document.getElementById('opChart').innerHTML=op.map(([y,v],i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b style="font-size:17px;margin-bottom:6px;color:${i==2?'var(--brand)':'var(--ink2)'}">${v}</b><div style="width:56px;height:${v/571*120}px;border-radius:10px 10px 0 0;background:${i==2?'var(--brand)':'#E3A6AF'}"></div></div>`).join('');
+  document.getElementById('opLabels').innerHTML=op.map(([y])=>`<div style="flex:1;text-align:center;font-size:14px;font-weight:600;color:var(--ink3)">${y}</div>`).join('');
+  document.getElementById('branches').innerHTML=BRANCHES.map(([n,r])=>`<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:var(--bg)"><span class="ic red" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center">${icon('pin',18)}</span><div><b style="font-size:15px">${n}</b><div class="muted" style="font-size:13px">${r}</div></div></div>`).join('');
+  // 보수율
+  document.getElementById('payBars').innerHTML=PAY.map(([a,b,p])=>`<div class="bar-row"><div class="lb">${a}${b?`<small>${b}</small>`:''}</div><div class="bar"><i class="${p>=70?'':p>=60?'mid':'low'}" style="width:${p}%"></i></div><div class="pct">${p}%</div></div>`).join('');
+  // 서식
+  document.getElementById('docList').innerHTML=DOCS.map((d,i)=>`<label class="doc" style="cursor:pointer"><span class="check" style="padding:0;border:0"><input type="checkbox" class="dsel" data-i="${i}" checked><span class="box"></span></span><div class="ft pdf">PDF</div><div class="t"><b>${d.t}</b><span>${d.d}</span></div><a class="btn sm" href="files/${d.f}" download="${d.dn}" onclick="event.stopPropagation()">${icon('down',16)}받기</a></label>`).join('');
+  document.querySelectorAll('.dsel').forEach(e=>e.onchange=updSel);updSel();
+  // 체크리스트
+  const saved=JSON.parse(store.get('tg_ck')||'[]');
+  document.getElementById('checklist').innerHTML=CHECK.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}><span class="box"></span><span class="txt">${i+1}. ${c[0]}${c[1]?`<small>${c[1]}</small>`:''}</span></label>`).join('');
+  document.querySelectorAll('#checklist input').forEach(el=>el.onchange=updCk);updCk();
+  // 교육비 신청 항목
+  document.getElementById('eduList').innerHTML=['투권인 사번 · 성명 · 소속 지점','교육비를 지원받을 계좌번호','지원받아야 하는 금액','교육 이수 수료증 · 시험 합격증 스캔본','시험 · 교육 영수증 스캔본'].map(t=>`<li>${icon('check',18).replace('<svg','<svg style="color:var(--brand);margin-top:3px"')}<span>${t}</span></li>`).join('');
+  // 시험
+  const head='<thead><tr><th>시험</th><th>회차</th><th>접수기간</th><th>시험일</th><th>합격자 발표</th></tr></thead>';
+  const row=r=>`<tr><td><span class="tag ${r[0].startsWith('증권')?'red':'teal'}">${r[0].slice(0,2)}</span> <b>${r[0]}</b></td><td>${r[1]}</td><td>${fmtD(r[3])} ~ ${fmtD(r[4])}</td><td><b>${fmtD(r[2])}</b></td><td>${fmtD(r[5])}</td></tr>`;
+  document.getElementById('exam27').innerHTML=head+'<tbody>'+EXAM27.map(row).join('')+'</tbody>';
+  document.getElementById('exam26').innerHTML=head+'<tbody>'+EXAM26.map(row).join('')+'</tbody>';
+  // D-day
+  const today=new Date();today.setHours(0,0,0,0);
+  const next=[...EXAM26,...EXAM27].map(r=>({r,rc:new Date(r[3]+'T00:00:00'),ex:new Date(r[2]+'T00:00:00')})).filter(x=>x.ex>=today).sort((a,b)=>a.ex-b.ex)[0];
+  if(next){const opening=next.rc>today;const tgt=opening?next.rc:next.ex;const dd=Math.round((tgt-today)/864e5);
+    document.getElementById('ddayBox').innerHTML=`<div class="num"><div><b>D-${dd}</b><small>${opening?'접수 시작':'시험일'}</small></div></div><div><div style="font-size:19px;font-weight:800">${next.r[0]} ${next.r[1]}</div><div style="font-size:15.5px;color:var(--ink2);margin-top:4px">접수 ${fmtD(next.r[3])} ~ ${fmtD(next.r[4])}<br>시험 <b>${fmtD(next.r[2])}</b> · 발표 ${fmtD(next.r[5])}</div><button class="btn sm mt" style="margin-top:10px" onclick="go('exam')">전체 일정 보기</button></div>`}
+  // FAQ chips
+  const faq=['투권인 등록 절차가 궁금해요','제출서류가 뭐예요?','교육비 지원 받으려면?','보수율이 어떻게 되나요?','파생상품도 권유할 수 있나요?','다음 시험 일정은?','Finder\'s Fee가 뭐예요?','통장이 없으면요?'];
+  const ch=faq.map(q=>`<button class="chip" onclick="askQ('${q.replace(/'/g,"\\'")}')">${q}</button>`).join('');
+  document.getElementById('homeChips').innerHTML=ch;document.getElementById('chatChips').innerHTML=faq.slice(0,6).map(q=>`<button class="chip" onclick="askQ('${q.replace(/'/g,"\\'")}',true)">${q}</button>`).join('');
+}
+function updCk(){const on=[...document.querySelectorAll('#checklist input:checked')].map(e=>+e.dataset.i);store.set('tg_ck',JSON.stringify(on));document.getElementById('ckCount').textContent=`${on.length} / ${CHECK.length}`;document.getElementById('ckBar').style.width=(on.length/CHECK.length*100)+'%'}
+
+/* ===================== 챗봇 (자료 기반 답변) ===================== */
+const KB=[
+ {k:['투권인이란','투자권유대행인이란','뭐하는','무엇','정의','차이','증권투권','펀드투권'],a:`투자권유대행인은 금융투자협회 전문자격시험에 합격하고 정규교육을 이수한 뒤, 유진투자증권과 위탁계약을 맺어 금융투자상품을 투자권유하는 전문인력입니다.
+
+· 증권 투권인: 주식·채권·CP 등 증권과 단기금융펀드(MMF) 매매 권유, 자문·일임·신탁 계약 권유
+· 펀드 투권인: 펀드(집합투자증권) 매매 권유, 자문·일임·신탁 계약 권유`,s:'투자권유대행인 제도 안내 p.3',go:'system'},
+ {k:['자격','요건','시험 종류','투자자산운용사','어떤 시험','자격증'],a:`자격요건은 ① 협회 전문자격시험 합격 → ② 협회 정규(등록)교육 이수입니다.
+
+· 증권 투권인: 증권투자권유대행인 시험 또는 투자자산운용사 시험 + 증권 등록교육
+· 펀드 투권인: 펀드투자권유대행인 시험 + 펀드 등록교육
+· 자문/일임 교육을 추가로 이수하면 랩어카운트, 신탁 교육을 이수하면 신탁도 권유할 수 있습니다.`,s:'제도 안내 p.4',go:'system'},
+ {k:['랩','신탁','자문','일임','추가'],a:`랩어카운트와 신탁은 추가 교육을 이수해야 권유할 수 있습니다.
+
+· 자문/일임 등록교육(선택) → 랩어카운트
+· 신탁 등록교육(선택) → 신탁
+추가 자격을 원하면 해당 교육 수료증을 함께 제출하세요.`,s:'투권인 지원서류 안내',go:'system'},
+ {k:['파생','els','레버리지','인버스','선물','옵션'],a:`아니요. 파생상품은 권유할 수 없습니다.
+선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등이 해당됩니다. (원금보장형인 ELB는 권유 가능, 보수율 70%)`,s:'제도 안내 p.6',go:'support'},
+ {k:['보수','지급률','수수료','몇 %','퍼센트','온라인','오프라인','본인 계좌','본인계좌'],a:`상품별 성과보수 지급률입니다.
+
+· 주식(해외주식 포함) 온라인 70% / 오프라인 40%
+· 집합투자증권(파생펀드 제외) 70%
+· 채권 · 신탁 · ELB 70%
+· 랩어카운트: 기타 랩 60% / 소액채권랩 40%
+· 본인 계좌 40%
+보수지급률은 개인별로 변경할 수 없고, 회사 정책에 따라 바뀔 수 있습니다.`,s:'제도 안내 p.6 · 보수지급률 확인서',go:'support'},
+ {k:['finder','파인더','유치','소개','보너스','bonus'],a:`Finder's Fee는 신규 투자권유대행인을 유치하면 지급하는 보너스입니다.
+유치한 신규 투권인의 실적에 따라 1년간 그 투권인 총수익의 3%를 지급합니다.`,s:'제도 안내 p.5',go:'support'},
+ {k:['보증보험','보험료','이행보증','신원보증'],a:`신규 투권인의 신원보증보험료 첫 회차(16,900원)를 회사가 지원합니다.
+등록 절차 중 '신용정보 조회 및 이행보증보험 가입' 단계에서 진행됩니다.`,s:'제도 안내 p.5·p.7',go:'support'},
+ {k:['건강검진','검진'],a:`우수 실적 투권인을 대상으로 연 1회 종합 건강검진을 지원합니다. 대상 기준은 담당자({WHO} · {TEL})에게 문의해 주세요.`,s:'제도 안내 p.5',go:'support'},
+ {k:['비대면','방문','계좌개설','계좌 개설'],a:`영업점을 방문하지 않고 비대면으로 계좌개설과 투권인 등록이 가능합니다.`,s:'제도 안내 p.5',go:'support'},
+ {k:['교육비','수강료','지원금','환급','접수비','응시료','비용'],a:`2026.03.03부터 등록교육비 지원이 확대되었습니다.
+
+· 지원 범위: 금융투자교육원 회원기준에 따라 기타회원까지 전액 지원 (실비 금액 내)
+· 조건: 당사 투권인 등록 후 사번이 나온 뒤, 총수익 50만원 이상 실적 발생
+· 신청: 사번·성명·소속 지점·지원받을 계좌·금액·수료증/합격증 스캔본·영수증 스캔본을 담당자({WHO})에게 사내메일로
+· 지급: 공문을 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다. 급여계좌로 입금됩니다.`,s:'교육비 지원 변경 공지 (2026.03.03 시행)',go:'edu'},
+ {k:['절차','순서','등록 방법','어떻게 등록','등록하려면','과정'],a:`등록 절차는 6단계입니다.
+
+① 자격취득 및 협회 등록교육
+② 유진투자증권 영업점 방문 (비대면 가능)
+③ 서류 작성 및 제출
+④ 신용정보 조회 및 이행보증보험 가입
+⑤ 협회 등록 및 사번 부여
+⑥ 투자권유 활동 개시`,s:'제도 안내 p.7',go:'register'},
+ {k:['서류','제출','준비물','필요한','구비'],a:`제출서류는 11가지입니다.
+
+1. 지원서 1부  2. 보수지급률 확인서 1부  3. 교육확인서(별지1호) 1부
+4. 수집·이용·제공·조회 요약 또는 상세동의서
+5. 자격시험 합격증 사본  6. 등록교육 수료증 사본
+7. 위탁계약서 2부 (간인·계인, 도로명 주소)
+8. 신분증 사본  9. 주민등록등본(6개월 이내)
+10. 당사 통장 사본  11. 협회 사이트 개인정보 제공 동의
+
+'등록 패키지' 메뉴에서 서식을 한 번에 받을 수 있습니다.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['자필','대필','빈칸','작성 방법','직접'],a:`모든 서류는 투권인 본인이 직접 자필로 빠짐없이 작성해야 합니다. 빈 부분이 있거나 대필 흔적이 있으면 투권인으로 등록할 수 없습니다.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['교육확인서','누가 교육','지점장','준법감시인','부지점장'],a:`위탁계약서와 교육확인서는 소속 지점장, 부지점장, 준법감시인 중 1인이 직접 교육한 뒤 작성합니다. 반드시 개정본으로 제출하세요.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['위탁계약서','간인','계인','도로명','계약서'],a:`위탁계약서는 2부 제출합니다. 장마다 간인하고 계인해야 하며, 주소는 도로명 주소로 적어야 합니다. 2024.07 개정본만 받습니다.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['사전동의','협회 동의','kofia','개인정보 동의','제3자','본인인증'],a:`2024.08.06부터 투권인 본인이 금융투자협회 사이트에서 개인정보 처리 및 제3자 제공에 직접 동의해야 협회 서류 심사가 진행됩니다.
+
+방법: 금융투자협회(www.kofia.or.kr) 홈페이지 → '투자권유대행인 사전동의(본인인증)' 배너 클릭 → 인증 후 동의
+'등록 패키지' 메뉴에 바로 보낼 수 있는 안내 문자가 있습니다.`,s:'투권인 지원서류 안내 11번',go:'register'},
+ {k:['통장','계좌개설확인서','급여계좌'],a:`보수 지급용으로 당사 통장 사본 1부를 제출합니다. 통장이 없으면 계좌개설확인서로 대체할 수 있습니다.`,s:'투권인 지원서류 안내 10번',go:'register'},
+ {k:['등본','주민등록','신분증'],a:`신분증 사본(주민등록증·운전면허증·여권 중 1) 1부와 주민등록등본 1부(발급 후 6개월 이내)를 제출합니다.`,s:'투권인 지원서류 안내 8·9번',go:'register'},
+ {k:['수료증','합격증'],a:`· 자격시험 합격증 사본 1부
+· 금융투자교육원 등록교육 수료증 사본 1부: 증권 투권인은 증권 등록교육, 펀드 투권인은 펀드 등록교육 수료증이 필수입니다. 자문/일임·신탁을 추가하려면 해당 수료증도 함께 내세요.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['시험','일정','언제','접수','합격자','발표','다음 시험'],a:null,s:'민간 수험사이트 게시 2027 일정 (협회 공고 전)',go:'exam'},
+ {k:['실적','조회','사이트','로그인','아이디','비밀번호'],a:`사번 부여 후 투권인 실적 조회 사이트(eugenefn.com/keep)에서 휴대폰 SMS 인증 후 실적을 조회할 수 있습니다. 초기 접속 정보는 담당자가 개별 안내하며, 첫 접속 후 비밀번호를 변경해 주세요.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['회사','유진','신용등급','재무','자산','자본','영업이익','설립','대표'],a:`유진투자증권은 1954년 설립, 1987년 상장한 증권사입니다.
+· 신용등급 A0 (NICE신용평가, 2026.03 기준)
+· 자산 10조 3,690억원 · 자본 1조 513억원 · 영업이익 571억원 (2025.12.31 기준)
+· 자회사: 유진자산운용, 유진투자선물 (각 100%)`,s:'제도 안내 p.1',go:'company'},
+ {k:['영업점','지점','센터','어디','위치'],a:`전국 8개 영업점이 있습니다 (2025.12.31 기준).
+· 서울 3곳: 서울WM센터, 여의도WM센터, 챔피언스라운지 금융센터
+· 대구, 경북, 대전, 광주, 부산 각 1곳`,s:'제도 안내 p.2',go:'company'},
+ {k:['문의','담당자','연락','전화','메일'],a:null,s:'',go:null},
+];
+function examAnswer(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const up=EXAM27.filter(r=>new Date(r[2])>=today);
+  return `2027년 투자권유대행인 시험 일정(예정)입니다.\n\n`+up.map(r=>`· ${r[0].slice(0,2)} ${r[1]}: 접수 ${fmtD(r[3])}~${fmtD(r[4])} → 시험 ${fmtD(r[2])} → 발표 ${fmtD(r[5])}`).join('\n')+`\n\n※ 금융투자협회 공식 공고 전 일정이라 바뀔 수 있습니다. 접수는 license.kofia.or.kr에서 합니다.`;
+}
+function findAnswer(q){
+  const t=q.toLowerCase().replace(/\s+/g,' ');
+  let best=null,score=0;
+  KB.forEach(e=>{let sc=0;e.k.forEach(k=>{if(t.includes(k.toLowerCase()))sc+=k.length>2?2:1});if(sc>score){score=sc;best=e}});
+  if(!best)return {a:fill(`죄송합니다. 센터 자료에서 정확한 답을 찾지 못했습니다.\n\n담당자({WHO} · {TEL})에게 문의하시거나, 커뮤니티 '질문 · 답변' 채널에 남겨 주시면 담당자가 답변드립니다.`),s:'',go:'community',miss:true};
+  if(best.k[0]==='문의')return {a:fill(`담당자: {WHO}\n· 연락처: {TEL}{MAILLINE}\n· 교육비 신청 등 서류는 사내메일로 보내 주세요.`),s:''};
+  return {a:fill(best.a||examAnswer()),s:best.s,go:best.go};
+}
+const GO_LABEL={system:'제도 · 자격',support:'지원제도 · 보수율',register:'등록 패키지',edu:'교육비 지원',exam:'시험 일정',company:'회사 소개',community:'커뮤니티에 질문하기'};
+function addMsg(html,who){const b=document.getElementById('chatBody');const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function resetChat(){document.getElementById('chatBody').innerHTML='';addMsg(`안녕하세요! 유진투자증권 투권인 도우미입니다.\n등록 절차, 제출서류, 보수율, 교육비 지원, 시험 일정 등을 물어보세요.<span class="src">답변은 센터에 올린 자료를 근거로 하며, 최종 확인은 담당자에게 해 주세요.</span>`,'bot')}
+function ask(){const el=document.getElementById('chatIn');const q=el.value.trim();if(!q)return;el.value='';askQ(q,true)}
+function askQ(q,stay){
+  if(!stay)go('chat');
+  if(!document.getElementById('chatBody').children.length)resetChat();
+  addMsg(esc(q),'me');
+  const ty=addMsg('<div class="typing"><i></i><i></i><i></i></div>','bot');ty.style.padding='0';
+  setTimeout(()=>{ty.remove();const r=findAnswer(q);
+    addMsg(esc(r.a)+(r.s?`<span class="src">근거: ${r.s}</span>`:'')+(r.go?`<div style="margin-top:10px"><button class="btn sm" onclick="go('${r.go}')">${GO_LABEL[r.go]} 보기 →</button></div>`:''),'bot');
+  },650);
+}
+
+/* ===================== 커뮤니티 ===================== */
+const CH=[
+ {id:'notice',n:'공지사항',d:'담당자 공지 · 투권인은 읽기만 가능',staffOnly:true},
+ {id:'qna',n:'질문 · 답변',d:'업무 관련 궁금한 점을 남기면 담당자와 동료가 답합니다'},
+ {id:'product',n:'상품 · 시황',d:'상품 정보와 시장 이야기를 나눕니다'},
+ {id:'free',n:'자유게시판',d:'투권인끼리 자유롭게 소통합니다'},
+];
+const SEED={
+ notice:[{u:'{ORG}',staff:1,t:'2026-03-03 09:00',m:'[교육비 지원 확대] 2026.03.03부터 금융투자교육원 기타회원까지 등록교육비를 전액 지원합니다. (사번 부여 후 총수익 50만원 이상 실적 시, 실비 금액 내)'},{u:'{ORG}',staff:1,t:'2026-12-12 10:00',m:'2027년 자격시험 일정(예정)을 시험일정 메뉴에 올렸습니다. 협회 공식 공고가 나오면 확정 일정으로 바꿔 드리겠습니다.'}],
+ qna:[{u:'투권인 A',t:'2026-12-10 14:20',m:'교육확인서는 꼭 지점장님께 교육받아야 하나요?'},{u:'{ORG}',staff:1,t:'2026-12-10 15:02',m:'소속 지점장, 부지점장, 준법감시인 중 한 분께 직접 교육받으신 뒤 작성하시면 됩니다. 개정본 양식으로 제출해 주세요.'}],
+ product:[{u:'투권인 B',t:'2026-12-11 09:40',m:'소액채권랩과 기타 랩 보수율이 다른 것 참고하세요. 소액채권랩 40%, 기타 랩 60%입니다.'}],
+ free:[{u:'투권인 C',t:'2026-12-09 18:10',m:'이번에 새로 등록했습니다. 잘 부탁드립니다!'}],
+};
+let curCh='qna';
+const COLORS=['#B4122B','#0F8B8D','#B7791F','#1F2A44','#6D4AB0','#1E8E5A'];
+function commData(){return JSON.parse(store.get('tg_comm')||'null')||JSON.parse(JSON.stringify(SEED))}
+function renderComm(){
+  const data=commData();
+  document.getElementById('chList').innerHTML='<div class="grp">채널</div>'+CH.map(c=>`<button class="${c.id===curCh?'on':''}" onclick="curCh='${c.id}';renderComm()">${icon(c.staffOnly?'bell':'hash',17)}${c.n}<span class="cnt">${(data[c.id]||[]).length}</span></button>`).join('');
+  const c=CH.find(x=>x.id===curCh);
+  document.getElementById('chTitle').textContent=c.n;document.getElementById('chDesc').textContent=c.d;
+  document.getElementById('chBody').innerHTML=(data[curCh]||[]).map(p0=>{const p=Object.assign({},p0,{u:fill(p0.u)});const col=p.staff?'#B4122B':COLORS[[...p.u].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];
+    return `<div class="post ${p.staff?'staff':''}"><div class="av" style="background:${col}">${esc(p.u.replace('투권인 ','').slice(0,1))}</div><div style="flex:1;min-width:0"><div class="meta"><b>${esc(p.u)}</b>${p.staff?'<span class="tag red" style="font-size:11px;padding:1px 7px;margin-right:6px">담당자</span>':''}${p.t}</div><div class="body">${esc(p.m)}</div></div></div>`}).join('');
+  const b=document.getElementById('chBody');b.scrollTop=b.scrollHeight;
+  const inp=document.getElementById('postIn');inp.disabled=!!c.staffOnly;inp.placeholder=c.staffOnly?'공지 채널은 담당자만 작성할 수 있습니다':`#${c.n}에 메시지 보내기`;
+  document.getElementById('nickLabel').textContent=store.get('tg_nick')||'닉네임 설정';
+}
+function setNick(force){let n=store.get('tg_nick');if(!n||force){n=prompt('커뮤니티에서 쓸 이름을 입력하세요 (예: 강남 김OO)',n||'');if(!n)return null;store.set('tg_nick',n.trim().slice(0,20));renderComm()}return store.get('tg_nick')}
+function post(){const el=document.getElementById('postIn');const m=el.value.trim();if(!m)return;const u=setNick(false);if(!u)return;
+  const data=commData();const d=new Date();const t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  (data[curCh]=data[curCh]||[]).push({u,t,m});store.set('tg_comm',JSON.stringify(data));el.value='';renderComm();}
+
+/* ===================== 내 정보 ===================== */
+const ME_F={org:'meOrg',title:'meTitle',name:'meName',tel:'meTel',mail:'meMail'};
+function renderMe(){const m=ME();
+  document.querySelectorAll('.me-who').forEach(e=>e.textContent=WHO());
+  document.querySelectorAll('.me-tel').forEach(e=>e.textContent=m.tel+(m.mail?' · '+m.mail:''));
+  document.querySelectorAll('.me-orgfull').forEach(e=>e.textContent='유진투자증권 '+m.org);
+  document.querySelectorAll('.me-contact').forEach(e=>e.textContent=fill('{CONTACT}'));
+  document.getElementById('meBanner').style.display=m.name?'none':'flex';
+  if(document.getElementById('community').classList.contains('on'))renderComm();
+}
+function mePreview(){const v={};for(const k in ME_F)v[k]=document.getElementById(ME_F[k]).value.trim();document.getElementById('mePreview').textContent=[v.org,v.title,v.name].filter(Boolean).join(' ')+' · '+v.tel+(v.mail?' · '+v.mail:'')}
+function openMe(){const m=ME();for(const k in ME_F){const el=document.getElementById(ME_F[k]);el.value=m[k]||'';el.oninput=mePreview}mePreview();document.getElementById('meModal').classList.add('on');document.getElementById('side').classList.remove('open')}
+function closeMe(){document.getElementById('meModal').classList.remove('on')}
+function saveMe(){const v={};for(const k in ME_F)v[k]=document.getElementById(ME_F[k]).value.trim();store.set('tg_me',JSON.stringify(v));closeMe();renderMe();toast('내 정보를 저장했습니다')}
+function resetMe(){const d=CONFIG.DEFAULT_ME;for(const k in ME_F)document.getElementById(ME_F[k]).value=d[k]||'';mePreview()}
+document.getElementById('meModal').onclick=e=>{if(e.target.id==='meModal')closeMe()};
+
+/* ===================== 시작 ===================== */
+if(CONFIG.KAKAO_JS_KEY){const s=document.createElement('script');s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';s.onload=()=>Kakao.init(CONFIG.KAKAO_JS_KEY);document.head.appendChild(s)}
+renderStatic();paintIcons();renderMe();prefetchDocs();
+const h=location.hash.slice(1);if(h&&document.getElementById(h))go(h);
+</script>
+</body>
+</html>

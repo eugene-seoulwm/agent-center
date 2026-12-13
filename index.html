@@ -105,6 +105,10 @@ svg{flex-shrink:0}
 .hero .btn{border:0}
 .hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
 .hero .btn.ghost:hover{background:rgba(255,255,255,.22)}
+.oc-hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(135deg,#fff 0%,#FFFBE0 100%);border:1px solid #F5E27A}
+.oc-ic{width:64px;height:64px;border-radius:18px;background:#FEE500;color:#3A1D1D;display:grid;place-items:center;flex:0 0 64px}
+.btn.off{opacity:.55;cursor:default}
+.oc-f i,.oc-f>svg{color:var(--brand);display:block;margin-bottom:8px}.oc-f b{font-size:16.5px}.oc-f p{font-size:14.5px;color:var(--ink2);line-height:1.65;margin-top:6px}
 .wmc{margin-top:24px;border-top:4px solid var(--brand)}
 .wmc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .wmc-t{font-size:23px;font-weight:800;letter-spacing:-.5px;line-height:1.4;margin-top:10px}
@@ -438,7 +442,7 @@ svg{flex-shrink:0}
     <button class="qa" onclick="go('company')"><div class="ic red"><i data-ic="building" data-s="26"></i></div><div><b>회사 소개 자료</b><span>재무지표 · 영업점 · 자회사<br>카톡·메일로 바로 공유</span></div></button>
     <button class="qa" onclick="go('register')"><div class="ic teal"><i data-ic="file" data-s="26"></i></div><div><b>등록 서류 패키지</b><span>서식 6종 + 체크리스트<br>신규 투권인에게 한 번에</span></div></button>
     <button class="qa" onclick="go('support')"><div class="ic amber"><i data-ic="gift" data-s="26"></i></div><div><b>지원제도 · 보수율</b><span>상품별 지급률<br>6가지 지원 제도</span></div></button>
-    <button class="qa" onclick="go('community')"><div class="ic navy"><i data-ic="chat" data-s="26"></i></div><div><b>투권인 커뮤니티</b><span>공지 확인 · 질문 남기기<br>동료 투권인과 소통</span></div></button>
+    <button class="qa" onclick="go('community')"><div class="ic navy"><i data-ic="chat" data-s="26"></i></div><div><b>투권인 커뮤니티</b><span>오픈채팅방 입장<br>공지 확인 · 질문 남기기</span></div></button>
   </div>
 
   <div class="grid g2 mt2">
@@ -819,21 +823,22 @@ svg{flex-shrink:0}
 <!-- ============ COMMUNITY ============ -->
 <section class="sec" id="community">
   <div class="sec-head">
-    <div><h1>투권인 커뮤니티</h1><p>공지를 확인하고, 질문을 남기고, 동료 투권인과 정보를 나누세요.</p></div>
-    <div class="actions"><button class="btn sm" onclick="setNick(true)"><i data-ic="user"></i><span id="nickLabel">닉네임 설정</span></button></div>
+    <div><h1>투권인 커뮤니티</h1><p>서울WM센터 투권인 오픈채팅방에서 공지를 받고, 궁금한 점을 바로 물어보세요.</p></div>
   </div>
-  <div class="comm">
-    <div class="ch-list" id="chList"></div>
-    <div class="ch-main">
-      <div class="ch-head"><b id="chTitle"></b><div class="muted" style="font-size:13.5px" id="chDesc"></div></div>
-      <div class="ch-body" id="chBody"></div>
-      <form class="chat-in" onsubmit="event.preventDefault();post()" style="border-top:1px solid var(--line)">
-        <input id="postIn" placeholder="메시지를 입력하세요" autocomplete="off">
-        <button class="btn primary lg" type="submit"><i data-ic="send"></i></button>
-      </form>
+  <div class="card oc-hero">
+    <div class="oc-ic"><i data-ic="kakao" data-s="34"></i></div>
+    <div style="flex:1;min-width:min(280px,100%)">
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.4px">서울WM센터 투권인 오픈채팅방</div>
+      <p class="muted" style="font-size:15px;margin-top:6px">센터 공지, 등록·업무 질문, 자료 안내를 한곳에서 받으실 수 있습니다. 새 글이 올라오면 카카오톡 알림으로 바로 확인할 수 있습니다.</p>
     </div>
+    <a class="btn kakao lg" id="ocBtn" target="_blank" rel="noopener"><i data-ic="kakao"></i><span id="ocTxt">오픈채팅방 입장하기</span></a>
   </div>
-  <p class="note">견본 화면: 지금은 쓴 글이 각자의 휴대폰·PC에만 저장되어 다른 사람에게는 보이지 않습니다. 대화 서버를 연결하면 모두가 같은 대화를 보게 됩니다. 고객 실명이나 계좌정보는 올리지 마세요.</p>
+  <div class="grid g3 mt">
+    <div class="card oc-f"><i data-ic="bell"></i><b>공지 확인</b><p>등록 일정, 교육비 지원, 제도 변경 등 센터 공지를 가장 먼저 받아보세요.</p></div>
+    <div class="card oc-f"><i data-ic="chat"></i><b>업무 질문</b><p>등록 서류, 계좌개설, 보수 등 궁금한 점을 남기면 센터 담당자가 답변드립니다.</p></div>
+    <div class="card oc-f"><i data-ic="users"></i><b>동료와 소통</b><p>서울WM센터와 함께하는 투권인 분들과 업무 경험을 나눌 수 있습니다.</p></div>
+  </div>
+  <div class="callout mt"><i data-ic="alert"></i><div><b>이용 규칙</b><br>· 고객 이름·계좌번호·연락처 등 개인정보는 올리지 마세요.<br>· 특정 상품 추천, 수익 보장 등 투자권유로 오해될 수 있는 글은 삼가 주세요.<br>· 광고·홍보 글은 안내 없이 가려질 수 있습니다.</div></div>
 </section>
 
 
@@ -874,6 +879,7 @@ svg{flex-shrink:0}
 <script>
 /* ===================== 설정 (운영 시 수정) ===================== */
 const CONFIG = {
+  OPENCHAT_URL: "",           // 투권인 오픈채팅방 입장 주소 (예: https://open.kakao.com/o/xxxx)
   SITE_URL: "",               // 운영 서버 주소 (예: https://xxx.eugenefn.com/agent). 비어 있으면 현재 주소 사용
   KAKAO_JS_KEY: "",           // 카카오 개발자 JavaScript 키 (발급 후 입력하면 카카오 공유창 사용)
   // 담당자 기본값 (각자 화면 왼쪽 아래 [수정]에서 소속·직급·이름·전화를 바꿀 수 있음)
@@ -1000,7 +1006,7 @@ function go(id){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
   document.getElementById('side').classList.remove('open');
   history.replaceState(null,'','#'+id); window.scrollTo({top:0,behavior:'smooth'});
-  if(id==='community'){document.getElementById('newBadge').style.display='none';renderComm()}
+  if(id==='community'){document.getElementById('newBadge').style.display='none'}
   if(id==='chat'&&!document.getElementById('chatBody').children.length)resetChat();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -1333,7 +1339,7 @@ function findAnswer(q){
   const t=q.toLowerCase().replace(/\s+/g,' ');
   let best=null,score=0;
   KB.forEach(e=>{let sc=0;e.k.forEach(k=>{if(t.includes(k.toLowerCase()))sc+=k.length>2?2:1});if(sc>score){score=sc;best=e}});
-  if(!best)return {a:fill(`죄송합니다. 센터 자료에서 정확한 답을 찾지 못했습니다.\n\n담당자({WHO} · {TEL})에게 문의하시거나, 커뮤니티 '질문 · 답변' 채널에 남겨 주시면 담당자가 답변드립니다.`),s:'',go:'community',miss:true};
+  if(!best)return {a:fill(`죄송합니다. 센터 자료에서 정확한 답을 찾지 못했습니다.\n\n담당자({WHO} · {TEL})에게 문의하시거나, 투권인 오픈채팅방(커뮤니티 메뉴)에 남겨 주시면 담당자가 답변드립니다.`),s:'',go:'community',miss:true};
   if(best.k[0]==='문의')return {a:fill(`담당자: {WHO}\n· 연락처: {TEL}{MAILLINE}\n· 교육비 신청 등 서류는 사내메일로 보내 주세요.`),s:''};
   return {a:fill(best.a||examAnswer()),s:best.s,go:best.go};
 }
@@ -1352,7 +1358,9 @@ function askQ(q,stay){
   },650);
 }
 
-/* ===================== 커뮤니티 ===================== */
+/* ===================== 커뮤니티 (오픈채팅) ===================== */
+(function(){const b=document.getElementById('ocBtn');if(CONFIG.OPENCHAT_URL){b.href=CONFIG.OPENCHAT_URL}else{b.removeAttribute('href');b.classList.add('off');document.getElementById('ocTxt').textContent='입장 링크 준비 중';b.onclick=()=>toast('오픈채팅방 링크를 준비하고 있습니다. 담당자에게 문의해 주세요.')}})();
+/* ===================== (이전 견본 커뮤니티 · 사용 안 함) ===================== */
 const CH=[
  {id:'notice',n:'공지사항',d:'담당자 공지 · 투권인은 읽기만 가능',staffOnly:true},
  {id:'qna',n:'질문 · 답변',d:'업무 관련 궁금한 점을 남기면 담당자와 동료가 답합니다'},

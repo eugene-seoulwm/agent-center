@@ -68,6 +68,22 @@ svg{flex-shrink:0}
 .note{font-size:14px;color:var(--ink3);margin-top:14px;line-height:1.7}
 .callout{display:flex;gap:12px;padding:16px 18px;border-radius:12px;background:var(--amber-l);color:#6b4a12;font-size:15px;line-height:1.65}
 .callout.red{background:var(--brand-l);color:var(--brand-d)}
+.cn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cn-grid figure{margin:0;position:relative}
+.cn-grid img{width:100%;display:block;border-radius:14px;box-shadow:var(--sh);cursor:zoom-in;background:#f3f4f8;aspect-ratio:1080/1350}
+.cn-grid figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink3);margin-top:8px}
+.cn-grid figcaption a{color:var(--brand);font-weight:700;text-decoration:none}
+.cn-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cn-steps div{background:var(--bg,#f6f7f9);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.cn-steps b{display:block;font-size:16px;margin-bottom:2px}
+.cn-steps span{color:var(--brand);font-weight:800;margin-right:6px}
+.lb{position:fixed;inset:0;background:rgba(10,12,18,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:min(560px,100%);max-height:92vh;border-radius:12px}
+.lb button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;cursor:pointer}
+.lb .p{left:16px}.lb .n{right:16px}.lb .x{top:28px;right:16px;transform:none}
+@media (max-width:1100px){.cn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cn-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cn-grid{grid-template-columns:1fr}}
 .callout.teal{background:var(--teal-l);color:#0b5f61}
 
 /* hero */
@@ -343,6 +359,7 @@ svg{flex-shrink:0}
     <button data-go="support"><i data-ic="gift"></i>지원제도 · 보수율</button>
     <div class="grp">신규 등록</div>
     <button data-go="register"><i data-ic="file"></i>등록 패키지 · 서류</button>
+    <button data-go="account"><i data-ic="phone"></i>계좌등록 방법</button>
     <button data-go="edu"><i data-ic="cap"></i>교육비 지원</button>
     <button data-go="exam"><i data-ic="cal"></i>자격시험 일정</button>
     <div class="grp">소통</div>
@@ -619,6 +636,34 @@ svg{flex-shrink:0}
     </div>
   </div>
 </section>
+
+<!-- ============ ACCOUNT (계좌등록 방법) ============ -->
+<section class="sec" id="account">
+  <div class="sec-head">
+    <div><h1>계좌등록 방법</h1><p>신규계좌개설 및 투자권유대행인 등록 방법 · 고객에게 이 안내를 그대로 보내세요.</p></div>
+    <div class="actions">
+      <button class="btn kakao" onclick="share('account','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
+      <button class="btn" onclick="share('account','mail')"><i data-ic="mail"></i>메일 보내기</button>
+      <button class="btn primary" onclick="zipCards()"><i data-ic="down"></i>카드 이미지 전체 받기</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>진행 순서 <span class="tag red">카드뉴스 19장</span></h2>
+    <div class="cn-steps">
+      <div><b><span>1</span>계좌개설</b>STEP 1~9 · 스마트챔피언 앱 설치부터 1원 입금 인증까지</div>
+      <div><b><span>2</span>승인 대기</b>담당자에게 성함·계좌번호 전달 → 승인 후 담당자 연락</div>
+      <div><b><span>3</span>관리점·관리자 등록</b>STEP 10~12 · 서울WM센터 / 법인전담 · 평일 08:00~16:00</div>
+      <div><b><span>4</span>투자권유대행인 등록</b>STEP 13~15 · 계좌개설 후 10영업일 이내</div>
+    </div>
+    <div class="callout red mt"><i data-ic="alert"></i><div><b>비대면 계좌는 개설 직후 바로 관리점·관리자를 등록할 수 없습니다.</b> 고객센터 확인 후 승인이 나야 합니다. 계좌번호가 나오면 담당자에게 성함과 계좌번호를 먼저 알려 달라고 안내해 주세요.</div></div>
+  </div>
+  <div class="card mt">
+    <h2>카드뉴스 <span class="muted" style="font-size:14px;font-weight:500">누르면 크게 볼 수 있습니다</span></h2>
+    <div class="cn-grid" id="cnGrid"></div>
+  </div>
+  <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
+</section>
+<div class="lb" id="lb"><button class="x" onclick="lbClose()" aria-label="닫기">✕</button><button class="p" onclick="lbMove(-1)" aria-label="이전">‹</button><img id="lbImg" alt=""><button class="n" onclick="lbMove(1)" aria-label="다음">›</button></div>
 
 <!-- ============ EDU ============ -->
 <section class="sec" id="edu">
@@ -928,6 +973,26 @@ ${BR.map(b=>`· ${b.n} ${b.t}\n  ${b.a}`).join('\n')}`},
 접수: 금융투자협회 자격시험센터 license.kofia.or.kr`},
 };
 SHARE.register={title:'투자권유대행인 신규 등록 안내',get text(){return pkgText(DOCS,'link')}};
+SHARE.account={title:'신규계좌개설 및 투자권유대행인 등록 방법',text:`[유진투자증권 신규계좌개설 및 투자권유대행인 등록 방법]
+① 계좌개설: '스마트챔피언' 앱 설치 → [계좌개설] → 종합계좌 → 본인인증·신분증 촬영 → 은행계좌 확인 → 1원 입금 인증
+② 승인 대기: 계좌번호가 나오면 담당자에게 성함과 계좌번호를 알려주세요. 승인 후 담당자가 연락드립니다.
+③ 관리점·관리자 등록: 앱 [메뉴] → 돋보기 '관리점' 검색 → 서울WM센터 조회 → 법인전담 선택 → [관리자 등록] (평일 08:00~16:00)
+④ 투자권유대행인 등록: [투자권유대행인 등록] 탭 → [찾기] → 담당 투권인 이름·사번 검색 → 동의서 체크 → [등록] (계좌개설 후 10영업일 이내)
+준비물: 본인 명의 휴대폰, 주민등록증 또는 운전면허증, 본인 명의 은행계좌`};
+const CARDS=Array.from({length:19},(_,i)=>`cards/account/${String(i+1).padStart(2,'0')}.jpg`);
+document.getElementById('cnGrid').innerHTML=CARDS.map((c,i)=>`<figure><img src="${c}" loading="lazy" alt="계좌등록 방법 카드 ${i+1}" onclick="lbOpen(${i})"><figcaption><span>${i+1} / ${CARDS.length}</span><a href="${c}" download="계좌등록방법_${String(i+1).padStart(2,'0')}.jpg">저장</a></figcaption></figure>`).join('');
+let lbI=0;
+function lbOpen(i){lbI=i;document.getElementById('lbImg').src=CARDS[i];document.getElementById('lb').classList.add('on')}
+function lbClose(){document.getElementById('lb').classList.remove('on')}
+function lbMove(d){lbOpen((lbI+d+CARDS.length)%CARDS.length)}
+document.getElementById('lb').onclick=e=>{if(e.target.id==='lb')lbClose()};
+document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1)});
+async function zipCards(){
+  if(!window.JSZip||!/^https?:/.test(location.protocol)){CARDS.forEach((c,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=c;a.download=`계좌등록방법_${String(i+1).padStart(2,'0')}.jpg`;document.body.appendChild(a);a.click();a.remove()},i*350));toast('카드 이미지를 하나씩 내려받습니다');return}
+  toast('카드 이미지를 묶는 중입니다');const z=new JSZip();
+  await Promise.all(CARDS.map(async(c,i)=>z.file(`계좌등록방법_${String(i+1).padStart(2,'0')}.jpg`,await (await fetch(c)).blob())));
+  const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='계좌등록방법_카드뉴스.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
 
 function share(key,via){
   const s=SHARE[key]; const text=fill(s.text+(key==='register'||!siteUrl()?'':`\n\n자세히 보기: ${siteUrl()}#${key}`)+(key==='register'?'':'\n\n문의: {CONTACT}'));

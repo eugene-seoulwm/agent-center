@@ -85,6 +85,9 @@ svg{flex-shrink:0}
 .cn-steps span{color:var(--brand);font-weight:800;margin-right:6px}
 .cn-lb{position:fixed;inset:0;background:rgba(10,12,18,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
 .cn-lb.on{display:flex}
+.dlg{position:fixed;inset:0;background:rgba(10,12,18,.6);display:none;align-items:center;justify-content:center;z-index:210;padding:16px}
+.dlg.on{display:flex}
+.dlg .actions{flex-wrap:wrap;gap:8px}
 .cn-lb img{max-width:min(560px,100%);max-height:92vh;border-radius:12px}
 .cn-lb button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;cursor:pointer}
 .cn-lb .p{left:16px}.cn-lb .n{right:16px}.cn-lb .x{top:28px;right:16px;transform:none}
@@ -739,14 +742,14 @@ svg{flex-shrink:0}
   </div>
   <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
 </section>
-<div class="cn-lb" id="mailDlg" onclick="if(event.target.id==='mailDlg')closeMail()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(400px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
+<div class="dlg" id="mailDlg" onclick="if(event.target.id==='mailDlg')closeMail()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(400px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
   <b style="font-size:17px">받는 사람 메일 주소</b>
   <p class="muted" style="font-size:14px;margin:6px 0 12px">입력한 주소는 저장하지 않습니다. 여러 명은 쉼표(,)로 구분하세요.</p>
   <input id="mailTo" type="email" inputmode="email" autocomplete="off" placeholder="예: name@example.com" onkeydown="if(event.key==='Enter')goMail(false)" style="width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit">
   <div id="mailErr" style="color:var(--brand);font-size:13px;min-height:18px;margin-top:6px"></div>
   <div class="actions" style="margin-top:8px;justify-content:space-between"><button class="btn" onclick="goMail(true)">주소 없이 열기</button><div class="actions"><button class="btn" onclick="closeMail()">취소</button><button class="btn primary" onclick="goMail(false)">메일 쓰기</button></div></div>
 </div></div>
-<div class="cn-lb" id="nickDlg" onclick="if(event.target.id==='nickDlg')closeNick()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
+<div class="dlg" id="nickDlg" onclick="if(event.target.id==='nickDlg')closeNick()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
   <b style="font-size:17px">커뮤니티 닉네임</b>
   <p class="muted" style="font-size:14px;margin:6px 0 12px">커뮤니티에서 쓸 이름을 입력하세요 (예: 강남 김OO)</p>
   <input id="nickIn" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter')saveNick()" style="width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit">

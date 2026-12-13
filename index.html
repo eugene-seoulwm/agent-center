@@ -739,6 +739,13 @@ svg{flex-shrink:0}
   </div>
   <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
 </section>
+<div class="cn-lb" id="mailDlg" onclick="if(event.target.id==='mailDlg')closeMail()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(400px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
+  <b style="font-size:17px">받는 사람 메일 주소</b>
+  <p class="muted" style="font-size:14px;margin:6px 0 12px">입력한 주소는 저장하지 않습니다. 여러 명은 쉼표(,)로 구분하세요.</p>
+  <input id="mailTo" type="email" inputmode="email" autocomplete="off" placeholder="예: name@example.com" onkeydown="if(event.key==='Enter')goMail(false)" style="width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit">
+  <div id="mailErr" style="color:var(--brand);font-size:13px;min-height:18px;margin-top:6px"></div>
+  <div class="actions" style="margin-top:8px;justify-content:space-between"><button class="btn" onclick="goMail(true)">주소 없이 열기</button><div class="actions"><button class="btn" onclick="closeMail()">취소</button><button class="btn primary" onclick="goMail(false)">메일 쓰기</button></div></div>
+</div></div>
 <div class="cn-lb" id="nickDlg" onclick="if(event.target.id==='nickDlg')closeNick()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
   <b style="font-size:17px">커뮤니티 닉네임</b>
   <p class="muted" style="font-size:14px;margin:6px 0 12px">커뮤니티에서 쓸 이름을 입력하세요 (예: 강남 김OO)</p>
@@ -1076,7 +1083,7 @@ const guideUrl=()=>siteUrl()?siteUrl().replace(/index\.html$/,'').replace(/\/?$/
 async function shareCards(via){
   const url=guideUrl(), title=SHARE.account.title;
   const text=fill(SHARE.account.text+`\n\n▶ 카드뉴스로 보기: ${url}\n\n문의: {CONTACT}`);
-  if(via==='mail'){location.href=`mailto:?subject=${encodeURIComponent('[유진투자증권] '+title)}&body=${encodeURIComponent(text)}`;toast('메일 앱을 엽니다. 받는 사람을 입력하고 보내세요');return}
+  if(via==='mail'){openMail('[유진투자증권] '+title,text);return}
   if(via==='copy'){await copyText(url+'\n'+title,'카드뉴스 링크를 복사했습니다');return}
   // 휴대폰: 카드 이미지 19장을 바로 첨부 (Web Share 파일 공유 지원 기기)
   if(navigator.canShare&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)&&/^https?:/.test(location.protocol)){
@@ -1101,8 +1108,7 @@ async function zipCards(){
 function share(key,via){
   const s=SHARE[key]; const text=fill(s.text+(key==='register'||!siteUrl()?'':`\n\n자세히 보기: ${siteUrl()}#${key}`)+(key==='register'?'':'\n\n문의: {CONTACT}'));
   if(via==='mail'){
-    location.href=`mailto:?subject=${encodeURIComponent('[유진투자증권] '+s.title)}&body=${encodeURIComponent(text)}`;
-    toast('메일 앱을 엽니다. 받는 사람을 입력하고 보내세요'); return;
+    openMail('[유진투자증권] '+s.title,text); return;
   }
   kakaoText(text,s.title);
 }
@@ -1118,6 +1124,15 @@ async function kakaoText(text,title='유진 투자권유대행인 라운지'){
   document.getElementById('mText').value=text;
   document.getElementById('modal').classList.add('on');
 }
+/* ===================== 메일 받는 사람 입력 ===================== */
+let mailJob=null;
+function openMail(subject,body,note){mailJob={subject,body,note};const i=document.getElementById('mailTo');i.value='';document.getElementById('mailErr').textContent='';document.getElementById('mailDlg').classList.add('on');setTimeout(()=>i.focus(),50)}
+function closeMail(){document.getElementById('mailDlg').classList.remove('on')}
+function goMail(skip){if(!mailJob)return;let to=skip?'':document.getElementById('mailTo').value.replace(/[;\s]+/g,',').replace(/^,|,$/g,'');
+  if(to&&!to.split(',').every(a=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a))){document.getElementById('mailErr').textContent='메일 주소 형식을 확인해 주세요';return}
+  const j=mailJob;mailJob=null;closeMail();
+  location.href=`mailto:${encodeURIComponent(to).replace(/%2C/g,',').replace(/%40/g,'@')}?subject=${encodeURIComponent(j.subject)}&body=${encodeURIComponent(j.body)}`;
+  toast(to?'메일 앱을 엽니다. 내용을 확인하고 보내세요':'메일 앱을 엽니다. 받는 사람을 입력하고 보내세요'+(j.note?' · '+j.note:''))}
 function closeModal(){document.getElementById('modal').classList.remove('on')}
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 async function copyText(t,msg='복사했습니다'){
@@ -1206,7 +1221,7 @@ async function sendPkg(via){
     prefetchDocs();
   }
   const text=pkgText(sel,'link');
-  if(via==='mail'){location.href=`mailto:?subject=${encodeURIComponent('[유진투자증권] 투자권유대행인 등록 서식 안내')}&body=${encodeURIComponent(text)}`;toast('메일 앱을 엽니다. 서식 받기 링크가 본문에 들어 있어요');return}
+  if(via==='mail'){openMail('[유진투자증권] 투자권유대행인 등록 서식 안내',text,'서식 받기 링크가 본문에 들어 있어요');return}
   kakaoText(text,title);
 }
 async function zipPkg(){

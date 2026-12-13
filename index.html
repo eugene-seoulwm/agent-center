@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유진 투자권유대행인 라운지</title>
+<link rel="icon" type="image/png" href="symbol.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="유진 투자권유대행인 라운지">
 <meta property="og:description" content="함께 성장하는 서울WM센터 · 유진투자증권 투자권유대행인 안내">
@@ -29,9 +30,10 @@ svg{flex-shrink:0}
 .app{display:flex;min-height:100vh}
 .side{width:264px;background:#fff;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:30;transition:transform .25s}
 .brand{padding:26px 24px 22px;border-bottom:1px solid var(--line)}
-.brand .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
-.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800}
-.brand small{display:block;color:var(--ink3);font-size:13px;font-weight:500;margin-top:6px;padding-left:44px}
+.brand .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.5px;white-space:nowrap}
+.brand .mark{width:34px;height:34px;object-fit:contain;flex:0 0 34px}
+.brand small{display:flex;align-items:center;gap:7px;color:var(--ink3);font-size:12.5px;font-weight:600;margin-top:6px;padding-left:44px;white-space:nowrap}
+.brand small:before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand);flex:0 0 3px}
 .nav{padding:14px 12px;overflow-y:auto;flex:1}
 .nav .grp{font-size:12px;font-weight:700;color:var(--ink3);padding:16px 12px 6px;letter-spacing:.4px}
 .nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:10px;font-size:15.5px;font-weight:600;color:var(--ink2);text-align:left}
@@ -354,7 +356,7 @@ svg{flex-shrink:0}
 <!-- ============ SIDEBAR ============ -->
 <aside class="side" id="side">
   <div class="brand">
-    <div class="logo"><span class="mark">E</span>유진 투자권유대행인 라운지</div>
+    <div class="logo"><img class="mark" src="symbol.png" alt="유진투자증권">유진 투자권유대행인 라운지</div>
     <small>함께 성장하는 서울WM센터</small>
   </div>
   <nav class="nav" id="nav">

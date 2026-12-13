@@ -77,12 +77,14 @@ svg{flex-shrink:0}
 .cn-steps div{background:var(--bg,#f6f7f9);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
 .cn-steps b{display:block;font-size:16px;margin-bottom:2px}
 .cn-steps span{color:var(--brand);font-weight:800;margin-right:6px}
-.lb{position:fixed;inset:0;background:rgba(10,12,18,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
-.lb.on{display:flex}
-.lb img{max-width:min(560px,100%);max-height:92vh;border-radius:12px}
-.lb button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;cursor:pointer}
-.lb .p{left:16px}.lb .n{right:16px}.lb .x{top:28px;right:16px;transform:none}
+.cn-lb{position:fixed;inset:0;background:rgba(10,12,18,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.cn-lb.on{display:flex}
+.cn-lb img{max-width:min(560px,100%);max-height:92vh;border-radius:12px}
+.cn-lb button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;cursor:pointer}
+.cn-lb .p{left:16px}.cn-lb .n{right:16px}.cn-lb .x{top:28px;right:16px;transform:none}
 @media (max-width:1100px){.cn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cn-steps{grid-template-columns:repeat(2,1fr)}}
+.cn-steps.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.cn-steps.c3{grid-template-columns:1fr}}
 @media (max-width:560px){.cn-grid{grid-template-columns:1fr}}
 .callout.teal{background:var(--teal-l);color:#0b5f61}
 
@@ -626,6 +628,34 @@ svg{flex-shrink:0}
       </div>
     </div>
   </div>
+  <div class="card mt">
+    <h2>신용정보 동의 · 이행보증보험 가입 안내 <span class="tag red">등록 절차 4단계</span></h2>
+    <p class="muted" style="font-size:14.5px;margin-bottom:14px">투권인 본인이 <b>서울보증 홈페이지 또는 서울보증m 앱</b>에서 직접 진행합니다. 아래 문구를 복사해 보내세요.</p>
+    <div class="cn-steps c3">
+      <div><b><span>1</span>개인정보동의</b>서울보증 홈페이지 → 가입 → 개인정보동의 → 1번 개인용 동의하기</div>
+      <div><b><span>2</span>전자서명</b><small style="color:var(--ink3)">청약서 업로드·승인 완료 후</small><br>가입 → 전자 서명 → 보험 계약 전자 서명 → 증권번호 클릭 → 전자 서명 하기</div>
+      <div><b><span>3</span>보험료 결제</b>전자서명 후 카드 또는 무통장 등 편한 방법으로 결제</div>
+    </div>
+    <div class="callout mt"><i data-ic="alert"></i><div><b>서울보증 이용이 처음이라면</b> 먼저 개인용 회원 가입을 해 주세요. 가입할 때 <b>‘문자 받기’를 선택</b>해야 진행 안내 문자를 받을 수 있습니다. 신규 투권인의 첫 회차 신원보증보험료(16,900원)는 회사가 지원합니다.</div></div>
+    <div class="sms mt" id="sgiText">[유진투자증권] 투자권유대행인 등록을 위한 이행보증보험 가입 안내입니다.
+
+1. 개인정보동의
+서울보증 홈페이지 또는 서울보증m 앱에서 개인정보동의
+(서울보증 홈페이지 → 가입 → 개인정보동의 → 1번 개인용 동의하기)
+
+2. 전자서명 (청약서 업로드 및 승인 완료 후)
+서울보증 홈페이지 또는 서울보증m 앱에서 전자서명
+(서울보증 홈페이지 → 가입 → 전자 서명 → 보험 계약 전자 서명 → 증권번호 클릭 → 전자 서명 하기)
+
+3. 보험료 결제 (전자서명 후)
+카드 또는 무통장 등 편한 방법을 선택해 결제
+
+※ 서울보증 이용이 처음이라면 개인용 회원 가입을 먼저 해 주세요. 가입할 때 '문자 받기'를 선택하지 않으면 문자 안내를 받을 수 없습니다.</div>
+    <div class="actions mt">
+      <button class="btn primary" onclick="copyText(document.getElementById('sgiText').innerText,'안내 문구를 복사했습니다')"><i data-ic="copy"></i>문구 복사</button>
+      <button class="btn kakao" onclick="kakaoText(document.getElementById('sgiText').innerText,'이행보증보험 가입 안내')"><i data-ic="kakao"></i>카톡으로 보내기</button>
+    </div>
+  </div>
 
   <div class="card mt">
     <h2>등록 후 안내 · 실적 조회</h2>
@@ -645,7 +675,8 @@ svg{flex-shrink:0}
       <button class="btn kakao" onclick="shareCards('kakao')"><i data-ic="kakao"></i>카톡으로 보내기</button>
       <button class="btn" onclick="shareCards('mail')"><i data-ic="mail"></i>메일로 보내기</button>
       <button class="btn" onclick="shareCards('copy')"><i data-ic="link"></i>링크 복사</button>
-      <button class="btn primary" onclick="zipCards()"><i data-ic="down"></i>카드 이미지 전체 받기</button>
+      <a class="btn primary" href="cards/account/계좌등록방법_카드뉴스.jpg" download="계좌등록방법_카드뉴스.jpg"><i data-ic="down"></i>전체 이미지 1장 받기</a>
+      <a class="btn" href="cards/account/계좌등록방법_카드뉴스.pdf" download="계좌등록방법_카드뉴스.pdf"><i data-ic="file"></i>PDF 1개로 받기</a>
     </div>
   </div>
   <div class="card">
@@ -665,7 +696,7 @@ svg{flex-shrink:0}
   </div>
   <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
 </section>
-<div class="lb" id="lb"><button class="x" onclick="lbClose()" aria-label="닫기">✕</button><button class="p" onclick="lbMove(-1)" aria-label="이전">‹</button><img id="lbImg" alt=""><button class="n" onclick="lbMove(1)" aria-label="다음">›</button></div>
+<div class="cn-lb" id="lb"><button class="x" onclick="lbClose()" aria-label="닫기">✕</button><button class="p" onclick="lbMove(-1)" aria-label="이전">‹</button><img id="lbImg" alt=""><button class="n" onclick="lbMove(1)" aria-label="다음">›</button></div>
 
 <!-- ============ EDU ============ -->
 <section class="sec" id="edu">

@@ -735,6 +735,12 @@ svg{flex-shrink:0}
   </div>
   <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
 </section>
+<div class="cn-lb" id="nickDlg" onclick="if(event.target.id==='nickDlg')closeNick()"><div style="background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)">
+  <b style="font-size:17px">커뮤니티 닉네임</b>
+  <p class="muted" style="font-size:14px;margin:6px 0 12px">커뮤니티에서 쓸 이름을 입력하세요 (예: 강남 김OO)</p>
+  <input id="nickIn" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter')saveNick()" style="width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit">
+  <div class="actions" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="closeNick()">취소</button><button class="btn primary" onclick="saveNick()">저장</button></div>
+</div></div>
 <div class="cn-lb" id="lb"><button class="x" onclick="lbClose()" aria-label="닫기">✕</button><button class="p" onclick="lbMove(-1)" aria-label="이전">‹</button><img id="lbImg" alt=""><button class="n" onclick="lbMove(1)" aria-label="다음">›</button></div>
 
 <!-- ============ EDU ============ -->
@@ -1373,8 +1379,11 @@ function renderComm(){
   const inp=document.getElementById('postIn');inp.disabled=!!c.staffOnly;inp.placeholder=c.staffOnly?'공지 채널은 담당자만 작성할 수 있습니다':`#${c.n}에 메시지 보내기`;
   document.getElementById('nickLabel').textContent=store.get('tg_nick')||'닉네임 설정';
 }
-function setNick(force){let n=store.get('tg_nick');if(!n||force){n=prompt('커뮤니티에서 쓸 이름을 입력하세요 (예: 강남 김OO)',n||'');if(!n)return null;store.set('tg_nick',n.trim().slice(0,20));renderComm()}return store.get('tg_nick')}
-function post(){const el=document.getElementById('postIn');const m=el.value.trim();if(!m)return;const u=setNick(false);if(!u)return;
+let nickCb=null;
+function setNick(force,cb){const n=store.get('tg_nick');if(n&&!force)return n;nickCb=cb||null;const d=document.getElementById('nickDlg');document.getElementById('nickIn').value=n||'';d.classList.add('on');setTimeout(()=>document.getElementById('nickIn').focus(),50);return null}
+function saveNick(){const v=document.getElementById('nickIn').value.trim().slice(0,20);if(!v){document.getElementById('nickIn').focus();return}store.set('tg_nick',v);closeNick();renderComm();if(nickCb){const f=nickCb;nickCb=null;f()}}
+function closeNick(){document.getElementById('nickDlg').classList.remove('on')}
+function post(){const el=document.getElementById('postIn');const m=el.value.trim();if(!m)return;const u=setNick(false,post);if(!u)return;
   const data=commData();const d=new Date();const t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   (data[curCh]=data[curCh]||[]).push({u,t,m});store.set('tg_comm',JSON.stringify(data));el.value='';renderComm();}
 

@@ -396,8 +396,9 @@ svg{flex-shrink:0}
     <button data-go="exam"><i data-ic="cal"></i>자격시험 일정</button>
     <div class="grp">신규 등록</div>
     <button data-go="register"><i data-ic="file"></i>등록 패키지 · 서류</button>
-    <button data-go="account"><i data-ic="phone"></i>계좌등록 방법</button>
     <button data-go="edu"><i data-ic="cap"></i>교육비 지원</button>
+    <button data-go="account"><i data-ic="phone"></i>계좌등록 방법</button>
+    <button data-go="perf"><i data-ic="pct"></i>실적 확인</button>
     <div class="grp">소통</div>
     <button data-go="chat"><i data-ic="bot"></i>AI 상담 챗봇</button>
     <button data-go="community"><i data-ic="chat"></i>투권인 커뮤니티<span class="badge" id="newBadge">N</span></button>
@@ -704,14 +705,7 @@ svg{flex-shrink:0}
     </div>
   </div>
 
-  <div class="card mt">
-    <h2>등록 후 안내 · 실적 조회</h2>
-    <div class="grid g2">
-      <div><p style="font-size:15.5px">사번이 부여되면 투권인 실적 조회 사이트에서 실적을 확인할 수 있습니다. <b>투권인 휴대폰 SMS 인증 후</b> 조회할 수 있습니다.</p>
-        <span class="btn mt" style="opacity:.55;cursor:default" aria-disabled="true"><i data-ic="link"></i>실적 조회 사이트 (추후 연결 예정)</span></div>
-      <div class="callout teal"><i data-ic="lock"></i><div>초기 접속 정보는 사번 부여 후 담당자가 <b>개별로 안내</b>합니다. 첫 접속 후 비밀번호를 꼭 변경해 주세요.</div></div>
-    </div>
-  </div>
+  <div class="callout teal mt"><i data-ic="pct"></i><div><b>등록 후 실적 확인</b> · 사번이 부여되면 왼쪽 메뉴 <a href="#perf" onclick="go('perf');return false" style="color:inherit;font-weight:700;text-decoration:underline">실적 확인</a>에서 조회 방법을 볼 수 있습니다.</div></div>
 </section>
 
 <!-- ============ ACCOUNT (계좌등록 방법) ============ -->
@@ -759,6 +753,19 @@ svg{flex-shrink:0}
 <div class="cn-lb" id="lb"><button class="x" onclick="lbClose()" aria-label="닫기">✕</button><button class="p" onclick="lbMove(-1)" aria-label="이전">‹</button><img id="lbImg" alt=""><button class="n" onclick="lbMove(1)" aria-label="다음">›</button></div>
 
 <!-- ============ EDU ============ -->
+<section class="sec" id="perf">
+  <div class="sec-head">
+    <div><h1>실적 확인</h1><p>사번 부여 후 투권인 실적 조회 안내</p></div>
+  </div>
+  <div class="card">
+    <div class="grid g2">
+      <div><p style="font-size:15.5px">사번이 부여되면 투권인 실적 조회 사이트에서 실적을 확인할 수 있습니다. <b>투권인 휴대폰 SMS 인증 후</b> 조회할 수 있습니다.</p>
+        <span class="btn mt" style="opacity:.55;cursor:default" aria-disabled="true"><i data-ic="link"></i>실적 조회 사이트 (추후 연결 예정)</span></div>
+      <div class="callout teal"><i data-ic="lock"></i><div>초기 접속 정보는 사번 부여 후 담당자가 <b>개별로 안내</b>합니다. 첫 접속 후 비밀번호를 꼭 변경해 주세요.</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="edu">
   <div class="sec-head">
     <div><h1>교육비 지원</h1><p>2026.03.03 시행 기준 · 기타회원까지 등록교육비 전액 지원</p></div>
@@ -1342,7 +1349,7 @@ const KB=[
  {k:['수료증','합격증'],a:`· 자격시험 합격증 사본 1부
 · 금융투자교육원 등록교육 수료증 사본 1부: 증권 투권인은 증권 등록교육, 펀드 투권인은 펀드 등록교육 수료증이 필수입니다. 자문/일임·신탁을 추가하려면 해당 수료증도 함께 내세요.`,s:'투권인 지원서류 안내',go:'register'},
  {k:['시험','일정','언제','접수','합격자','발표','다음 시험'],a:null,s:'금융투자협회 공식 공고 기준 2027 일정 (확인일 2026.12.18)',go:'exam'},
- {k:['실적','조회','사이트','로그인','아이디','비밀번호'],a:`사번 부여 후 투권인 실적 조회 사이트에서 휴대폰 SMS 인증 후 실적을 조회할 수 있습니다. 실적 조회 사이트 연결은 추후 연결 예정입니다. 초기 접속 정보는 담당자가 개별 안내하며, 첫 접속 후 비밀번호를 변경해 주세요.`,s:'투권인 지원서류 안내',go:'register'},
+ {k:['실적','조회','사이트','로그인','아이디','비밀번호'],a:`사번 부여 후 투권인 실적 조회 사이트에서 휴대폰 SMS 인증 후 실적을 조회할 수 있습니다. 실적 조회 사이트 연결은 추후 연결 예정입니다. 초기 접속 정보는 담당자가 개별 안내하며, 첫 접속 후 비밀번호를 변경해 주세요.`,s:'투권인 지원서류 안내',go:'perf'},
  {k:['회사','유진','신용등급','재무','자산','자본','영업이익','설립','대표'],a:`유진투자증권은 1954년 설립, 1987년 상장한 증권사입니다.
 · 신용등급 A0 (NICE신용평가, 2026.03 기준)
 · 자산 10조 3,690억원 · 자본 1조 513억원 · 영업이익 571억원 (2025.12.31 기준)

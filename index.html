@@ -569,6 +569,17 @@ svg{flex-shrink:0}
   #system .qual .cell .muted{font-size:12px!important;margin-top:1px!important}
   #system .card:has(.qual) .callout{margin-top:0;padding:10px 12px;font-size:13.5px;line-height:1.5}
 }
+/* 휴대폰 지원제도: 보수율표 높이 축소 */
+@media (max-width:860px){
+  #support>.mt2{margin-top:12px;padding:14px 16px}
+  #support>.mt2 h2{font-size:17px;margin-bottom:4px}
+  #support .bar-row{grid-template-columns:minmax(0,186px) minmax(40px,1fr) 44px;gap:8px;padding:7px 0}
+  #support .bar-row .lb{font-size:14px;letter-spacing:-.3px;white-space:nowrap}
+  #support .bar-row .lb small{display:inline;font-size:12.5px;margin-left:6px}
+  #support .bar{height:9px}
+  #support .bar-row .pct{font-size:16.5px}
+  #support .mt2 .callout{margin-top:8px;padding:10px 12px;gap:8px;font-size:13px;line-height:1.55}
+}
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */

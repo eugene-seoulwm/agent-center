@@ -474,8 +474,8 @@ svg{flex-shrink:0}
   #home .home-faq .chip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;font-size:13.5px;font-weight:600;letter-spacing:-.3px;color:var(--ink2)}
   #home .home-faq .chip:before{content:"Q";font-weight:900;color:var(--brand);font-size:13px}
   #home .home-faq .chip:after{content:"›";margin-left:auto;color:var(--ink3);font-size:17px;line-height:1}
-  #home .home-faq .chip:nth-child(6){border-bottom:0;padding-bottom:2px}
-  #home .home-faq .chip:nth-child(n+7){display:none}
+  #home .home-faq .chip:nth-child(7){border-bottom:0;padding-bottom:2px}
+  #home .home-faq .chip:nth-child(n+8){display:none}
   #home .home-info .list li .muted,#home .home-info .note{text-wrap:balance}
   .quick{grid-template-columns:repeat(4,1fr);gap:8px}
   .qa{padding:14px 4px 12px;gap:8px;align-items:center;text-align:center;border-radius:14px}
@@ -1744,14 +1744,16 @@ function renderStatic(){
   if(next){const opening=next.rc>today;const tgt=opening?next.rc:next.ex;const dd=Math.round((tgt-today)/864e5);
     document.getElementById('ddayBox').innerHTML=`<div class="num"><div><b>D-${dd}</b><small>${opening?'접수 시작':'시험일'}</small></div></div><div><div style="font-size:19px;font-weight:800">${next.r[0]} ${next.r[1]}</div><div style="font-size:15.5px;color:var(--ink2);margin-top:4px">접수 ${fmtD(next.r[3])} ~ ${fmtD(next.r[4])}<br>시험 <b>${fmtD(next.r[2])}</b> · 발표 ${fmtD(next.r[5])}</div><button class="btn sm mt" style="margin-top:10px" onclick="go('exam')">전체 일정 보기</button></div>`}
   // FAQ chips
-  const faq=['투권인 등록 절차가 궁금해요','제출서류가 뭐예요?','교육비 지원 받으려면?','보수율이 어떻게 되나요?','파생상품도 권유할 수 있나요?','다음 시험 일정은?','Finder\'s Fee가 뭐예요?','통장이 없으면요?'];
+  const faq=['투권인 등록 절차가 궁금해요','자격시험 대비 핵심 요약집은 어떻게 신청하나요?','제출서류가 뭐예요?','교육비 지원 받으려면?','보수율이 어떻게 되나요?','파생상품도 권유할 수 있나요?','다음 시험 일정은?','Finder\'s Fee가 뭐예요?','통장이 없으면요?'];
   const ch=faq.map(q=>`<button class="chip" onclick="askQ('${q.replace(/'/g,"\\'")}')">${q}</button>`).join('');
-  document.getElementById('homeChips').innerHTML=ch;document.getElementById('chatChips').innerHTML=faq.slice(0,6).map(q=>`<button class="chip" onclick="askQ('${q.replace(/'/g,"\\'")}',true)">${q}</button>`).join('');
+  document.getElementById('homeChips').innerHTML=ch;document.getElementById('chatChips').innerHTML=faq.slice(0,7).map(q=>`<button class="chip" onclick="askQ('${q.replace(/'/g,"\\'")}',true)">${q}</button>`).join('');
 }
 function updCk(){const on=[...document.querySelectorAll('#checklist input:checked')].map(e=>+e.dataset.i);store.set('tg_ck',JSON.stringify(on));document.getElementById('ckCount').textContent=`${on.length} / ${CHECK.length}`;document.getElementById('ckBar').style.width=(on.length/CHECK.length*100)+'%'}
 
 /* ===================== 챗봇 (자료 기반 답변) ===================== */
 const KB=[
+ {k:['요약집','핵심 요약','핵심요약','책자','교재','공부 자료','공부자료','시험 자료','시험자료'],a:`자격시험 대비 핵심 요약집은 알고 계신 PB에게 연락해 신청해 주세요.
+신청하시면 우편으로 보내드립니다.`,s:'',go:null},
  {k:['투권인이란','투자권유대행인이란','뭐하는','무엇','정의','차이','증권투권','펀드투권'],a:`투자권유대행인은 금융투자협회 전문자격시험에 합격하고 정규교육을 이수한 뒤, 유진투자증권과 위탁계약을 맺어 금융투자상품을 투자권유하는 전문인력입니다.
 
 · 증권 투권인: 주식·채권·CP 등 증권과 단기금융펀드(MMF) 매매 권유, 자문·일임·신탁 계약 권유

@@ -734,6 +734,21 @@ svg{flex-shrink:0}
 .h-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
 .h-ic.amber{background:var(--amber-l);color:#B7791F}.h-ic.teal{background:var(--teal-l);color:var(--teal)}
 @media (max-width:860px){.h-ic{width:32px;height:32px;border-radius:9px}.h-ic svg{width:18px;height:18px}#edu .card h2{justify-content:flex-start;gap:8px}#edu .card h2 .h-t{flex:1;min-width:0;line-height:1.35}}
+/* PC 자격요건 표: 시험 칸을 줄이고 상품 칸을 넓혀 안내 문구를 한 줄로 */
+@media (min-width:1101px){
+  #system .qual{grid-template-columns:150px minmax(0,.78fr) minmax(0,1.08fr) minmax(248px,1.2fr);gap:10px}
+  #system .qual .who{padding:16px;font-size:17px}
+  #system .qual .cell{padding:16px}
+  #system .qual .cell .muted{letter-spacing:-.3px}
+}
+@media (min-width:1180px){#system .qual .cell .muted{white-space:nowrap}}
+@media (min-width:1101px) and (max-width:1365px){
+  #system .qual{grid-template-columns:128px minmax(0,.86fr) minmax(0,1.14fr) minmax(228px,1.08fr);gap:8px}
+  #system .qual .who{padding:12px;font-size:15.5px;letter-spacing:-.4px}
+  #system .qual .cell{padding:14px 12px;font-size:14px;letter-spacing:-.4px}
+  #system .qual .cell .tag{padding:2px 7px;font-size:11.5px}
+  #system .qual .cell .pill{padding:3px 9px;font-size:13px;margin-right:3px}
+}
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */

@@ -650,9 +650,10 @@ svg{flex-shrink:0}
   #account>.sec-head .actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
   #account>.sec-head .actions .btn{grid-column:span 2;padding:0 4px;font-size:12.5px;letter-spacing:-.4px}
   #account>.sec-head .actions .btn:nth-child(n+4){grid-column:span 3}
-  #account .cn-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+  #account .cn-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:2px 0 4px;overscroll-behavior-x:contain}
   #account .cn-grid::-webkit-scrollbar{display:none}
-  #account .cn-grid figure{flex:0 0 88%;scroll-snap-align:center}
+  #account .cn-grid figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+  #account .cn-grid img{box-shadow:none;border:1px solid var(--line);box-sizing:border-box}
   #account .cn-grid figcaption{margin-top:6px;font-size:12.5px}
   #account .cn-grid figcaption span{visibility:hidden}
   .cn-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}

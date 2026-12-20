@@ -369,6 +369,21 @@ svg{flex-shrink:0}
   .comm{grid-template-columns:1fr}.ch-list{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.ch-list .grp{display:none}.ch-list button{width:auto;white-space:nowrap}
   .msg{max-width:90%}
 }
+/* 휴대폰: 표·카드가 옆으로 밀리지 않게 */
+@media (max-width:860px){
+  .grid>*{min-width:0}
+  .card h2{flex-wrap:wrap}
+  .sec .card{overflow-wrap:break-word}
+  .tbl{font-size:13px}
+  .tbl th{font-size:12px;padding:10px 6px}
+  .tbl td{padding:11px 6px}
+  .actions .btn{max-width:100%;white-space:normal;height:auto;min-height:44px;text-align:left}
+  #exam .card{padding-left:16px;padding-right:16px}
+  #exam .tbl{font-size:12.5px;letter-spacing:-.3px}
+  #exam .tbl th,#exam .tbl td{padding-left:4px;padding-right:4px}
+  #exam .tbl td{white-space:nowrap}
+  #exam .tbl td:nth-child(1),#exam .tbl td:nth-child(3){white-space:normal}
+}
 @media print{
   .side,.topbar,.actions,.no-print{display:none!important}
   .main{margin:0}.wrap{padding:0}
@@ -1299,7 +1314,7 @@ function renderStatic(){
   document.getElementById('eduList').innerHTML=['투권인 사번 · 성명 · 소속 지점','교육비를 지원받을 계좌번호','지원받아야 하는 금액','교육 이수 수료증 · 시험 합격증 스캔본','시험 · 교육 영수증 스캔본'].map(t=>`<li>${icon('check',18).replace('<svg','<svg style="color:var(--brand);margin-top:3px"')}<span>${t}</span></li>`).join('');
   // 시험
   const head='<thead><tr><th>시험</th><th>회차</th><th>접수기간</th><th>시험일</th><th>합격자 발표</th></tr></thead>';
-  const row=r=>`<tr><td><span class="tag ${r[0].startsWith('증권')?'red':'teal'}">${r[0].slice(0,2)}</span> <b>${r[0]}</b></td><td>${r[1]}</td><td>${fmtD(r[3])} ~ ${fmtD(r[4])}</td><td><b>${fmtD(r[2])}</b></td><td>${fmtD(r[5])}</td></tr>`;
+  const row=r=>`<tr><td><span class="tag ${r[0].startsWith('증권')?'red':'teal'}">${r[0].slice(0,2)}</span> <b>${r[0].replace('투자','투자<wbr>')}</b></td><td>${r[1]}</td><td>${fmtD(r[3])} ~ ${fmtD(r[4])}</td><td><b>${fmtD(r[2])}</b></td><td>${fmtD(r[5])}</td></tr>`;
   document.getElementById('exam27').innerHTML=head+'<tbody>'+EXAM27.map(row).join('')+'</tbody>';
   document.getElementById('exam26').innerHTML=head+'<tbody>'+EXAM26.map(row).join('')+'</tbody>';
   // D-day

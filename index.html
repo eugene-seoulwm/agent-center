@@ -154,6 +154,14 @@ svg{flex-shrink:0}
 .wmc-msg .why{font-style:normal;color:#FF8A98;font-weight:900;letter-spacing:-.3px}
 .wmc-foot{font-size:12.5px;color:var(--ink3);margin-top:14px}
 .wmc-nav{display:none}
+.zz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.z{position:relative;overflow:hidden;border-radius:18px;padding:24px 22px 22px;display:flex;flex-direction:column}
+.zw{position:absolute;right:-26px;top:-22px;opacity:.07;line-height:0}.zh{gap:8px;display:flex;align-items:center;justify-content:space-between;position:relative}.zi{flex:0 0 52px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.zh em{font-style:normal;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px}.z>b{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:18px 0 6px;position:relative}.z p{font-size:14.5px;line-height:1.65;margin:0 0 18px;position:relative;word-break:keep-all}
+.zc{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;position:relative}.zc span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px}
+.zz .z1{background:linear-gradient(160deg,#E3F5F3,#F6FCFB);--c:#0F8C82}.zz .z2{background:linear-gradient(160deg,#E4EAF6,#F7F9FD);--c:#283C6E}.zz .z3{background:linear-gradient(160deg,#FCE4E8,#FFF8F9);--c:#B5122B}
+.zz .z{box-shadow:inset 0 0 0 1px rgba(20,30,60,.06)}.zz .zw{color:var(--c)}.zz .zi{background:var(--c);color:#fff}.zz p{color:var(--ink2)}.zz .zc span{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px rgba(20,30,60,.08)}.zz em{background:var(--c);color:#fff}
+@media (min-width:861px){.wmc-track>.wmc-p{display:none}}
+@media (min-width:861px) and (max-width:1180px){.zz{gap:12px}.z{padding:20px 16px 18px}.z3 .zh em{font-size:11px;padding:4px 8px;border-radius:10px;line-height:1.35;letter-spacing:-.3px;word-break:keep-all}}
 .mo-i{display:none}.nw{white-space:nowrap}
 .wmc-pair{display:contents}
 .wmc-pair>div{background:var(--bg);border-radius:14px;padding:18px 18px 16px}
@@ -165,6 +173,7 @@ svg{flex-shrink:0}
   .wmc-track::-webkit-scrollbar{display:none}
   .wmc-lead-s{display:none}
   .wmc-track .wmc-msg,.wmc-track .wmc-p{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;box-sizing:border-box}
+  .zz{display:none}
   .mo-i{display:inline}
   .wmc-foot{letter-spacing:-.3px;line-height:1.7}
   .wmc-track .wmc-msg{order:-1;padding:20px 20px 18px}
@@ -551,6 +560,8 @@ svg{flex-shrink:0}
     </div>
     <div class="wmc-track" id="wmcTrack">
     <div class="wmc-s wmc-lead-s"><p class="wmc-lead"><b>서울WM센터는 광화문·명동·석관동 3개 지점을 통합한 유진투자증권의 종합자산관리 대형점포입니다.<br>청계천 초입 프리미어플레이스 빌딩 7층에서 자산관리 PB와 법인전담팀이 고객님들을 만나고 있습니다.</b></p></div>
+    <!-- PC용 소개 카드 (휴대폰은 아래 wmc-p 사용: 문구 수정 시 두 곳 모두) -->
+    <div class="zz"><div class="z z1"><span class="zw"><i data-ic="wallet" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="wallet" data-s="26"></i></span></div><b>종합자산관리</b><p>고객 상황에 맞춘 포트폴리오 상담과 자산관리를 제공합니다.</p><div class="zc"><span>주식</span><span>채권</span><span>펀드</span><span>랩</span></div></div><div class="z z2"><span class="zw"><i data-ic="target" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="target" data-s="26"></i></span></div><b>글로벌 자산배분</b><p>해외 자산을 활용한 글로벌 포트폴리오 상담을 지원합니다.</p><div class="zc"><span>미국 주식</span><span>미국 국채</span><span>월배당 ETF</span></div></div><div class="z z3"><span class="zw"><i data-ic="building" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="building" data-s="26"></i></span><em>유진투자증권 리테일 최초</em></div><b>법인전담팀</b><p>법인 고객을 중심으로 개인 고객까지 함께하는 법인전담 조직입니다.</p><div class="zc"><span>법인 여유자금 운용</span><span>자사주 업무</span><span>임직원 자산관리</span><span>메자닌 발행 연결</span></div></div></div>
     <div class="grid g3 wmc-p">
       <div class="wmc-pair"><div><i data-ic="wallet"></i><b>종합자산관리</b><p>주식·채권·펀드·랩 등 고객 상황에 맞춘 포트폴리오 상담과 자산관리를 제공합니다.</p></div>
       <div><i data-ic="target"></i><b>글로벌 자산배분</b><p>미국 주식, 미국 국채, 월배당 ETF&nbsp;등 해외 자산을 활용한 글로벌 포트폴리오 상담을 지원합니다.</p></div></div>

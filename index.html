@@ -154,6 +154,9 @@ svg{flex-shrink:0}
 .wmc-msg .why{font-style:normal;color:#FF8A98;font-weight:900;letter-spacing:-.3px}
 .wmc-foot{font-size:12.5px;color:var(--ink3);margin-top:14px}
 .wmc-nav{display:none}
+.wmc-map{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.wmc-map .lk{font-size:13px;font-weight:600;color:var(--ink3);padding-right:4px}.wmc-map .lk:hover{color:var(--brand)}
+@media (max-width:860px){.wmc{position:relative}.wmc-map{position:absolute;top:24px;right:22px}.wmc-map .lk{display:none}.wmc-map .btn{height:32px;padding:0 9px;font-size:12.5px;gap:4px;border-radius:10px;letter-spacing:-.4px}.wmc-map .btn svg{width:15px;height:15px}}
 .zz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.z{position:relative;overflow:hidden;border-radius:18px;padding:24px 22px 22px;display:flex;flex-direction:column}
 .zw{position:absolute;right:-26px;top:-22px;opacity:.07;line-height:0}.zh{gap:8px;display:flex;align-items:center;justify-content:space-between;position:relative}.zi{flex:0 0 52px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
 .zh em{font-style:normal;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px}.z>b{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:18px 0 6px;position:relative}.z p{font-size:14.5px;line-height:1.65;margin:0 0 18px;position:relative;word-break:keep-all}
@@ -788,10 +791,10 @@ svg{flex-shrink:0}
   <div class="card wmc mt2">
     <div class="wmc-head">
       <div><span class="tag red">서울WM센터 소개</span><h2 class="wmc-t">도심에서 만나는 <br class="m">유진투자증권 종합자산관리 센터</h2></div>
-      <button class="btn" onclick="go('company')"><i data-ic="pin"></i>위치 · 영업점 보기</button>
+      <div class="wmc-map"><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%208" target="_blank" rel="noopener"><i data-ic="pin"></i>서울WM센터 지도 보기</a><a class="lk" href="#company" onclick="go('company');setTimeout(()=>document.getElementById('branchCard').scrollIntoView(),60);return false">전국 영업점 8곳 보기 →</a></div>
     </div>
     <div class="wmc-track" id="wmcTrack">
-    <div class="wmc-s wmc-lead-s"><p class="wmc-lead"><b>서울WM센터는 광화문·명동·석관동 3개 지점을 통합한 유진투자증권의 종합자산관리 대형점포입니다.<br>청계천 초입 프리미어플레이스 빌딩 7층에서 자산관리 PB와 법인전담팀이 고객님들을 만나고 있습니다.</b></p></div>
+    <div class="wmc-s wmc-lead-s"><p class="wmc-lead"><b>서울WM센터는 광화문·명동·석관동 3개 지점을 통합한 유진투자증권의 종합자산관리 대형점포입니다.<br>청계천 초입 머니투데이스퀘어 7층에서 자산관리 PB와 법인전담팀이 고객님들을 만나고 있습니다.</b></p></div>
     <!-- PC용 소개 카드 (휴대폰은 아래 wmc-p 사용: 문구 수정 시 두 곳 모두) -->
     <div class="zz"><div class="z z1"><span class="zw"><i data-ic="wallet" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="wallet" data-s="26"></i></span></div><b>종합자산관리</b><p>고객 상황에 맞춘 포트폴리오 상담과 자산관리를 제공합니다.</p><div class="zc"><span>주식</span><span>채권</span><span>펀드</span><span>랩</span></div></div><div class="z z2"><span class="zw"><i data-ic="target" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="target" data-s="26"></i></span></div><b>글로벌 자산배분</b><p>해외 자산을 활용한 글로벌 포트폴리오 상담을 지원합니다.</p><div class="zc"><span>미국 주식</span><span>미국 국채</span><span>월배당 ETF</span></div></div><div class="z z3"><span class="zw"><i data-ic="building" data-s="150"></i></span><div class="zh"><span class="zi"><i data-ic="building" data-s="26"></i></span><em>유진투자증권 리테일 최초</em></div><b>법인전담팀</b><p>법인 고객을 중심으로 개인 고객까지 함께하는 법인전담 조직입니다.</p><div class="zc"><span>법인 여유자금 운용</span><span>자사주 업무</span><span>임직원 자산관리</span><span>메자닌 발행 연결</span></div></div></div>
     <div class="grid g3 wmc-p">
@@ -806,7 +809,7 @@ svg{flex-shrink:0}
     </div>
     </div>
     <div class="wmc-nav" id="wmcNav"><span id="wmcCnt">1 / 2</span><div id="wmcDots"></div><em>옆으로 넘겨보세요 →</em></div>
-    <p class="wmc-foot">위치: 서울특별시 중구 청계천로 8 프리미어플레이스 7층<br>대표번호: <span class="nw">02-755-6900</span> &nbsp;|&nbsp; <span class="nw">개점: 2020.10</span> <span class="nw">(서울경제TV 보도)</span></p>
+    <p class="wmc-foot">위치: 서울특별시 중구 청계천로 8 머니투데이스퀘어 7층<br>대표번호: <span class="nw">02-755-6900</span> &nbsp;|&nbsp; <span class="nw">개점: 2020.10</span> <span class="nw">(서울경제TV 보도)</span></p>
   </div>
 
 
@@ -1371,7 +1374,7 @@ const PAY=[
 ];
 const BR=[
  {n:'여의도WM센터',r:'서울',a:'서울특별시 영등포구 국제금융로 24, 유진그룹빌딩 2층',t:'02-368-6600',hq:1},
- {n:'서울WM센터',r:'서울',a:'서울특별시 중구 청계천로 8 프리미어플레이스 7층',t:'02-755-6900'},
+ {n:'서울WM센터',r:'서울',a:'서울특별시 중구 청계천로 8 머니투데이스퀘어 7층',m:'서울특별시 중구 청계천로 8',t:'02-755-6900'},
  {n:'챔피언스라운지',r:'서울',a:'서울특별시 강남구 학동로 156 성덕빌딩 1~4층',t:'02-554-6500'},
  {n:'대구지점',r:'대구·경북',a:'대구광역시 수성구 동대구로 341, 3층 (범어동, 메타타워V)',t:'053-753-7744'},
  {n:'포항WM센터',r:'대구·경북',a:'경상북도 포항시 남구 효성로93번길 4, DK빌딩 2층',t:'054-275-3344'},
@@ -1587,7 +1590,7 @@ function renderBranches(){
     <div class="addr">${b.a}</div>
     <div class="row"><a class="tel" href="tel:${b.t}">${b.t}</a>
       <a class="btn sm" href="tel:${b.t}">${icon('phone',15)}전화</a>
-      <a class="btn sm" href="https://map.naver.com/p/search/${encodeURIComponent(b.a.split(',')[0])}" target="_blank" rel="noopener">${icon('pin',15)}지도</a>
+      <a class="btn sm" href="https://map.naver.com/p/search/${encodeURIComponent(b.m||b.a.split(',')[0])}" target="_blank" rel="noopener">${icon('pin',15)}지도</a>
       <button class="btn sm" onclick="event.stopPropagation();copyText('${b.n} ${b.a} (${b.t})','주소를 복사했습니다')">${icon('copy',15)}복사</button></div></div>`).join('');
   document.querySelectorAll('.br').forEach(el=>el.onclick=e=>{if(e.target.closest('a,button'))return;const b=BR.find(x=>x.n===el.dataset.n);selBranch(b.r,b.n)});
 }

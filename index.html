@@ -258,9 +258,10 @@ svg{flex-shrink:0}
 .bar-row .pct{font-size:20px;font-weight:800;text-align:right;color:var(--brand)}
 
 /* support cards */
-.sup{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:26px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--brand)}
-.sup .ic{width:48px;height:48px;border-radius:13px}
-.sup b{font-size:18px;font-weight:800}
+.sup{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-content:start;align-items:center;border-top:4px solid var(--brand)}
+.sup .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.sup>:not(.ic):not(b){grid-column:1/-1}
+.sup b{font-size:18px;font-weight:800}.sup p b{font-size:inherit}
 .sup p{font-size:15px;color:var(--ink2);line-height:1.65}
 .sup .big{font-size:26px;font-weight:800;color:var(--brand);letter-spacing:-.5px}
 
@@ -481,6 +482,12 @@ svg{flex-shrink:0}
 }
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */
 @media (max-width:860px){
+  .grid:has(>.sup){gap:10px}
+  .sup{grid-template-columns:auto 1fr auto;gap:6px 10px;padding:13px 16px 12px;border-top-width:3px;border-radius:14px}
+  .sup .ic{width:34px;height:34px;border-radius:10px}
+  .sup b{font-size:15.5px;letter-spacing:-.3px}
+  .sup>.big{grid-column:auto!important;font-size:18px;white-space:nowrap;text-align:right}
+  .sup p{font-size:13.5px;line-height:1.55}
   .grid>*{min-width:0}
   .card h2{flex-wrap:wrap}
   .sec .card{overflow-wrap:break-word}
@@ -724,10 +731,10 @@ svg{flex-shrink:0}
   </div>
   <div class="grid g3">
     <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (아래 표 참고)</p></div>
-    <div class="sup"><div class="ic red"><i data-ic="users"></i></div><b>Finder's Fee</b><div class="big">총수익의 3%</div><p>신규 투권인을 유치하면 그 투권인 실적에 따라 1년간 지급</p></div>
-    <div class="sup"><div class="ic red"><i data-ic="shield"></i></div><b>보증보험료 지원</b><div class="big">16,900원</div><p>신규 투권인의 신원보증보험료 첫 회차 지원</p></div>
-    <div class="sup"><div class="ic red"><i data-ic="cap"></i></div><b>자격시험 · 등록교육비</b><div class="big">실비 지원</div><p>자격증 취득·등록교육 비용 지원 (사번 부여 후 · 실적 조건) <a onclick="go('edu')" style="color:var(--brand);font-weight:700;cursor:pointer">자세히 →</a></p></div>
-    <div class="sup"><div class="ic red"><i data-ic="phone"></i></div><b>편리한 계좌개설</b><div class="big">비대면</div><p>영업점을 방문하지 않고 비대면으로 계좌개설 및 투권인 등록 가능</p></div>
+    <div class="sup"><div class="ic teal"><i data-ic="users"></i></div><b>Finder's Fee</b><div class="big">총수익의 3%</div><p>신규 투권인을 유치하면 그 투권인 실적에 따라 1년간 지급</p></div>
+    <div class="sup"><div class="ic navy"><i data-ic="shield"></i></div><b>보증보험료 지원</b><div class="big">16,900원</div><p>신규 투권인의 신원보증보험료 첫 회차 지원</p></div>
+    <div class="sup"><div class="ic amber"><i data-ic="cap"></i></div><b>자격시험 · 등록교육비</b><div class="big">실비 지원</div><p>자격증 취득·등록교육 비용 지원 (사번 부여 후 · 실적 조건) <a onclick="go('edu')" style="color:var(--brand);font-weight:700;cursor:pointer">자세히 →</a></p></div>
+    <div class="sup"><div class="ic green"><i data-ic="phone"></i></div><b>편리한 계좌개설</b><div class="big">비대면</div><p>영업점을 방문하지 않고 비대면으로 계좌개설 및 투권인 등록 가능</p></div>
     <div class="sup"><div class="ic red"><i data-ic="heart"></i></div><b>건강검진 지원</b><div class="big">연 1회</div><p>우수 실적 투권인 대상 종합 건강검진 지원</p></div>
   </div>
   <div class="card mt2">
@@ -936,9 +943,9 @@ svg{flex-shrink:0}
     </div>
   </div>
   <div class="grid g3">
-    <div class="sup"><div class="ic red"><i data-ic="cap"></i></div><b>지원 범위</b><p>금융투자교육원 회원기준에 따라 <b>정회원 · 준특별회원 · 기타회원 모두</b> 등록교육비 전액 지원 (실비 금액 내)</p></div>
-    <div class="sup"><div class="ic red"><i data-ic="target"></i></div><b>지원 조건</b><p>당사 투권인으로 등록해 <b>사번이 나온 이후</b>, 총수익 <b>50만원 이상</b> 실적이 발생하면 지원</p></div>
-    <div class="sup"><div class="ic red"><i data-ic="wallet"></i></div><b>지급 방법</b><p>영수증 등 증빙자료를 담당자 메일로 보내면 실비 기준으로 <b>투권인 급여계좌에 입금</b>. 공문은 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다.</p></div>
+    <div class="sup"><div class="ic teal"><i data-ic="cap"></i></div><b>지원 범위</b><p>금융투자교육원 회원기준에 따라 <b>정회원 · 준특별회원 · 기타회원 모두</b> 등록교육비 전액 지원 (실비 금액 내)</p></div>
+    <div class="sup"><div class="ic amber"><i data-ic="target"></i></div><b>지원 조건</b><p>당사 투권인으로 등록해 <b>사번이 나온 이후</b>, 총수익 <b>50만원 이상</b> 실적이 발생하면 지원</p></div>
+    <div class="sup"><div class="ic navy"><i data-ic="wallet"></i></div><b>지급 방법</b><p>영수증 등 증빙자료를 담당자 메일로 보내면 실비 기준으로 <b>투권인 급여계좌에 입금</b>. 공문은 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다.</p></div>
   </div>
   <div class="grid g2 mt">
     <div class="card">

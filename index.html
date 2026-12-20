@@ -574,14 +574,12 @@ svg{flex-shrink:0}
 }
 /* 휴대폰 지원제도: 보수율표 높이 축소 */
 @media (max-width:860px){
-  #support>.mt2{margin-top:12px;padding:14px 16px}
-  #support>.mt2 h2{font-size:17px;margin-bottom:4px}
   #support .bar-row{grid-template-columns:minmax(0,186px) minmax(40px,1fr) 44px;gap:8px;padding:7px 0}
   #support .bar-row .lb{font-size:14px;letter-spacing:-.3px;white-space:nowrap}
   #support .bar-row .lb small{display:inline;font-size:12.5px;margin-left:6px}
   #support .bar{height:9px}
   #support .bar-row .pct{font-size:16.5px}
-  #support .mt2 .callout{margin-top:8px;padding:10px 12px;gap:8px;font-size:13px;line-height:1.55}
+  #support .pay-card .callout{margin-top:8px;padding:10px 12px;gap:8px;font-size:13px;line-height:1.55}
 }
 /* 휴대폰 등록 패키지: 위아래 높이 축소 */
 .more-btn{display:none}
@@ -689,14 +687,13 @@ svg{flex-shrink:0}
   #register .callout{padding:11px 16px;font-size:14.5px}
   #register .sms{padding:14px 18px;font-size:14.5px;line-height:1.65}
   #register .cn-steps div{padding:11px 14px}
-  #support>.mt2{margin-top:18px;padding:20px 24px}
-  #support>.mt2 h2{margin-bottom:6px}
+  #support>.pay-card{padding:20px 24px;border-top:4px solid var(--brand)}
   #support .bar-row{grid-template-columns:270px 1fr 60px;padding:8px 0}
   #support .bar-row .lb{font-size:15px;white-space:nowrap}
   #support .bar-row .lb small{display:inline;margin-left:8px}
   #support .bar{height:12px}
   #support .bar-row .pct{font-size:18px;line-height:1.35}
-  #support .mt2 .callout{margin-top:10px;padding:11px 16px;font-size:14.5px}
+  #support .pay-card .callout{margin-top:10px;padding:11px 16px;font-size:14.5px}
   #home .hero-a{padding-top:32px;padding-bottom:30px}
   #home .hero-a .ha-line{margin:18px 0 14px}
   #home .qa{padding-top:18px;padding-bottom:18px}
@@ -705,6 +702,33 @@ svg{flex-shrink:0}
 @media screen and (min-width:861px){
   #sgiText:not(.open){max-height:92px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
   .more-btn{display:block;padding:6px 2px 0;background:none;border:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--brand);cursor:pointer}
+}
+/* 성과보수 지급률 제목 강조 */
+.pay-h{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.pay-h>div{flex:1;min-width:0}
+.pay-h .pi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#D4344B,#8E0E22);flex:none}
+.pay-h h2{font-size:22px!important;margin:0!important;line-height:1.35}
+.pay-h small{font-size:13.5px;color:var(--ink3);font-weight:500}
+.pay-h em{font-style:normal;font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--brand);white-space:nowrap;line-height:1}
+.pay-h em i{font-style:normal;font-size:15px;font-weight:700;margin-right:5px;letter-spacing:0}
+/* 휴대폰 보수율·지원제도: 지급률 제목칸 + 지원제도 한 박스 목록 */
+@media (max-width:860px){
+  #support>.pay-card{padding:0;overflow:hidden}
+  #support .pay-h{background:radial-gradient(130% 160% at 100% 0%,#B4122B 0%,#7A0B1C 60%,#5E0814 100%);color:#fff;padding:14px 16px;margin:0;gap:10px}
+  #support .pay-h .pi{display:none}
+  #support .pay-h h2{font-size:17.5px!important;color:#fff}
+  #support .pay-h small{font-size:12.5px;color:rgba(255,255,255,.82)}
+  #support .pay-h em{font-size:26px;color:#fff}.pay-h em i{font-size:14px}
+  #payBars{padding:4px 16px 0}
+  #support .pay-card .callout{margin:8px 16px 14px}
+  #support>.grid{gap:0;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:4px 16px;margin-top:12px}
+  #support .sup{border-top:0;border-radius:0;box-shadow:none;background:none;padding:12px 0;border-bottom:1px solid var(--line);gap:2px 11px}
+  #support .sup:first-child{display:none}
+  #support .sup:last-child{border-bottom:0}
+  #support .sup .ic{grid-row:1/3;width:36px;height:36px;align-self:center}
+  #support .sup>b{grid-column:2}
+  #support .sup>.big{grid-column:3!important;font-size:16.5px}
+  #support .sup>p{grid-column:2/4;font-size:12.5px;line-height:1.5}
 }
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
@@ -753,7 +777,7 @@ svg{flex-shrink:0}
     <div class="grp">회사 · 제도 안내</div>
     <button data-go="company"><i data-ic="building"></i>회사 소개</button>
     <button data-go="system"><i data-ic="badge"></i>투권인 제도 · 자격</button>
-    <button data-go="support"><i data-ic="gift"></i>지원제도 · 보수율</button>
+    <button data-go="support"><i data-ic="gift"></i>보수율 · 지원제도</button>
     <button data-go="exam"><i data-ic="cal"></i>자격시험 일정</button>
     <div class="grp">신규 등록</div>
     <button data-go="register"><i data-ic="file"></i>등록 패키지 · 서류</button>
@@ -784,7 +808,7 @@ svg{flex-shrink:0}
   <h3 class="quick-t">바로가기</h3>
   <div class="quick">
     <button class="qa" onclick="go('register')"><div class="ic teal"><i data-ic="file" data-s="26"></i></div><div><b>등록 서류 패키지</b><span>서식 6종 + 체크리스트<br>신규 투권인에게 한 번에</span></div></button>
-    <button class="qa" onclick="go('support')"><div class="ic amber"><i data-ic="gift" data-s="26"></i></div><div><b>지원제도 · 보수율</b><span>상품별 지급률<br>6가지 지원 제도</span></div></button>
+    <button class="qa" onclick="go('support')"><div class="ic amber"><i data-ic="gift" data-s="26"></i></div><div><b>보수율 · 지원제도</b><span>상품별 지급률<br>6가지 지원 제도</span></div></button>
     <button class="qa" onclick="go('account')"><div class="ic navy"><i data-ic="phone" data-s="26"></i></div><div><b>계좌등록 <br class="mo-i">방법</b><span>계좌개설 · 투권인 등록<br>카드뉴스로 고객에게 공유</span></div></button>
     <button class="qa" onclick="go('perf')"><div class="ic red"><i data-ic="chart" data-s="26"></i></div><div><b>실적 확인</b><span>VPN 접속 후 실적 조회<br>설치 파일 · 접속 방법</span></div></button>
   </div>
@@ -950,25 +974,25 @@ svg{flex-shrink:0}
 <!-- ============ SUPPORT ============ -->
 <section class="sec" id="support">
   <div class="sec-head">
-    <div><h1>지원제도 · 성과보수 지급률</h1><p>유진투자증권이 투권인에게 제공하는 지원 내용입니다.</p></div>
+    <div><h1>성과보수 지급률 · 지원제도</h1><p>상품별 지급률과 유진투자증권이 투권인에게 제공하는 지원 내용입니다.</p></div>
     <div class="actions">
       <button class="btn kakao" onclick="share('support','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
       <button class="btn" onclick="share('support','mail')"><i data-ic="mail"></i>메일 보내기</button>
       <button class="btn" onclick="window.print()"><i data-ic="print"></i>PDF 저장</button>
     </div>
   </div>
-  <div class="grid g3">
-    <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (아래 표 참고)</p></div>
+  <div class="card pay-card">
+    <div class="pay-h"><span class="pi"><i data-ic="pct" data-s="24"></i></span><div><h2>상품별 성과보수 지급률</h2><small>보수지급률 확인서 기준</small></div><em><i>최대</i>70%</em></div>
+    <div id="payBars"></div>
+    <div class="callout mt"><i data-ic="alert"></i><div>파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유할 수 없습니다. 보수 지급률은 보수지급률 확인서 기준이며, 개인별로 변경할 수 없습니다. 회사 정책에 따라 바뀔 수 있습니다.</div></div>
+  </div>
+  <div class="grid g3 mt">
+    <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (위 표 참고)</p></div>
     <div class="sup"><div class="ic teal"><i data-ic="users"></i></div><b>Finder's Fee</b><div class="big">총수익의 3%</div><p>신규 투권인을 유치하면 그 투권인 실적에 따라 1년간 지급</p></div>
     <div class="sup"><div class="ic navy"><i data-ic="shield"></i></div><b>보증보험료 지원</b><div class="big">16,900원</div><p>신규 투권인의 신원보증보험료 첫 회차 지원</p></div>
     <div class="sup"><div class="ic amber"><i data-ic="cap"></i></div><b>자격시험 · 등록교육비</b><div class="big">실비 지원</div><p>자격증 취득·등록교육 비용 지원 (사번 부여 후 · 실적 조건) <a onclick="go('edu')" style="color:var(--brand);font-weight:700;cursor:pointer">자세히 →</a></p></div>
     <div class="sup"><div class="ic green"><i data-ic="phone"></i></div><b>편리한 계좌개설</b><div class="big">비대면</div><p>영업점을 방문하지 않고 비대면으로 계좌개설 및 투권인 등록 가능</p></div>
     <div class="sup"><div class="ic red"><i data-ic="heart"></i></div><b>건강검진 지원</b><div class="big">연 1회</div><p>우수 실적 투권인 대상 종합 건강검진 지원</p></div>
-  </div>
-  <div class="card mt2">
-    <h2>상품별 성과보수 지급률</h2>
-    <div id="payBars"></div>
-    <div class="callout mt"><i data-ic="alert"></i><div>파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유할 수 없습니다. 보수 지급률은 보수지급률 확인서 기준이며, 개인별로 변경할 수 없습니다. 회사 정책에 따라 바뀔 수 있습니다.</div></div>
   </div>
 </section>
 
@@ -1450,7 +1474,7 @@ ${BR.map(b=>`· ${b.n} ${b.t}\n  ${b.a}`).join('\n')}`},
 ■ 펀드 투권인: 펀드투자권유대행인 시험 합격 + 펀드 등록교육 → 펀드
 ※ 자문/일임 교육 이수 시 랩어카운트, 신탁 교육 이수 시 신탁 추가
 ※ 파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유 불가`},
- support:{title:'투자권유대행인 지원제도',text:`[유진투자증권 투자권유대행인 지원제도]
+ support:{title:'투자권유대행인 성과보수 지급률 · 지원제도',text:`[유진투자증권 투자권유대행인 성과보수 지급률 · 지원제도]
 · 성과보수율: 상품별 최대 70% (주식 온라인 70%/오프라인 40%, 펀드·채권·신탁·ELB 70%, 기타 랩 60%, 소액채권랩 40%, 본인 계좌 40%)
 · Finder's Fee: 신규 투권인 유치 시 해당 투권인 실적에 따라 1년간 총수익의 3%
 · 신원보증보험료: 신규 투권인 첫 회차(16,900원) 지원
@@ -1775,7 +1799,7 @@ function findAnswer(q){
   if(best.k[0]==='문의')return {a:fill(`담당자: {WHO}\n· 연락처: {TEL}{MAILLINE}\n· 교육비 신청 등 서류는 사내메일로 보내 주세요.`),s:''};
   return {a:fill(best.a||examAnswer()),s:best.s,go:best.go};
 }
-const GO_LABEL={system:'제도 · 자격',support:'지원제도 · 보수율',register:'등록 패키지',edu:'교육비 지원',exam:'시험 일정',company:'회사 소개',community:'커뮤니티에 질문하기'};
+const GO_LABEL={system:'제도 · 자격',support:'보수율 · 지원제도',register:'등록 패키지',edu:'교육비 지원',exam:'시험 일정',company:'회사 소개',community:'커뮤니티에 질문하기'};
 function addMsg(html,who){const b=document.getElementById('chatBody');const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function resetChat(){document.getElementById('chatBody').innerHTML='';addMsg(`안녕하세요! 유진투자증권 투권인 도우미입니다.\n등록 절차, 제출서류, 보수율, 교육비 지원, 시험 일정 등을 물어보세요.<span class="src">답변은 센터에 올린 자료를 근거로 하며, 최종 확인은 담당자에게 해 주세요.</span>`,'bot')}

@@ -510,8 +510,8 @@ svg{flex-shrink:0}
   #company>.g2{gap:12px}
   #company .card{padding:16px 16px}
   #company .card h2{font-size:18px;margin-bottom:8px}
-  #company .actions{flex-wrap:nowrap;gap:6px}
-  #company .actions .btn{flex:1 1 auto;min-width:0;height:38px;padding:0 8px;font-size:13px;gap:5px;white-space:nowrap}
+  #company .actions,#system>.sec-head .actions,#support>.sec-head .actions{flex-wrap:nowrap;gap:6px}
+  #company .actions .btn,#system>.sec-head .actions .btn,#support>.sec-head .actions .btn{flex:1 1 auto;min-width:0;height:38px;min-height:38px;padding:0 8px;font-size:13px;gap:5px;white-space:nowrap}
   #company .co-hero-l{padding:18px 18px 16px}
   #company .co-hero h2{font-size:23px;margin:4px 0 6px}
   #company .co-hero p{font-size:14px;line-height:1.55}
@@ -579,6 +579,47 @@ svg{flex-shrink:0}
   #support .bar{height:9px}
   #support .bar-row .pct{font-size:16.5px}
   #support .mt2 .callout{margin-top:8px;padding:10px 12px;gap:8px;font-size:13px;line-height:1.55}
+}
+/* 휴대폰 등록 패키지: 위아래 높이 축소 */
+.more-btn{display:none}
+@media (max-width:860px){
+  #register .mt{margin-top:12px}
+  #register>.g2{gap:12px}
+  #register .card{padding:14px 16px}
+  #register .card h2{font-size:17px;margin-bottom:8px;gap:6px}
+  #register .card .muted{font-size:13px!important;line-height:1.5;margin-bottom:8px!important}
+  #register .callout{padding:10px 12px;gap:8px;font-size:13px;line-height:1.55;margin-top:10px}
+  #register .actions{gap:6px;flex-wrap:wrap}
+  #register .actions .btn{flex:1 1 0;min-width:0;height:40px;min-height:40px;padding:0 8px;font-size:13.5px;gap:6px;white-space:nowrap;justify-content:center;border-radius:11px}
+  #register>.card:nth-child(2)>div{gap:10px!important}
+  #register>.card:nth-child(2) .ic{width:38px!important;height:38px!important;border-radius:11px!important;align-self:flex-start}
+  #register>.card:nth-child(2)>div>div:nth-child(2){min-width:0!important}
+  #register>.card:nth-child(2)>div>div:nth-child(2)>div:first-child{font-size:17px!important}
+  #register>.card:nth-child(2) .muted{margin-bottom:0!important}
+  #register>.card:nth-child(2) .actions{width:100%}
+  #register>.card:nth-child(2) .btn.primary{flex:1 0 100%}
+  #register .flow{row-gap:10px}
+  #register .step{padding:0 2px}
+  #register .step .dot{width:32px;height:32px;border-width:2px;font-size:14px;margin-bottom:5px}
+  #register .step:after{top:15px!important;left:calc(50% + 16px)!important;right:calc(-50% + 16px)!important;height:2px!important}
+  #register .step b{font-size:13px;letter-spacing:-.4px;line-height:1.35}
+  #register #docList{gap:6px!important}
+  #register .doc{padding:8px 10px;gap:8px;border-radius:11px}
+  #register .doc .ft{width:30px;height:34px;border-radius:6px;font-size:10px}
+  #register .doc .t b{font-size:13.5px;letter-spacing:-.4px;line-height:1.35}
+  #register .doc .t span{display:block;font-size:12px;letter-spacing:-.3px;line-height:1.35}
+  #register .doc .btn{height:30px;min-height:30px;padding:0 10px;font-size:12.5px}
+  #register .doc .btn svg{display:none}
+  #register #checklist .check{padding:7px 2px;gap:10px;font-size:14px;line-height:1.4}
+  #register #checklist .check .txt small{font-size:12px}
+  #register .list li{padding:7px 0;gap:8px;font-size:13.5px;line-height:1.5}
+  #register .sms{padding:11px 13px;font-size:13px;line-height:1.6}
+  #register .cn-steps{gap:6px}
+  #register .cn-steps>div{padding:9px 12px;font-size:13px;line-height:1.5}
+}
+@media screen and (max-width:860px){
+  #sgiText:not(.open){max-height:112px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .more-btn{display:block;width:100%;padding:6px 0 0;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--brand);text-align:center;cursor:pointer}
 }
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
@@ -937,6 +978,7 @@ svg{flex-shrink:0}
 카드 또는 무통장 등 편한 방법을 선택해 결제
 
 ※ 서울보증 이용이 처음이라면 개인용 회원 가입을 먼저 해 주세요. 가입할 때 '문자 받기'를 선택하지 않으면 문자 안내를 받을 수 없습니다.</div>
+    <button type="button" class="more-btn" onclick="const o=document.getElementById('sgiText').classList.toggle('open');this.textContent=o?'문구 접기':'문구 전체 보기'">문구 전체 보기</button>
     <div class="actions mt">
       <button class="btn primary" onclick="copyText(document.getElementById('sgiText').innerText,'안내 문구를 복사했습니다')"><i data-ic="copy"></i>문구 복사</button>
       <button class="btn kakao" onclick="kakaoText(document.getElementById('sgiText').innerText,'이행보증보험 가입 안내')"><i data-ic="kakao"></i>카톡으로 보내기</button>

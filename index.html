@@ -621,6 +621,51 @@ svg{flex-shrink:0}
   #sgiText:not(.open){max-height:112px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
   .more-btn{display:block;width:100%;padding:6px 0 0;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--brand);text-align:center;cursor:pointer}
 }
+/* 휴대폰 시험일정·교육비·계좌등록·실적확인: 위아래 높이 축소 */
+.cn-nav{display:none}
+@media (max-width:860px){
+  :is(#exam,#edu,#account,#perf) .mt{margin-top:12px}
+  :is(#exam,#edu,#account,#perf)>.g2{gap:12px}
+  :is(#exam,#edu,#account,#perf) .card{padding:14px 16px}
+  :is(#exam,#edu,#account,#perf) .card h2{font-size:17px;margin-bottom:8px;gap:6px}
+  :is(#exam,#edu,#account,#perf) .card .muted{font-size:13px!important;line-height:1.5;margin-bottom:0}
+  :is(#exam,#edu,#account,#perf) .callout{padding:10px 12px;gap:8px;font-size:13px;line-height:1.55}
+  :is(#exam,#edu,#account,#perf) .actions{gap:6px}
+  :is(#exam,#edu,#account,#perf) .actions .btn{height:38px;min-height:38px;padding:0 8px;font-size:13px;gap:5px;white-space:nowrap;justify-content:center}
+  :is(#exam,#edu,#account,#perf) .cn-steps{gap:6px}
+  :is(#exam,#edu,#account,#perf) .cn-steps>div{padding:9px 11px;font-size:13px;line-height:1.5}
+  :is(#exam,#edu,#account,#perf) .cn-steps b{font-size:14.5px}
+  #exam .sec-head .btn,#edu .sec-head .btn{padding:0 14px}
+  #exam .tbl th{padding-top:7px;padding-bottom:7px}
+  #exam .tbl td{padding-top:6px;padding-bottom:6px;line-height:1.45}
+  #exam .tbl .tag{padding:0 7px;font-size:11.5px}
+  #edu .card h2{flex-wrap:nowrap;font-size:15.5px;letter-spacing:-.5px;justify-content:space-between}
+  #edu .card h2 .tag{flex:none;font-size:11px;padding:2px 7px}
+  #edu .tbl th{padding:7px 6px}#edu .tbl td{padding:7px 6px}
+  #edu .note{font-size:12px;line-height:1.5;margin-top:8px}
+  #edu .list li{padding:6px 0;gap:8px;font-size:13.5px;line-height:1.5}
+  #account>.sec-head .actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
+  #account>.sec-head .actions .btn{grid-column:span 2;padding:0 4px;font-size:12.5px;letter-spacing:-.4px}
+  #account>.sec-head .actions .btn:nth-child(n+4){grid-column:span 3}
+  #account .cn-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+  #account .cn-grid::-webkit-scrollbar{display:none}
+  #account .cn-grid figure{flex:0 0 88%;scroll-snap-align:center}
+  #account .cn-grid figcaption{margin-top:6px;font-size:12.5px}
+  #account .cn-grid figcaption span{visibility:hidden}
+  .cn-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+  .cn-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;color:var(--brand);cursor:pointer}
+  .cn-nav button:disabled{opacity:.3}
+  .cn-nav b{font-size:14.5px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+  #perf .card .grid.g2{gap:6px}
+  #perf .card .grid .btn{min-height:42px!important;padding:7px 12px!important;font-size:14px;gap:6px}
+  #perf .card .grid .btn small{font-size:11.5px}
+  #perf .card h2[style]{margin-top:16px!important}
+  #perf .card .actions .btn{flex:1 0 100%}
+  #perf ul.clean{font-size:13.5px!important;line-height:1.55!important}
+  #perf ul.clean li+li{margin-top:4px}
+  #perf .card p[style*="15px"]{font-size:13.5px!important;line-height:1.7}
+}
+@media print{#account .cn-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}.cn-nav{display:none}}
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */
@@ -1012,8 +1057,9 @@ svg{flex-shrink:0}
   </div>
   <div class="callout teal mt"><i data-ic="send"></i><div><b>누구에게나 보낼 수 있습니다.</b> [카톡으로 보내기]를 누르면 <b>휴대폰</b>에서는 카드 이미지 19장이 바로 첨부되고(지원 기기), 그 밖에는 카드뉴스만 모아 둔 <b>전용 페이지 링크</b>가 안내 문구와 함께 전달됩니다. 받는 분은 로그인 없이 링크만 열면 볼 수 있습니다. <a href="cards/account/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">전용 페이지 미리 보기 →</a></div></div>
   <div class="card mt">
-    <h2>카드뉴스 <span class="muted" style="font-size:14px;font-weight:500">누르면 크게 볼 수 있습니다</span></h2>
+    <h2>카드뉴스 <span class="muted" style="font-size:14px;font-weight:500"><span class="mo-i">옆으로 넘겨보세요 · </span>누르면 크게 볼 수 있습니다</span></h2>
     <div class="cn-grid" id="cnGrid"></div>
+    <div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전 카드" onclick="cnGo(-1)">‹</button><b id="cnCnt">1 / 19</b><button type="button" id="cnNext" aria-label="다음 카드" onclick="cnGo(1)">›</button></div>
   </div>
   <p class="foot">자료 출처: 「유진투자증권 계좌개설 가이드」(2025.08.14 기준 앱 화면). 화면 속 고객·직원 이름과 사번은 가림 처리했습니다. 앱 업데이트에 따라 실제 화면이 달라질 수 있습니다.</p>
 </section>
@@ -1396,9 +1442,15 @@ SHARE.account={title:'신규계좌개설 및 투자권유대행인 등록 방법
 준비물: 본인 명의 휴대폰, 주민등록증 또는 운전면허증, 본인 명의 은행계좌`};
 const CARDS=Array.from({length:19},(_,i)=>`cards/account/${String(i+1).padStart(2,'0')}.jpg`);
 document.getElementById('cnGrid').innerHTML=CARDS.map((c,i)=>`<figure><img src="${c}" loading="lazy" alt="계좌등록 방법 카드 ${i+1}" onclick="lbOpen(${i})"><figcaption><span>${i+1} / ${CARDS.length}</span><a href="${c}" download="계좌등록방법_${String(i+1).padStart(2,'0')}.jpg">저장</a></figcaption></figure>`).join('');
+const cnG=document.getElementById('cnGrid');
+function cnAt(){const c=cnG.getBoundingClientRect(),m=c.left+c.width/2;let b=0,d=1e9;[...cnG.children].forEach((f,i)=>{const r=f.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<d){d=x;b=i}});return b}
+function cnTo(i,smooth=true){const f=cnG.children[Math.max(0,Math.min(CARDS.length-1,i))];cnG.scrollTo({left:f.offsetLeft-cnG.offsetLeft-(cnG.clientWidth-f.offsetWidth)/2,behavior:smooth?'smooth':'instant'})}
+function cnGo(d){cnTo(cnAt()+d)}
+function cnUp(){const i=cnAt();document.getElementById('cnCnt').textContent=`${i+1} / ${CARDS.length}`;document.getElementById('cnPrev').disabled=i===0;document.getElementById('cnNext').disabled=i===CARDS.length-1}
+cnG.addEventListener('scroll',()=>requestAnimationFrame(cnUp),{passive:true});cnUp();
 let lbI=0;
 function lbOpen(i){lbI=i;document.getElementById('lbImg').src=CARDS[i];document.getElementById('lb').classList.add('on')}
-function lbClose(){document.getElementById('lb').classList.remove('on')}
+function lbClose(){document.getElementById('lb').classList.remove('on');if(cnG.scrollWidth>cnG.clientWidth+4)cnTo(lbI,false)}
 function lbMove(d){lbOpen((lbI+d+CARDS.length)%CARDS.length)}
 document.getElementById('lb').onclick=e=>{if(e.target.id==='lb')lbClose()};
 document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1)});

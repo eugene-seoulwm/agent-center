@@ -666,6 +666,42 @@ svg{flex-shrink:0}
   #perf .card p[style*="15px"]{font-size:13.5px!important;line-height:1.7}
 }
 @media print{#account .cn-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}.cn-nav{display:none}}
+/* PC 등록 패키지·보수율표·홈: 위아래 높이 축소 */
+@media (min-width:861px){
+  #register .mt{margin-top:14px}
+  #register .card{padding:20px 24px}
+  #register .card h2{margin-bottom:10px}
+  #register .step .dot{width:42px;height:42px;font-size:17px;margin-bottom:8px}
+  #register .step:not(:last-child):after{top:20px;left:calc(50% + 21px);right:calc(-50% + 21px)}
+  #register .step b{font-size:15px}
+  #register #docList{gap:7px!important}
+  #register .doc{padding:9px 14px;gap:14px}
+  #register .doc .ft{width:36px;height:40px;font-size:11px}
+  #register .doc .t b{font-size:15.5px;line-height:1.4}
+  #register .doc .t span{display:block;font-size:13px;line-height:1.4}
+  #register #checklist .check{padding:8px 4px;font-size:15px;line-height:1.45}
+  #register #checklist .check .box{width:22px;height:22px}
+  #register .list li{padding:8px 0;font-size:15px}
+  #register .callout{padding:11px 16px;font-size:14.5px}
+  #register .sms{padding:14px 18px;font-size:14.5px;line-height:1.65}
+  #register .cn-steps div{padding:11px 14px}
+  #support>.mt2{margin-top:18px;padding:20px 24px}
+  #support>.mt2 h2{margin-bottom:6px}
+  #support .bar-row{grid-template-columns:270px 1fr 60px;padding:8px 0}
+  #support .bar-row .lb{font-size:15px;white-space:nowrap}
+  #support .bar-row .lb small{display:inline;margin-left:8px}
+  #support .bar{height:12px}
+  #support .bar-row .pct{font-size:18px;line-height:1.35}
+  #support .mt2 .callout{margin-top:10px;padding:11px 16px;font-size:14.5px}
+  #home .hero-a{padding-top:32px;padding-bottom:30px}
+  #home .hero-a .ha-line{margin:18px 0 14px}
+  #home .qa{padding-top:18px;padding-bottom:18px}
+}
+@media (min-width:861px) and (max-width:1100px){#support .bar-row{grid-template-columns:230px 1fr 54px}#register>.g2{grid-template-columns:minmax(0,1fr);gap:14px}.grid>*{min-width:0}}
+@media screen and (min-width:861px){
+  #sgiText:not(.open){max-height:92px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+  .more-btn{display:block;padding:6px 2px 0;background:none;border:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--brand);cursor:pointer}
+}
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */

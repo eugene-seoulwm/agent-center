@@ -154,6 +154,7 @@ svg{flex-shrink:0}
 .wmc-msg .why{font-style:normal;color:#FF8A98;font-weight:900;letter-spacing:-.3px}
 .wmc-foot{font-size:12.5px;color:var(--ink3);margin-top:14px}
 .wmc-nav{display:none}
+.mo-i{display:none}.nw{white-space:nowrap}
 .wmc-pair{display:contents}
 .wmc-pair>div{background:var(--bg);border-radius:14px;padding:18px 18px 16px}
 .wmc-msg .mo-why{display:none}
@@ -165,6 +166,8 @@ svg{flex-shrink:0}
   .wmc-track::-webkit-scrollbar{display:none}
   .wmc-lead-s{display:none}
   .wmc-track .wmc-msg,.wmc-track .wmc-p{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;box-sizing:border-box}
+  .mo-i{display:inline}.pc-i{display:none}
+  .wmc-foot{letter-spacing:-.3px;line-height:1.7}
   .wmc-track .wmc-msg{order:-1;padding:20px 20px 18px}
   .wmc-msg .mo-why{display:block}.wmc-msg .pc-why{display:none}
   .wmc-track .wmc-msg b{display:block;font-size:16px;line-height:1.4;letter-spacing:-.3px;text-align:center}
@@ -539,7 +542,7 @@ svg{flex-shrink:0}
   <div class="quick">
     <button class="qa" onclick="go('register')"><div class="ic teal"><i data-ic="file" data-s="26"></i></div><div><b>등록 서류 패키지</b><span>서식 6종 + 체크리스트<br>신규 투권인에게 한 번에</span></div></button>
     <button class="qa" onclick="go('support')"><div class="ic amber"><i data-ic="gift" data-s="26"></i></div><div><b>지원제도 · 보수율</b><span>상품별 지급률<br>6가지 지원 제도</span></div></button>
-    <button class="qa" onclick="go('account')"><div class="ic navy"><i data-ic="phone" data-s="26"></i></div><div><b>계좌등록 방법</b><span>계좌개설 · 투권인 등록<br>카드뉴스로 고객에게 공유</span></div></button>
+    <button class="qa" onclick="go('account')"><div class="ic navy"><i data-ic="phone" data-s="26"></i></div><div><b>계좌등록 <br class="mo-i">방법</b><span>계좌개설 · 투권인 등록<br>카드뉴스로 고객에게 공유</span></div></button>
     <button class="qa" onclick="go('perf')"><div class="ic red"><i data-ic="chart" data-s="26"></i></div><div><b>실적 확인</b><span>VPN 접속 후 실적 조회<br>설치 파일 · 접속 방법</span></div></button>
   </div>
 
@@ -563,7 +566,7 @@ svg{flex-shrink:0}
     </div>
     </div>
     <div class="wmc-nav" id="wmcNav"><span id="wmcCnt">1 / 2</span><div id="wmcDots"></div><em>옆으로 넘겨보세요 →</em></div>
-    <p class="wmc-foot">서울특별시 중구 청계천로 8 프리미어플레이스 7층 · 02-755-6900 &nbsp;|&nbsp; 개점: 2020.10 (서울경제TV 보도)</p>
+    <p class="wmc-foot"><span class="mo-i">위치: </span>서울특별시 중구 청계천로 8 프리미어플레이스 7층<span class="pc-i"> · </span><br class="mo-i"><span class="mo-i">대표번호: </span><span class="nw">02-755-6900</span> &nbsp;|&nbsp; <span class="nw">개점: 2020.10</span> <span class="nw">(서울경제TV 보도)</span></p>
   </div>
 
 

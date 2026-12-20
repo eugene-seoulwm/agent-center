@@ -504,6 +504,43 @@ svg{flex-shrink:0}
   .bmap{max-width:600px}
   .br{padding:12px 16px}.br .addr{margin:2px 0 8px}
 }
+/* 휴대폰 회사 소개: 위아래 높이 축소 */
+@media (max-width:860px){
+  #company .mt{margin-top:12px}
+  #company>.g2{gap:12px}
+  #company .card{padding:16px 16px}
+  #company .card h2{font-size:18px;margin-bottom:8px}
+  #company .actions{flex-wrap:nowrap;gap:6px}
+  #company .actions .btn{flex:1 1 auto;min-width:0;height:38px;padding:0 8px;font-size:13px;gap:5px;white-space:nowrap}
+  #company .co-hero-l{padding:18px 18px 16px}
+  #company .co-hero h2{font-size:23px;margin:4px 0 6px}
+  #company .co-hero p{font-size:14px;line-height:1.55}
+  #company .co-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  #company .co-tags span{margin:0;padding:3px 9px;font-size:12px}
+  #company .co-num{padding:10px 16px}
+  #company .co-num b{font-size:23px}#company .co-num b small{font-size:14px}
+  #company .co-num span{font-size:12px;margin-top:2px;line-height:1.4}
+  #company .kv{grid-template-columns:74px minmax(0,1fr)}
+  #company .kv>div{padding:6px 0;font-size:14px;line-height:1.5}
+  #company .card>.grid.g2{grid-template-columns:1fr 1fr;gap:8px!important}
+  #company .fin{padding:8px 12px}#company .fin span{font-size:12.5px}#company .fin b{font-size:16.5px;letter-spacing:-.4px;white-space:nowrap}
+  #company .card>.grid+div{margin-top:12px!important;font-size:12.5px!important;letter-spacing:-.3px}
+  #opChart{height:108px!important;--op:62px}
+  #company .motto{font-size:15px;line-height:1.5;padding:0 0 0 12px;margin-bottom:12px}
+  #company .policy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #company .pl{flex-direction:column;gap:5px;text-align:center;background:var(--bg);border-radius:12px;padding:10px 6px}
+  #company .pill{flex:none;width:96px;height:28px;margin:0;padding:0;font-size:14px;box-shadow:none}
+  #company .pl b{font-size:15px}#company .pl div span{font-size:12.5px;letter-spacing:-.3px;line-height:1.4;display:block}
+  #company .tl>div{padding-bottom:8px}#company .tl .y{font-size:17px}
+  #company .blist{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+  #company .br{padding:10px 12px}
+  #company .br .nm{font-size:15.5px}
+  #company .br .addr{font-size:13px;line-height:1.45;margin:2px 0 6px}
+  #company .br .row{flex-wrap:nowrap;gap:5px}
+  #company .br .tel{font-size:16px;white-space:nowrap;letter-spacing:-.3px}
+  #company .br .row .btn{height:32px;padding:0 8px;font-size:12.5px;gap:4px;white-space:nowrap;flex:none;min-width:44px;justify-content:center}
+  #company .br .row .btn svg{display:none}
+}
 /* PC 창을 좁혔을 때 교육비 표가 밀리지 않게 */
 @media (min-width:861px) and (max-width:1100px){#edu .g2,#company>.g2{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰: 표·카드가 옆으로 밀리지 않게 */

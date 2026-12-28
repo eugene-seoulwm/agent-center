@@ -1544,7 +1544,8 @@ function go(id){
   if(id==='chat'&&!document.getElementById('chatBody').children.length)resetChat();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
-addEventListener('scroll',()=>document.getElementById('toTop').classList.toggle('on',scrollY>500&&!document.getElementById('chat').classList.contains('on')),{passive:true});
+function updTop(){document.getElementById('toTop').classList.toggle('on',scrollY>200&&!document.getElementById('chat').classList.contains('on'))}
+['scroll','scrollend','touchend','resize'].forEach(e=>addEventListener(e,updTop,{passive:true}));
 function toggleSide(){document.getElementById('side').classList.toggle('open')}
 
 /* ===================== 공유 (카톡/메일) ===================== */
@@ -2089,7 +2090,7 @@ VPN 설치 · 접속 문의: 02-368-6522`,s:'실적조회 접속 안내',go:'per
 function pcOnly(){if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){toast('개인 PC에서 이용해 주세요');return false}return true}
 const GO_LABEL={system:'제도 · 자격',support:'보수율 · 지원제도',register:'등록 패키지',edu:'교육비 지원',exam:'시험 일정',company:'회사 소개',community:'커뮤니티에 질문하기',perf:'실적 확인',account:'계좌등록 방법'};
 const AT_LABEL={regEduCard:'등록교육 신청',regDocs:'등록 서식',regCheck:'제출서류 체크리스트',regSgi:'이행보증보험 안내',regAgree:'사전동의 바로가기',finpassCard:'연습문제'};
-function goAt(id,at){go(id);if(at)setTimeout(()=>{const e=document.getElementById(at);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-(isMo()?70:20))},80)}
+function goAt(id,at){go(id);if(at)setTimeout(()=>{const e=document.getElementById(at);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-(isMo()?70:20));updTop();setTimeout(updTop,400);setTimeout(updTop,1200)},80)}
 const telLink=s=>s.replace(/0\d{1,2}-\d{3,4}-\d{4}/g,n=>`<a href="tel:${n}" class="tel-a">${n}</a>`);
 function addMsg(html,who){const b=document.getElementById('chatBody');const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

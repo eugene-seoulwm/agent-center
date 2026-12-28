@@ -1393,6 +1393,7 @@ svg{flex-shrink:0}
   <h3 id="mTitle">카카오톡으로 보내기</h3>
   <p class="muted" style="font-size:14.5px" id="mDesc">아래 내용이 복사되었습니다. 카카오톡 대화방에 붙여넣기(Ctrl+V) 하세요.</p>
   <textarea id="mText" readonly></textarea>
+  <div id="mOut" style="margin-bottom:10px" hidden><p class="muted" style="font-size:14px;margin:10px 0 8px">받는 사람을 바로 고르시려면 크롬이나 사파리에서 열어 주세요.</p><button class="btn" style="width:100%;justify-content:center" onclick="openOut()"><i data-ic="link"></i>크롬·사파리에서 열기</button></div>
   <div class="actions" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">닫기</button><button class="btn primary" onclick="copyText(document.getElementById('mText').value,'다시 복사했습니다')"><i data-ic="copy"></i>다시 복사</button></div>
 </div></div>
 
@@ -1652,6 +1653,9 @@ function share(key,via){
   }
   kakaoText(text,s.title);
 }
+/* 카톡 안에서 열면 공유창이 없어 기본 브라우저(크롬·사파리)로 넘김 */
+const inKakao=/KAKAOTALK/i.test(navigator.userAgent)&&!navigator.share;
+function openOut(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 async function kakaoText(text,title='유진 투자권유대행인 라운지'){
   if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){
     Kakao.Share.sendDefault({objectType:'text',text:text.slice(0,200),link:{mobileWebUrl:siteUrl(),webUrl:siteUrl()}});return;
@@ -1661,7 +1665,7 @@ async function kakaoText(text,title='유진 투자권유대행인 라운지'){
   }
   await copyText(text,null);
   document.getElementById('mTitle').textContent='카카오톡으로 보내기';
-  document.getElementById('mText').value=text;
+  document.getElementById('mText').value=text;document.getElementById('mOut').hidden=!/KAKAOTALK/i.test(navigator.userAgent);
   document.getElementById('modal').classList.add('on');
 }
 /* ===================== 메일 받는 사람 입력 ===================== */
@@ -2175,6 +2179,7 @@ document.getElementById('meModal').onclick=e=>{if(e.target.id==='meModal')closeM
 if(CONFIG.KAKAO_JS_KEY){const s=document.createElement('script');s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';s.onload=()=>Kakao.init(CONFIG.KAKAO_JS_KEY);document.head.appendChild(s)}
 renderStatic();paintIcons();renderMe();prefetchDocs();
 const h=location.hash.slice(1);if(h&&document.getElementById(h))go(h);
+if(inKakao){let d;try{d=sessionStorage.getItem('out');sessionStorage.setItem('out','1')}catch(e){d='1'}if(!d)openOut()}
 </script>
 <script>
 (function(){var t=document.getElementById('wmcTrack');if(!t)return;

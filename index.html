@@ -808,6 +808,8 @@ svg{flex-shrink:0}
   body{background:#fff}
 }
 /* 편의 개선 */
+.to-top{display:none}
+@media screen and (max-width:860px){.to-top.on{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.96);box-shadow:0 4px 14px rgba(0,0,0,.16);color:var(--brand);font-size:11.5px;font-weight:700;line-height:1.1;font-family:inherit;padding:0;z-index:20;cursor:pointer}.to-top span{font-size:17px;line-height:1}}
 .send-mo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.send-mo .btn{justify-content:center;padding-left:6px;padding-right:6px}.send-mo .kakao{grid-column:1/-1}.send-mo p{grid-column:1/-1;margin:2px 0 0;font-size:13.5px;line-height:1.55}
 @media screen and (max-width:860px){.send-mo p{display:none}}
 @media print{.send-mo{display:none}}
@@ -817,6 +819,7 @@ svg{flex-shrink:0}
 .reg-jump,.perf-mo,#regSend[hidden]{display:none}
 @media (max-width:860px){
   .reg-jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+  .rj-t{grid-column:1/-1;font-size:14px;font-weight:800;padding-left:2px}
   .reg-jump .btn{padding:0 2px;height:40px;font-size:13px;justify-content:center;letter-spacing:-.3px}
   .agree-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
   .agree-btns .btn{width:100%;padding:0 6px;justify-content:center}.agree-btns .btn.primary{grid-column:1/-1}
@@ -1071,7 +1074,7 @@ svg{flex-shrink:0}
   <div class="sec-head">
     <div><h1>신규 등록 패키지</h1><p>서식을 받아 작성하고, 체크리스트로 빠진 서류가 없는지 확인해 보세요.</p></div>
   </div>
-  <div class="reg-jump"><button class="btn sm" onclick="goAt('register','regDocs')">서식 받기</button><button class="btn sm" onclick="goAt('register','regCheck')">체크리스트</button><button class="btn sm" onclick="goAt('register','regAgree')">사전동의</button><button class="btn sm" onclick="goAt('register','regSgi')">보증보험</button></div>
+  <div class="reg-jump"><b class="rj-t">바로 이동</b><button class="btn sm" onclick="goAt('register','regDocs')">서식 받기</button><button class="btn sm" onclick="goAt('register','regCheck')">체크리스트</button><button class="btn sm" onclick="goAt('register','regAgree')">사전동의</button><button class="btn sm" onclick="goAt('register','regSgi')">보증보험</button></div>
   <div class="card">
     <h2>등록 절차</h2>
     <div class="flow">
@@ -1384,6 +1387,7 @@ svg{flex-shrink:0}
 </main>
 </div>
 
+<button class="to-top" id="toTop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>↑</span>위로</button>
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="modal"><div class="modal">
   <h3 id="mTitle">카카오톡으로 보내기</h3>
@@ -1540,6 +1544,7 @@ function go(id){
   if(id==='chat'&&!document.getElementById('chatBody').children.length)resetChat();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+addEventListener('scroll',()=>document.getElementById('toTop').classList.toggle('on',scrollY>500&&!document.getElementById('chat').classList.contains('on')),{passive:true});
 function toggleSide(){document.getElementById('side').classList.toggle('open')}
 
 /* ===================== 공유 (카톡/메일) ===================== */

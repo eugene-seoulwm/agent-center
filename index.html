@@ -808,6 +808,7 @@ svg{flex-shrink:0}
   body{background:#fff}
 }
 /* 편의 개선 */
+.nt{flex:1;color:inherit;text-decoration:none;position:relative;padding-right:22px}.nt:after{content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ink3)}.nt:hover b{color:var(--brand)}
 .payday{color:var(--brand)}.payday-mo{display:none!important}@media(max-width:860px){.payday-mo{display:block!important}.payday-mo b{color:#fff}}
 .tel-a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .reg-jump,.perf-mo,#regSend[hidden]{display:none}
@@ -912,8 +913,8 @@ svg{flex-shrink:0}
     <div class="card">
       <h2><i data-ic="bell"></i>공지사항</h2>
       <ul class="list">
-        <li><span class="tag red">중요</span><div><b>교육비 지원 확대 (2026.03.03 시행)</b><div class="muted" style="font-size:14px">기타회원까지 등록교육비 전액 지원 · 총수익 50만원 이상 실적 시</div></div></li>
-        <li><span class="tag teal">안내</span><div><b>협회 개인정보 사전동의 필수</b><div class="muted" style="font-size:14px">투권인 본인이 금융투자협회 홈페이지에서 직접 진행</div></div></li>
+        <li><span class="tag red">중요</span><a class="nt" href="#edu" onclick="go('edu');return false"><b>교육비 지원 확대 (2026.03.03 시행)</b><div class="muted" style="font-size:14px">기타회원까지 등록교육비 전액 지원 · 총수익 50만원 이상 실적 시</div></a></li>
+        <li><span class="tag teal">안내</span><a class="nt" href="#register" onclick="goAt('register','regAgree');return false"><b>협회 개인정보 사전동의 필수</b><div class="muted" style="font-size:14px">투권인 본인이 금융투자협회 홈페이지에서 직접 진행</div></a></li>
       </ul>
     </div>
   </div>
@@ -1235,7 +1236,7 @@ svg{flex-shrink:0}
       <div><b><span>3</span>실적조회 접속</b>VPN 연결 후 아래 ‘실적조회 바로가기’ 클릭 → 이후 로그인은 기존과 동일</div>
     </div>
     <div class="actions mt">
-      <a class="btn" href="https://www.eugenefn.com/keep/keepAdmin.do" target="_blank" rel="noopener"><i data-ic="link"></i>실적조회 바로가기 (VPN 연결 후)</a>
+      <a class="btn pc-only" onclick="return pcOnly()" href="https://www.eugenefn.com/keep/keepAdmin.do" target="_blank" rel="noopener"><i data-ic="link"></i>실적조회 바로가기 (VPN 연결 후)</a>
       <a class="btn" href="https://download.eugenefn.com/vpn/keep_guide.pdf" target="_blank" rel="noopener"><i data-ic="file"></i>접속 가이드 PDF (서버 주소·화면 안내)</a>
     </div>
     <p class="muted" style="font-size:13.5px;margin-top:8px">설치·접속 때 입력할 서버 주소와 단계별 화면은 회사 공식 접속 가이드 PDF에 있습니다. VPN을 연결하지 않으면 실적조회 바로가기는 열리지 않습니다.</p>
@@ -1269,7 +1270,7 @@ svg{flex-shrink:0}
   <div class="grid g3">
     <div class="sup"><div class="ic teal"><i data-ic="cap"></i></div><b>지원 범위</b><p>금융투자교육원 회원기준에 따라 <b>정회원 · 준특별회원 · 기타회원 모두</b> 등록교육비 전액 지원 (실비 금액 내)</p></div>
     <div class="sup"><div class="ic amber"><i data-ic="target"></i></div><b>지원 조건</b><p>당사 투권인으로 등록해 <b>사번이 나온 이후</b>, 총수익 <b>50만원 이상</b> 실적이 발생하면 지원</p></div>
-    <div class="sup"><div class="ic navy"><i data-ic="wallet"></i></div><b>지급 방법</b><p>영수증 등 증빙자료를 담당자 메일로 보내면 실비 기준으로 <b>투권인 급여계좌에 입금</b>. 공문은 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다.</p></div>
+    <div class="sup"><div class="ic navy"><i data-ic="wallet"></i></div><b>지급 방법</b><p>영수증 등 증빙자료를 담당 유진 PB의 이메일로 보내면 실비 기준으로 <b>투권인 급여계좌에 입금</b>. 공문은 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다.</p></div>
   </div>
   <div class="grid g2 mt">
     <div class="card">
@@ -1287,9 +1288,9 @@ svg{flex-shrink:0}
     </div>
     <div class="card">
       <h2><span class="h-ic teal"><i data-ic="mail" data-s="20"></i></span><span class="h-t">신청할 때 보낼 내용</span></h2>
-      <p class="muted" style="font-size:14.5px;margin-bottom:8px">아래 항목을 담당자(<b class="me-who">서울WM센터</b>)에게 사내메일로 보내 주세요.</p>
+      <p class="muted" style="font-size:14.5px;margin-bottom:8px">아래 항목을 담당 유진 PB의 이메일로 보내 주세요.</p>
       <ul class="list" id="eduList"></ul>
-      <div class="callout mt"><i data-ic="lock"></i><div>계좌번호 같은 개인정보는 이 사이트에 올리지 말고 <b>사내메일로만</b> 보내 주세요.</div></div>
+      <div class="callout mt"><i data-ic="lock"></i><div>계좌번호 같은 개인정보는 이 사이트에 올리지 말고 <b>담당 PB 이메일로만</b> 보내 주세요.</div></div>
     </div>
   </div>
 </section>
@@ -1576,7 +1577,7 @@ ${L.map(b=>`· ${b.n} ${b.t}\n  ${b.a}`).join('\n')}`}},
  edu:{title:'투자권유대행인 교육비 지원 안내',text:`[투자권유대행인 등록교육비 지원 안내 · 2026.03.03 시행]
 · 금융투자교육원 회원기준에 따라 기타회원까지 등록교육비 전액 지원 (실비 금액 내)
 · 조건: 당사 투권인 등록(사번 부여) 후 총수익 50만원 이상 실적 발생
-· 신청: 사번 / 성명 / 소속 지점 / 지원받을 계좌 / 지원 금액 / 수료증·합격증 스캔본 / 시험·교육 영수증 스캔본을 담당자({WHO})에게 사내메일로 송부
+· 신청: 사번 / 성명 / 소속 지점 / 지원받을 계좌 / 지원 금액 / 수료증·합격증 스캔본 / 시험·교육 영수증 스캔본을 담당 유진 PB의 이메일로 송부
 · 지급: 공문 월 1회 취합 발송 → 급여계좌 입금 (지급일이 늦어질 수 있음)
 
 2026 등록교육 수강료(정회원/준특별/기타): 증권 61,000/73,000/121,000 · 펀드 56,000 · 신탁 49,000/59,000/97,000 · 랩 37,000/44,000/73,000`},
@@ -1874,7 +1875,7 @@ const KB=[
 
 · 지원 범위: 금융투자교육원 회원기준에 따라 기타회원까지 전액 지원 (실비 금액 내)
 · 조건: 당사 투권인 등록 후 사번이 나온 뒤, 총수익 50만원 이상 실적 발생
-· 신청: 사번·성명·소속 지점·지원받을 계좌·금액·수료증/합격증 스캔본·영수증 스캔본을 담당자({WHO})에게 사내메일로
+· 신청: 사번·성명·소속 지점·지원받을 계좌·금액·수료증/합격증 스캔본·영수증 스캔본을 담당 유진 PB의 이메일로
 · 지급: 공문을 월 1회 모아서 발송하므로 지급일이 늦어질 수 있습니다. 급여계좌로 입금됩니다.`,s:'교육비 지원 변경 공지 (2026.03.03 시행)',go:'edu'},
  {k:['절차','순서','등록 방법','어떻게 등록','등록하려면','과정'],a:`등록 절차는 6단계입니다.
 
@@ -1912,7 +1913,7 @@ const KB=[
 · 금융투자교육원 등록교육 수료증 사본 1부: 증권 투권인은 증권 등록교육, 펀드 투권인은 펀드 등록교육 수료증이 필수입니다. 자문/일임·신탁을 추가하려면 해당 수료증도 함께 내세요.`,s:'투권인 지원서류 안내',go:'register'},
  {k:['시험','일정','접수','합격자','발표','다음 시험'],a:null,s:'금융투자협회 공식 공고 기준 2027 일정 (확인일 2026.12.18)',go:'exam'},
  {k:['실적','vpn','로그인','아이디','비밀번호'],a:`2026.10.22부터 실적조회는 보안 연결(VPN) 후 접속할 수 있습니다. ① download.eugenefn.com/vpn 에서 VPN 프로그램과 인증서(CA_WM.sca)를 받아 설치(최초 1회) → ② VPN 실행·로그인 → ③ 실적 확인 화면의 ‘실적조회 바로가기’로 접속하세요. 개인 PC에서만 이용하고, 조회 후에는 VPN 연결을 해제해 주세요. VPN 문의는 02-368-6522입니다. 초기 접속 정보는 담당자가 개별 안내하며, 첫 접속 후 비밀번호를 변경해 주세요.`,s:'투권인 지원서류 안내',go:'perf'},
- {k:['회사','유진','신용등급','재무','자산','자본','영업이익','설립','대표'],a:`유진투자증권은 1954년 설립, 1987년 상장한 증권사입니다.
+ {k:['회사','회사 소개','회사소개','유진','신용등급','재무','자산','자본','영업이익','설립','대표'],a:`유진투자증권은 1954년 설립, 1987년 상장한 증권사입니다.
 · 신용등급 A0 (NICE신용평가, 2026.03 기준)
 · 자산 10조 3,690억원 · 자본 1조 513억원 · 영업이익 571억원 (2025.12.31 기준)
 · 자회사: 유진자산운용, 유진투자선물 (각 100%)`,s:'제도 안내 p.1',go:'company'},
@@ -1925,19 +1926,60 @@ function examAnswer(){
   return `2027년 투자권유대행인 시험 일정입니다(금융투자협회 공식 공고 기준, 확인일 2026.12.18).\n\n`+up.map(r=>`· ${r[0].slice(0,2)} ${r[1]}: 접수 ${fmtD(r[3])}~${fmtD(r[4])} → 시험 ${fmtD(r[2])} → 발표 ${fmtD(r[5])}`).join('\n')+`\n\n※ 협회 사정에 따라 일부 변경될 수 있습니다. 접수는 license.kofia.or.kr에서 합니다.`;
 }
 function findAnswer(q){
-  const t=q.toLowerCase().replace(/\s+/g,' ');
+  let t=q.toLowerCase().replace(/\s+/g,' ');
+  if(/선물\s*(을|를)?\s*(해|하|줘|주|드려|드리|보내|사)/.test(t)&&!/옵션|파생|거래|매매|투자|권유/.test(t.replace(/투자자/g,'')))t=t.replace(/선물/g,'');
   const c=t.replace(/ /g,'');
   const u=RULES.find(e=>e.m.test(c)&&(!e.and||e.and.test(c))&&(!e.not||!e.not.test(c)));
   if(u)return {a:fill(u.a),s:u.s||'',go:u.go,at:u.at,miss:!!u.miss};
   let best=null,score=0;
   KB.forEach(e=>{let sc=0;e.k.forEach(k=>{if(t.includes(k.toLowerCase()))sc+=k.length>2?2:1});if(sc>score){score=sc;best=e}});
   if(!best)return {a:fill(`죄송합니다. 센터 자료에서 정확한 답을 찾지 못했습니다.\n\n담당자({WHO} · {TEL})에게 문의해 주시면 안내해 드립니다.`),s:'',miss:true};
-  if(best.k[0]==='문의')return {a:fill(`담당자: {WHO}\n· 연락처: {TEL}{MAILLINE}\n· 교육비 신청 등 서류는 사내메일로 보내 주세요.`),s:''};
+  if(best.k[0]==='문의')return {a:fill(`담당자: {WHO}\n· 연락처: {TEL}{MAILLINE}\n· 교육비 신청 서류는 담당 유진 PB의 이메일로 보내 주세요.`),s:''};
   return {a:fill(best.a||examAnswer()),s:best.s,go:best.go,at:best.at};
 }
 /* 질문 의도 규칙: KB 키워드 검색보다 먼저 확인 (t = 띄어쓰기를 뺀 소문자 질문) */
 const askStaff=(w,x)=>`'${w}'에 대한 내용은 아직 센터 자료에 없습니다.${x?'\n'+x:''}\n\n담당자({WHO} · {TEL})에게 문의해 주시면 안내해 드립니다.`;
 const RULES=[
+ {m:/리베이트|페이백|(수수료|보수).*(나눠|나누|돌려|떼어|줘도|주면)/,not:/교육비|언제/,a:`안 됩니다. 받으신 보수의 일부를 투자자에게 부당하게 지급하는 행위(리베이트)는 위탁계약서에서 금지하고 있습니다.`,s:'투자권유대행 위탁계약서 제10조'},
+ {m:/주문.*(대신|대리|넣어|받아)|대신.*(주문|매매|거래|매수|매도)|대리주문/,a:`안 됩니다. 투자자를 대신해 주문을 내거나, 투자자에게서 주문을 받는 행위는 금지되어 있습니다.
+
+투권인 본인이나 가족을 고객 계좌의 주문대리인으로 등록하는 것도 안 됩니다.`,s:'투자권유대행 위탁계약서 제7조 · 제10조'},
+ {m:/(고객|투자자|손님).*(돈|현금|투자금|자금).*(받|맡|빌)|투자금.*(받|맡)/,a:`안 됩니다. 투자자에게서 투자금을 직접 받거나, 투자자와 금전을 거래하는 행위는 금지되어 있습니다.`,s:'투자권유대행 위탁계약서 제10조'},
+ {m:/컴플라이언스|미준수/,a:`PC 보안 설정이 기준에 맞지 않을 때 나오는 안내입니다. 아래 네 가지를 확인해 주세요.
+
+· 윈도우 업데이트
+· 백신 실시간 검사
+· 윈도우 로그인 비밀번호
+· 화면 보호기
+
+설정한 뒤에도 안 되면 VPN 문의(02-368-6522)로 연락해 주세요.`,s:'실적조회 접속 안내',go:'perf'},
+ {m:/(실적|vpn).*(오류|에러|안돼|안되|안열|접속이안|먹통)/,a:`먼저 아래 세 가지를 확인해 주세요.
+
+· 개인 PC에서 접속하셨나요? (휴대폰, 공용 PC에서는 이용하실 수 없습니다)
+· VPN을 먼저 실행해 로그인하셨나요?
+· '컴플라이언스 미준수'가 나오면 윈도우 업데이트, 백신, 로그인 비밀번호, 화면 보호기 설정을 확인해 주세요.
+
+VPN 설치 · 접속 문의: 02-368-6522
+로그인 5회 실패로 잠긴 경우: 02-368-6335`,s:'실적조회 접속 안내',go:'perf'},
+ {m:/(증권|펀드).*(펀드|증권).*(뭐부터|먼저|둘다|하나만|차이|어떤)|둘다(따|합격|봐|있어)|시험.*둘다/,not:/증권사/,a:`하나만 합격하셔도 그 자격으로 등록하실 수 있습니다. 소개하려는 상품에 맞춰 고르시면 됩니다.
+
+· 증권투자권유대행인: 주식 · 채권 · CP
+· 펀드투자권유대행인: 펀드
+
+랩과 신탁은 어느 쪽이든 해당 등록교육을 추가로 이수하시면 됩니다.`,s:'제도 안내 p.4',go:'system'},
+ {m:/cma.*(실적|보수|수수료|인정)|(실적|보수|수수료|인정).*cma/,a:`아니요. CMA는 실적으로 인정되지 않습니다.`,s:'서울WM센터 안내'},
+ {m:/(기존고객|가족|지인|배우자|부모|자녀|예탁금|이자).*(실적|보수|수수료|인정)|실적.*(인정|조건|기준)/,not:/교육비|지원/,a:`투권인이 등록된 계좌나 상품에 한해 실적으로 인정됩니다. 예탁금 이자처럼 자금(이자)에서 생기는 수익은 실적에 포함되지 않습니다.
+
+기존 고객이나 가족 계좌처럼 확인이 필요한 경우에는 담당자({WHO} · {TEL})에게 문의해 주세요.`,s:'투자권유대행 위탁계약서 제5조'},
+ {m:/실적.*(없으면|없을|안나오|못채|부족)/,a:askStaff('실적이 없을 때의 처리'),miss:1},
+ {m:/(시험|합격).*(어려|어렵|난이도|쉬|공부기간|얼마나공부)/,a:`핀패스에서 연습문제를 먼저 풀어 보시면 어느 정도 준비가 필요한지 가늠하실 수 있습니다. 가입 없이 3문제를 먼저 풀어 볼 수 있습니다.
+
+핵심 요약집도 소개받은 투권인이나 아는 유진투자증권 PB에게 연락 주시면 우편으로 보내드립니다.`,s:'',go:'exam',at:'finpassCard'},
+ {m:/유효기간|자격증.*(만료|갱신)/,a:askStaff('자격증 유효기간'),miss:1},
+ {m:/(주소|연락처|전화번호|이름|개명|계좌번호).*(바뀌|바꾸|변경|바꼈|바뀐)/,a:askStaff('등록 정보 변경 방법'),miss:1},
+ {m:/법인(고객|계좌|회사|대표|영업)|계약.*(기간|몇년|언제까지|연장|갱신|만료)|(보증보험|신원보증|이행보증).*(갱신|매년|만료|기간|다시|연장)/,a:`죄송합니다. 센터 자료에서 정확한 답을 찾지 못했습니다.
+
+담당자({WHO} · {TEL})에게 문의해 주시면 안내해 드립니다.`,s:'',miss:1},
  {m:/보수교육/,a:`네, 협회가 주관하는 보수교육은 꼭 이수하셔야 합니다.
 
 기한 안에 이수하지 않으면 위탁계약이 해지되니, 안내를 받으시면 바로 이수해 주세요.
@@ -1967,6 +2009,9 @@ const RULES=[
  {m:/이벤트|프로모션/,a:askStaff('이벤트'),miss:1},
  {m:/연금저축|개인연금|퇴직연금|irp|isa/,a:askStaff('연금·ISA 계좌의 권유 가능 여부와 보수율'),miss:1},
  {m:/골드바|금현물|금투자|금추천|금도추천|금권유|금판매/,not:/지금|현금|세금|요금|자금|예금/,a:askStaff('금 상품의 권유 가능 여부'),miss:1},
+ {m:/종목.*추천|추천.*종목|추천해도|투자상담|상품.*설명|리딩해/,a:`종목추천, 투자상담, 상품 설명은 투권인의 위탁업무 범위에 들어가지 않습니다.
+
+고객이 상담을 원하시면 담당자({WHO} · {TEL})에게 연결해 주세요.`,s:'투자권유대행 위탁계약서 제3조 · 교육확인서'},
  {m:/(상품|시황|리서치|리포트|제안서).*(자료|어디|받)/,a:askStaff('상품·시황 자료'),miss:1},
  {m:/합격점|합격기준|커트라인|합격률|시험장|시험장소|몇점/,a:askStaff('시험 장소와 합격 기준','금융투자협회 자격시험센터(license.kofia.or.kr)에서 확인해 주세요.'),go:'exam',miss:1},
  {m:/(응시료|접수비|시험비).*(얼마|가격|금액)/,a:askStaff('시험 응시료 금액','금융투자협회 자격시험센터(license.kofia.or.kr)에서 확인해 주세요.'),go:'exam',miss:1},
@@ -2029,7 +2074,7 @@ VPN 설치 · 접속 문의: 02-368-6522`,s:'실적조회 접속 안내',go:'per
 
 개인정보가 담긴 서류이니 직접 전달하시거나 등기 또는 퀵으로 보내 주세요.
 보내시기 전에 체크리스트로 빠진 서류가 없는지 확인해 주세요.`,s:'서울WM센터 안내 (2026.12 기준)',go:'register',at:'regCheck'},
- {m:/관리점|관리자등록|관리자지정|제앞으로|내앞으로|제이름으로|계좌.*(개설|만들|등록|연결)|고객.*등록/,not:/확인서|통장|사본|교육비/,a:`계좌는 비대면으로 개설할 수 있으며, 이 순서로 진행합니다.
+ {m:/관리점|고객.*소개|소개.*고객|관리자등록|관리자지정|제앞으로|내앞으로|제이름으로|계좌.*(개설|만들|등록|연결)|고객.*등록/,not:/확인서|통장|사본|교육비/,a:`계좌는 비대면으로 개설할 수 있으며, 이 순서로 진행합니다.
 
 ① 스마트챔피언 앱에서 계좌개설
 ② 담당자에게 성함 · 계좌번호 전달 → 승인 후 담당자 연락
@@ -2039,9 +2084,9 @@ VPN 설치 · 접속 문의: 02-368-6522`,s:'실적조회 접속 안내',go:'per
 화면별 카드뉴스 19장을 고객에게 그대로 보내실 수 있습니다.
 ※ 계좌번호는 이 챗봇에 입력하지 마세요.`,s:'계좌개설 가이드 (2025.08.14 기준 앱 화면)',go:'account'},
 ];
-function pcOnly(){if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){toast('개인 PC에서 받아 주세요');return false}return true}
+function pcOnly(){if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){toast('개인 PC에서 이용해 주세요');return false}return true}
 const GO_LABEL={system:'제도 · 자격',support:'보수율 · 지원제도',register:'등록 패키지',edu:'교육비 지원',exam:'시험 일정',company:'회사 소개',community:'커뮤니티에 질문하기',perf:'실적 확인',account:'계좌등록 방법'};
-const AT_LABEL={regEduCard:'등록교육 신청',regDocs:'등록 서식',regCheck:'제출서류 체크리스트',regSgi:'이행보증보험 안내',regAgree:'사전동의 바로가기'};
+const AT_LABEL={regEduCard:'등록교육 신청',regDocs:'등록 서식',regCheck:'제출서류 체크리스트',regSgi:'이행보증보험 안내',regAgree:'사전동의 바로가기',finpassCard:'연습문제'};
 function goAt(id,at){go(id);if(at)setTimeout(()=>{const e=document.getElementById(at);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-(isMo()?70:20))},80)}
 const telLink=s=>s.replace(/0\d{1,2}-\d{3,4}-\d{4}/g,n=>`<a href="tel:${n}" class="tel-a">${n}</a>`);
 function addMsg(html,who){const b=document.getElementById('chatBody');const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
@@ -2062,7 +2107,7 @@ function askQ(q,stay){
 }
 
 /* ===================== 커뮤니티 (오픈채팅) ===================== */
-(function(){const b=document.getElementById('ocBtn');if(CONFIG.OPENCHAT_URL){b.href=CONFIG.OPENCHAT_URL}else{b.removeAttribute('href');b.classList.add('off');document.getElementById('ocTxt').textContent='입장 링크 준비 중';b.onclick=()=>toast('교류방은 준비 중입니다. 열리면 이곳에서 입장할 수 있습니다.')}})();
+(function(){if(!CONFIG.OPENCHAT_URL)document.querySelector('#nav [data-go=community]').style.display='none'; const b=document.getElementById('ocBtn');if(CONFIG.OPENCHAT_URL){b.href=CONFIG.OPENCHAT_URL}else{b.removeAttribute('href');b.classList.add('off');document.getElementById('ocTxt').textContent='입장 링크 준비 중';b.onclick=()=>toast('교류방은 준비 중입니다. 열리면 이곳에서 입장할 수 있습니다.')}})();
 /* ===================== (이전 견본 커뮤니티 · 사용 안 함) ===================== */
 const CH=[
  {id:'notice',n:'공지사항',d:'담당자 공지 · 투권인은 읽기만 가능',staffOnly:true},

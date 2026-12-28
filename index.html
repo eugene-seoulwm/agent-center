@@ -825,7 +825,7 @@ svg{flex-shrink:0}
     <button data-go="company"><i data-ic="building"></i>회사 소개</button>
     <button data-go="system"><i data-ic="badge"></i>투권인 제도 · 자격</button>
     <button data-go="support"><i data-ic="gift"></i>보수율 · 지원제도</button>
-    <button data-go="exam"><i data-ic="cal"></i>자격시험 일정</button>
+    <button data-go="exam"><i data-ic="cal"></i>자격시험 일정 · 준비</button>
     <div class="grp">신규 등록</div>
     <button data-go="register"><i data-ic="file"></i>등록 패키지 · 서류</button>
     <button data-go="edu"><i data-ic="cap"></i>교육비 지원</button>
@@ -889,7 +889,10 @@ svg{flex-shrink:0}
     <div class="card">
       <h2><i data-ic="cal"></i>다가오는 자격시험</h2>
       <div class="dday" id="ddayBox"></div>
-      <p class="note">※ 2027년 일정은 금융투자협회 공식 공고 기준(확인일 2026.12.18)이며, 협회 사정에 따라 일부 변경될 수 있습니다.</p>
+      <div class="fp-home" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px">
+        <a class="btn primary" href="https://finpass-kr.vercel.app/?exam=agent" target="_blank" rel="noopener"><i data-ic="cap"></i>대행인 연습문제 풀어보기</a>
+      </div>
+      <p class="note" style="font-size:clamp(12px,3.4vw,14px);letter-spacing:-.3px">※ 접수 전 협회 일정을 한 번 더 확인해 주세요.</p>
     </div>
     <div class="card">
       <h2><i data-ic="bell"></i>공지사항</h2>
@@ -1275,16 +1278,25 @@ svg{flex-shrink:0}
 <!-- ============ EXAM ============ -->
 <section class="sec" id="exam">
   <div class="sec-head">
-    <div><h1>자격시험 일정</h1><p>증권 · 펀드 투자권유대행인 시험 일정</p></div>
+    <div><h1>자격시험 일정 · 준비</h1><p>증권 · 펀드 투자권유대행인 시험 일정과 준비 자료</p></div>
     <div class="actions">
       <button class="btn kakao" onclick="share('exam','kakao')"><i data-ic="kakao"></i>카톡 공유</button>
       <a class="btn" href="https://license.kofia.or.kr" target="_blank" rel="noopener"><i data-ic="link"></i>협회 자격시험센터</a>
     </div>
   </div>
-  <div class="callout teal"><i data-ic="alert"></i><div><b>2027년 일정은 금융투자협회 공식 공고 기준입니다(확인일 2026.12.18).</b> 출처: 금융투자협회 자격시험센터 연간시험일정(license.kofia.or.kr). 협회 사정 등에 따라 일부 변경될 수 있으니 접수 전 협회 사이트에서 한 번 더 확인해 주세요.</div></div>
   <div class="card mt">
     <h2>2027년 <span class="tag green">금융투자협회 공식 공고 기준 · 확인일 2026.12.18</span></h2>
     <table class="tbl" id="exam27"></table>
+    <p class="note" style="font-size:clamp(12px,3.4vw,14px);letter-spacing:-.3px">※ 접수 전 협회 일정을 한 번 더 확인해 주세요.</p>
+  </div>
+  <div class="card mt" id="finpassCard">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px">
+      <h2 style="margin-bottom:0"><i data-ic="cap"></i>대행인 시험 연습문제 <span class="tag red">핀패스</span></h2>
+      <a class="btn primary" href="https://finpass-kr.vercel.app/?exam=agent" target="_blank" rel="noopener"><i data-ic="cap"></i>문제 풀어보기</a>
+    </div>
+    <p style="font-size:15.5px;line-height:1.7">답을 고르면 바로 해설이 나오고, 틀린 문제는 모아서 다시 풀 수 있습니다.<br>가입 없이 3문제를 먼저 풀어 볼 수 있습니다.</p>
+    <p style="font-size:15px;line-height:1.7;margin-top:10px;font-weight:600;color:var(--ink2)">하루 10문제, 매일 꾸준히 풀다 보면 어느새 실력이 쌓입니다.<br>합격하는 그날까지 서울WM센터가 함께 응원하겠습니다!</p>
+    <div class="callout teal" style="margin-top:16px"><i data-ic="file"></i><div><b>자격시험 대비 핵심 요약집도 보내드립니다.</b><br>소개받은 투권인 또는 아는 유진투자증권 PB에게 연락 주시면 우편으로 보내드립니다.</div></div>
   </div>
   <div class="card mt">
     <h2>2026년 <span class="tag">종료</span></h2>
@@ -1796,7 +1808,9 @@ const KB=[
 
 ※ 카톡에서 연 화면에서는 설치 메뉴가 안 보일 수 있습니다. 크롬이나 사파리로 다시 열어 주세요.
 ※ 휴대폰 기종과 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.`,s:'',go:null},
- {k:['요약집','핵심 요약','핵심요약','책자','교재','공부 자료','공부자료','시험 자료','시험자료'],a:`자격시험 대비 핵심 요약집은 소개받은 투권인 또는 아는 유진투자증권 PB에게 연락 주시면 우편으로 보내드립니다.`,s:'',go:null},
+ {k:['연습문제','문제풀이','핀패스','요약집','핵심 요약','핵심요약','책자','교재','공부 자료','공부자료','시험 자료','시험자료'],a:`자격시험 대비 핵심 요약집은 소개받은 투권인 또는 아는 유진투자증권 PB에게 연락 주시면 우편으로 보내드립니다.
+
+온라인 연습문제(핀패스)도 이용하실 수 있습니다. 실제 기출문제가 아니라 시험 구성에 맞춰 만든 문제입니다. '자격시험 일정 · 준비' 메뉴에서 여실 수 있습니다.`,s:'',go:'exam'},
  {k:['투권인이란','투자권유대행인이란','뭐하는','무엇','정의','차이','증권투권','펀드투권'],a:`투자권유대행인은 금융투자협회 전문자격시험에 합격하고 정규교육을 이수한 뒤, 유진투자증권과 위탁계약을 맺어 금융투자상품을 투자권유하는 전문인력입니다.
 
 · 증권 투권인: 주식·채권·CP 등 증권과 단기금융펀드(MMF) 매매 권유, 자문·일임·신탁 계약 권유

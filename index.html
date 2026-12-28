@@ -808,6 +808,7 @@ svg{flex-shrink:0}
   body{background:#fff}
 }
 /* 편의 개선 */
+.payday{color:var(--brand)}.payday-mo{display:none!important}@media(max-width:860px){.payday-mo{display:block!important}.payday-mo b{color:#fff}}
 .tel-a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .reg-jump,.perf-mo,#regSend[hidden]{display:none}
 @media (max-width:860px){
@@ -1047,12 +1048,12 @@ svg{flex-shrink:0}
     </div>
   </div>
   <div class="card pay-card">
-    <div class="pay-h"><span class="pi"><i data-ic="pct" data-s="24"></i></span><div><h2>상품별 성과보수 지급률</h2><small>보수지급률 확인서 기준</small></div><em><i>최대</i>70%</em></div>
+    <div class="pay-h"><span class="pi"><i data-ic="pct" data-s="24"></i></span><div><h2>상품별 성과보수 지급률</h2><small>보수지급률 확인서 기준</small><small class="payday-mo"><b>매월 10일 지급</b> (전월 실적)</small></div><em><i>최대</i>70%</em></div>
     <div id="payBars"></div>
     <div class="callout mt"><i data-ic="alert"></i><div>파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유할 수 없습니다. 보수 지급률은 보수지급률 확인서 기준이며, 개인별로 변경할 수 없습니다. 회사 정책에 따라 바뀔 수 있습니다.</div></div>
   </div>
   <div class="grid g3 mt">
-    <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (위 표 참고)</p></div>
+    <div class="sup"><div class="ic red"><i data-ic="pct"></i></div><b>성과보수율</b><div class="big">최대 70%</div><p>상품별 지급률 적용 (위 표 참고)<br><b class="payday">매월 10일 지급</b> (전월 실적 기준, 휴일이면 직전 영업일)</p></div>
     <div class="sup"><div class="ic teal"><i data-ic="users"></i></div><b>Finder's Fee</b><div class="big">총수익의 3%</div><p>신규 투권인을 유치하면 그 투권인 실적에 따라 1년간 지급</p></div>
     <div class="sup"><div class="ic navy"><i data-ic="shield"></i></div><b>보증보험료 지원</b><div class="big">16,900원</div><p>신규 투권인의 신원보증보험료 첫 회차 지원</p></div>
     <div class="sup"><div class="ic amber"><i data-ic="cap"></i></div><b>자격시험 · 등록교육비</b><div class="big">실비 지원</div><p>자격증 취득·등록교육 비용 지원 (사번 부여 후 · 실적 조건) <a onclick="go('edu')" style="color:var(--brand);font-weight:700;cursor:pointer">자세히 →</a></p></div>
@@ -1565,6 +1566,7 @@ ${L.map(b=>`· ${b.n} ${b.t}\n  ${b.a}`).join('\n')}`}},
 ※ 파생상품(선물옵션, 비보장형 ELS, 레버리지·인버스 ETF 등)은 권유 불가`},
  support:{title:'투자권유대행인 성과보수 지급률 · 지원제도',text:`[유진투자증권 투자권유대행인 성과보수 지급률 · 지원제도]
 · 성과보수율: 상품별 최대 70% (주식 온라인 70%/오프라인 40%, 펀드·채권·신탁·ELB 70%, 기타 랩 60%, 소액채권랩 40%, 본인 계좌 40%)
+· 보수 지급일: 매월 10일 (전월 실적 기준, 휴일이면 직전 영업일)
 · Finder's Fee: 신규 투권인 유치 시 해당 투권인 실적에 따라 1년간 총수익의 3%
 · 신원보증보험료: 신규 투권인 첫 회차(16,900원) 지원
 · 자격시험·등록교육비 지원 (사번 부여 후, 총수익 50만원 이상 실적 시 실비)

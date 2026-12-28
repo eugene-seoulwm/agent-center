@@ -809,7 +809,7 @@ svg{flex-shrink:0}
 }
 /* 편의 개선 */
 .tel-a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.reg-jump,.perf-mo{display:none}
+.reg-jump,.perf-mo,#regSend[hidden]{display:none}
 @media (max-width:860px){
   .reg-jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .reg-jump .btn{padding:0 2px;height:40px;font-size:13px;justify-content:center;letter-spacing:-.3px}
@@ -1086,7 +1086,8 @@ svg{flex-shrink:0}
       <div class="callout red mt"><i data-ic="alert"></i><div><b>모든 서류는 투권인이 직접 자필로 빠짐없이 작성</b>해야 합니다. 빈칸이 있거나 대필 흔적이 있으면 등록할 수 없습니다.</div></div>
     </div>
     <div class="card">
-      <h2 id="regCheck">제출서류 체크리스트</h2>
+      <h2 id="regCheck" style="justify-content:space-between">제출서류 체크리스트 <button class="btn sm" id="sendBtn" aria-expanded="false" aria-controls="regSend" onclick="const o=document.getElementById('regSend').toggleAttribute('hidden');this.setAttribute('aria-expanded',!o);this.lastChild.textContent=o?'보내실 곳':'닫기'"><i data-ic="pin"></i>보내실 곳</button></h2>
+      <div class="callout teal" id="regSend" style="margin:0 0 14px" hidden><i data-ic="pin"></i><div><b>등록 서류 보내실 곳</b><br>서울특별시 중구 청계천로 8 머니투데이스퀘어 7층<br>유진투자증권 서울WM센터 (<a class="nw tel-a" href="tel:02-755-6900">02-755-6900</a>)<div style="margin-top:6px">· 받는 분: 안내받으신 서울WM센터 직원 이름을 적어 주세요.<br>· 개인정보가 담긴 서류이니 <b>직접 전달하시거나 등기 또는 퀵</b>으로 보내 주세요.</div></div></div>
       <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span>준비 현황</span><span id="ckCount">0 / 10</span></div>
       <div class="progress"><i id="ckBar" style="width:0"></i></div>
       <div id="checklist"></div>
@@ -2001,7 +2002,9 @@ VPN 설치 · 접속 문의: 02-368-6522`,s:'실적조회 접속 안내',go:'per
 
 · 주소: 서울특별시 중구 청계천로 8 머니투데이스퀘어 7층 유진투자증권 서울WM센터
 · 대표번호: 02-755-6900
+· 받는 분: 안내받으신 서울WM센터 직원 이름을 적어 주세요.
 
+개인정보가 담긴 서류이니 직접 전달하시거나 등기 또는 퀵으로 보내 주세요.
 보내시기 전에 체크리스트로 빠진 서류가 없는지 확인해 주세요.`,s:'서울WM센터 안내 (2026.12 기준)',go:'register',at:'regCheck'},
  {m:/관리점|관리자등록|관리자지정|제앞으로|내앞으로|제이름으로|계좌.*(개설|만들|등록|연결)|고객.*등록/,not:/확인서|통장|사본|교육비/,a:`계좌는 비대면으로 개설할 수 있으며, 이 순서로 진행합니다.
 

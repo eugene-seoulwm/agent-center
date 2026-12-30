@@ -1649,7 +1649,7 @@ async function kakaoText(text,title='유진 투자권유대행인 라운지'){
     Kakao.Share.sendDefault({objectType:'text',text:text.slice(0,200),link:{mobileWebUrl:siteUrl(),webUrl:siteUrl()}});return;
   }
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
-    try{await navigator.share({title,text});return}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.share({text});return}/* title을 넘기면 카톡이 본문 앞에 제목을 한 번 더 붙임 */catch(e){if(e.name==='AbortError')return}
   }
   await copyText(text,null);
   document.getElementById('mTitle').textContent='카카오톡으로 보내기';

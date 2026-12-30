@@ -43,6 +43,7 @@ svg{flex-shrink:0}
 .nav button:hover{background:var(--bg)}
 .nav button.on{background:var(--brand-l);color:var(--brand)}
 .nav button .badge{margin-left:auto;background:var(--brand);color:#fff;font-size:11px;padding:1px 7px;border-radius:99px}
+.side-bg{display:none}
 .side-foot{padding:16px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 .side-foot b{display:block;color:var(--ink);font-size:14px}
 .main{margin-left:264px;flex:1;min-width:0}
@@ -438,7 +439,7 @@ svg{flex-shrink:0}
 /* responsive */
 @media (max-width:1100px){.g4,.quick,.stats{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.qual{grid-template-columns:1fr}.qual .h{display:none}.form{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
-  .side{transform:translateX(-100%)}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .side{transform:translateX(-100%)}.side.open{transform:none}.side.open+.side-bg{display:block;position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.35);touch-action:none}
   .main{margin-left:0}
   .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:20;font-weight:800}
   .wrap{padding:22px 16px 60px}
@@ -858,7 +859,7 @@ svg{flex-shrink:0}
 
   </nav>
   <div class="side-foot"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="me-who">서울WM센터</b><button class="btn sm" style="height:30px;padding:0 10px;font-size:13px" onclick="openMe()">수정</button></div><span class="me-tel"><a class="tel-a" href="tel:02-755-6900">02-755-6900</a></span></div>
-</aside>
+</aside><div class="side-bg" onclick="toggleSide()"></div>
 
 <main class="main">
 <div class="topbar"><button onclick="toggleSide()" aria-label="메뉴"><i data-ic="menu"></i></button><img src="symbol.png" alt="" style="width:26px;height:26px;object-fit:contain;margin-right:-4px">유진 투자권유대행인 라운지</div>
